@@ -21,6 +21,7 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    | Field | Purpose |
    |---|---|
    | `slug` | short id, also the thumbnail file name |
+   | `category` | `app` (web app, shown first, in larger cards) or `site` |
    | `name` | name shown on the card |
    | `label` | small tag, e.g. `Concept · 5★ hotel · Paris 17th` |
    | `description` | one or two accurate sentences |

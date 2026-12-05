@@ -1,6 +1,7 @@
 [
   {
     "slug": "yardage",
+    "category": "site",
     "name": "Yardage",
     "label": "Live site · Golf management software",
     "description": "Website of Yardage Club, golf management software built around the map of the course: management, the clubhouse and the course team on one map. The home page opens on a 3D flyover of a course.",
@@ -10,6 +11,7 @@
   },
   {
     "slug": "brigades-app",
+    "category": "app",
     "name": "Brigades app",
     "label": "Live app · Restaurant management",
     "description": "The Brigades web app itself: till, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
@@ -19,6 +21,7 @@
   },
   {
     "slug": "brigades",
+    "category": "site",
     "name": "Brigades",
     "label": "Live site · Restaurant software",
     "description": "Marketing site for Brigades, in French and English: what the app does for the dining room, the kitchen and the office, pricing and FAQ. Every screenshot on it is a real capture of the app.",
@@ -28,6 +31,7 @@
   },
   {
     "slug": "napoletano",
+    "category": "site",
     "name": "Napoletano",
     "label": "Preview · Italian restaurant · Deauville",
     "description": "Redesign of the website of a Neapolitan trattoria on rue Mirabeau: the menu reads like a printed card, with a gallery and booking, in a navy-blue dining room. Preview built with Astro.",
@@ -37,6 +41,7 @@
   },
   {
     "slug": "paris-jadore",
+    "category": "site",
     "name": "Paris j'Adore Hotel & Spa",
     "label": "Concept · 5★ hotel · Paris 17th",
     "description": "Unofficial redesign concept for a five-star hotel for couples in Les Batignolles: eight themed décors, private jacuzzis, a spa you can book for yourselves at night, and a restaurant under a glass roof.",
@@ -46,6 +51,7 @@
   },
   {
     "slug": "secret-de-paris",
+    "category": "site",
     "name": "Secret de Paris, Hotel & Spa",
     "label": "Concept · 4★ hotel · Paris 9th",
     "description": "Unofficial redesign concept for a romantic hotel: six monument-themed rooms (Moulin Rouge, Eiffel Tower, Orsay…), a jacuzzi for two and a private spa, behind a keyhole on a plum background.",

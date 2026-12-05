@@ -1,7 +1,7 @@
 // Renders the cards from sites.json (see the README to add a site).
 (function () {
   "use strict";
-  var list = document.getElementById("liste");
+  var lists = { app: document.getElementById("apps"), site: document.getElementById("sites") };
   var statut = document.getElementById("statut");
 
   function el(tag, cls, text) {
@@ -12,7 +12,8 @@
   }
 
   function card(site) {
-    var li = el("li", "card");
+    var isApp = site.category === "app";
+    var li = el("li", isApp ? "card card-app" : "card");
     li.style.setProperty("--accent", site.accent || "#888");
 
     var fig = el("div", "shot");
@@ -20,19 +21,19 @@
     img.src = site.image;
     img.width = 1200;
     img.height = 750;
-    img.loading = "lazy";
+    img.loading = isApp ? "eager" : "lazy";
     img.decoding = "async";
     img.alt = "Home page of " + site.name;
     fig.appendChild(img);
 
     var body = el("div", "body");
     body.appendChild(el("p", "label", site.label));
-    body.appendChild(el("h2", "name", site.name));
+    body.appendChild(el("h3", "name", site.name));
     body.appendChild(el("p", "desc", site.description));
 
     var a = el("a", "go");
     a.href = site.url;
-    a.appendChild(document.createTextNode("Visit the site"));
+    a.appendChild(document.createTextNode(isApp ? "Open the app" : "Visit the site"));
     var arrow = el("span", "arrow", "\u2192");
     arrow.setAttribute("aria-hidden", "true");
     a.appendChild(arrow);
@@ -55,7 +56,13 @@
       return r.json();
     })
     .then(function (sites) {
-      sites.forEach(function (s) { list.appendChild(card(s)); });
+      sites.forEach(function (s) {
+        (lists[s.category] || lists.site).appendChild(card(s));
+      });
+      // Hide a section that has nothing in it.
+      Object.keys(lists).forEach(function (k) {
+        if (!lists[k].children.length) lists[k].closest("section").hidden = true;
+      });
     })
     .catch(function () {
       statut.hidden = false;
