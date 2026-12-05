@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "paris-jadore",
+    "name": "Paris j'Adore Hotel & Spa",
+    "label": "Concept · Hôtel 5★ · Paris 17e",
+    "description": "Concept de refonte (non officiel) du site d'un hôtel 5 étoiles pour couples, aux Batignolles : huit décors, jacuzzis privatifs, spa privatisable la nuit et restaurant sous verrière.",
+    "url": "https://vbarbanneau.github.io/paris-jadore/",
+    "image": "assets/paris-jadore.webp",
+    "accent": "#c9a44f"
+  },
+  {
+    "slug": "secret-de-paris",
+    "name": "Secret de Paris, Hotel & Spa",
+    "label": "Concept · Hôtel 4★ · Paris 9e",
+    "description": "Concept de refonte (non officiel) d'un hôtel romantique : six chambres-monuments (Moulin Rouge, Tour Eiffel, Orsay…), jacuzzi pour deux et spa privatisable, derrière une serrure sur fond prune.",
+    "url": "https://vbarbanneau.github.io/secret-de-paris/",
+    "image": "assets/secret-de-paris.webp",
+    "accent": "#9b6a8f"
+  },
+  {
+    "slug": "napoletano",
+    "name": "Napoletano",
+    "label": "Aperçu · Restaurant italien · Deauville",
+    "description": "Refonte du site d'une trattoria napolitaine de la rue Mirabeau : la carte lue comme un menu imprimé, la galerie et la réservation, dans une salle bleu marine. Aperçu construit avec Astro.",
+    "url": "https://vbarbanneau.github.io/napoletano/",
+    "image": "assets/napoletano.webp",
+    "accent": "#c0412a"
+  }
+]
