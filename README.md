@@ -1,39 +1,39 @@
 # Sites
 
-Page d'accueil (GitHub Pages utilisateur) qui liste les sites réalisés : https://vbarbanneau.github.io/
+Home page (GitHub Pages user site) listing the websites I have built: https://vbarbanneau.github.io/
 
-Site statique, sans étape de build : `index.html`, `style.css`, `app.js` (vanilla) et la liste des sites dans `sites.json`. La page est en `noindex` et `robots.txt` interdit l'indexation.
+Static site, no build step: `index.html`, `style.css`, `app.js` (vanilla JS), and the list of sites in `sites.json`. The page is `noindex` and `robots.txt` disallows crawling.
 
-## Voir en local
+## Run locally
 
-À la racine du dépôt :
+From the repository root:
 
 ```
 python -m http.server
 ```
 
-puis ouvrir http://localhost:8000/ (la page lit `sites.json` : elle ne s'affiche pas en ouvrant directement le fichier).
+then open http://localhost:8000/ (the page fetches `sites.json`, so opening the file directly will not show the list).
 
-## Ajouter un site
+## Add a site
 
-1. **Une entrée dans `sites.json`**, à la suite des autres (l'ordre du fichier est l'ordre des cartes) :
+1. **Add an entry to `sites.json`**, after the others (file order is card order):
 
-   | Champ | Rôle |
+   | Field | Purpose |
    |---|---|
-   | `slug` | identifiant court, aussi nom de la vignette |
-   | `name` | nom affiché sur la carte |
-   | `label` | petite étiquette, par exemple `Concept · Hôtel 5★ · Paris 17e` |
-   | `description` | une à deux phrases, exactes |
-   | `url` | adresse publique du site |
-   | `image` | chemin de la vignette, par exemple `assets/<slug>.webp` |
-   | `accent` | couleur du filet et de la pastille (hexadécimal) |
+   | `slug` | short id, also the thumbnail file name |
+   | `name` | name shown on the card |
+   | `label` | small tag, e.g. `Concept · 5★ hotel · Paris 17th` |
+   | `description` | one or two accurate sentences |
+   | `url` | public address of the site |
+   | `image` | thumbnail path, e.g. `assets/<slug>.webp` |
+   | `accent` | accent line and dot colour (hex) |
 
-2. **Une vignette** dans `assets/` : capture de l'accueil du site en ligne, 1440 × 900 puis réduite à 1200 × 750, en WebP (moins de 200 Ko). Les captures existantes ont été faites avec Playwright ; les scripts sont dans `_work/` (ignoré par Git).
+2. **Add a thumbnail** to `assets/`: a capture of the live site's home page at 1440 × 900, scaled to 1200 × 750, as WebP (under 200 KB). The existing captures were made with Playwright; the scripts live in `_work/` (ignored by Git).
 
-3. **Le sujet `site`** sur le dépôt du nouveau site, pour qu'il apparaisse dans le lien « vbarbanneau sur GitHub » du pied de page :
+3. **Tag the new site's repository with the `site` topic**, so it shows up behind the "vbarbanneau on GitHub" footer link:
 
    ```
    gh repo edit vbarbanneau/<repo> --add-topic site
    ```
 
-Aucun suivi, aucun script externe : seules les polices viennent de Google Fonts.
+No tracking and no third-party scripts: only the fonts come from Google Fonts.

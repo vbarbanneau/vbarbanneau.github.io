@@ -1,4 +1,4 @@
-// Affiche les cartes à partir de sites.json (voir README pour ajouter un site).
+// Renders the cards from sites.json (see the README to add a site).
 (function () {
   "use strict";
   var list = document.getElementById("liste");
@@ -22,7 +22,7 @@
     img.height = 750;
     img.loading = "lazy";
     img.decoding = "async";
-    img.alt = "Page d'accueil de " + site.name;
+    img.alt = "Home page of " + site.name;
     fig.appendChild(img);
 
     var body = el("div", "body");
@@ -32,11 +32,11 @@
 
     var a = el("a", "go");
     a.href = site.url;
-    a.appendChild(document.createTextNode("Voir le site"));
+    a.appendChild(document.createTextNode("Visit the site"));
     var arrow = el("span", "arrow", "\u2192");
     arrow.setAttribute("aria-hidden", "true");
     a.appendChild(arrow);
-    var sr = el("span", "sr", " : " + site.name);
+    var sr = el("span", "sr", ": " + site.name);
     a.appendChild(sr);
     body.appendChild(a);
 
@@ -55,6 +55,6 @@
     })
     .catch(function () {
       statut.hidden = false;
-      statut.textContent = "La liste n'a pas pu être chargée. Rechargez la page.";
+      statut.textContent = "The list could not be loaded. Please reload the page.";
     });
 })();
