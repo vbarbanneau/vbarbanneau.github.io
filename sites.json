@@ -1,5 +1,23 @@
 [
   {
+    "slug": "yardage",
+    "name": "Yardage",
+    "label": "Live site · Golf management software",
+    "description": "Website of Yardage Club, golf management software built around the map of the course: management, the clubhouse and the course team on one map. The home page opens on a 3D flyover of a course.",
+    "url": "https://yardage.io/",
+    "image": "assets/yardage.webp",
+    "accent": "#00ffbf"
+  },
+  {
+    "slug": "napoletano",
+    "name": "Napoletano",
+    "label": "Preview · Italian restaurant · Deauville",
+    "description": "Redesign of the website of a Neapolitan trattoria on rue Mirabeau: the menu reads like a printed card, with a gallery and booking, in a navy-blue dining room. Preview built with Astro.",
+    "url": "https://vbarbanneau.github.io/napoletano/",
+    "image": "assets/napoletano.webp",
+    "accent": "#c0412a"
+  },
+  {
     "slug": "paris-jadore",
     "name": "Paris j'Adore Hotel & Spa",
     "label": "Concept · 5★ hotel · Paris 17th",
@@ -16,14 +34,5 @@
     "url": "https://vbarbanneau.github.io/secret-de-paris/",
     "image": "assets/secret-de-paris.webp",
     "accent": "#9b6a8f"
-  },
-  {
-    "slug": "napoletano",
-    "name": "Napoletano",
-    "label": "Preview · Italian restaurant · Deauville",
-    "description": "Redesign of the website of a Neapolitan trattoria on rue Mirabeau: the menu reads like a printed card, with a gallery and booking, in a navy-blue dining room. Preview built with Astro.",
-    "url": "https://vbarbanneau.github.io/napoletano/",
-    "image": "assets/napoletano.webp",
-    "accent": "#c0412a"
   }
 ]
