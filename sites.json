@@ -9,6 +9,24 @@
     "accent": "#00ffbf"
   },
   {
+    "slug": "brigades-app",
+    "name": "Brigades app",
+    "label": "Live app · Restaurant management",
+    "description": "The Brigades web app itself: till, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
+    "url": "https://app.brigades.io/",
+    "image": "assets/brigades-app.webp",
+    "accent": "#009360"
+  },
+  {
+    "slug": "brigades",
+    "name": "Brigades",
+    "label": "Live site · Restaurant software",
+    "description": "Marketing site for Brigades, in French and English: what the app does for the dining room, the kitchen and the office, pricing and FAQ. Every screenshot on it is a real capture of the app.",
+    "url": "https://www.brigades.io/",
+    "image": "assets/brigades.webp",
+    "accent": "#009360"
+  },
+  {
     "slug": "napoletano",
     "name": "Napoletano",
     "label": "Preview · Italian restaurant · Deauville",
