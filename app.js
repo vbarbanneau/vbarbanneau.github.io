@@ -45,6 +45,10 @@
     return li;
   }
 
+  // The address is assembled here so it is not in the markup as plain text.
+  var mail = document.getElementById("mail");
+  if (mail) mail.href = "mailto:" + mail.dataset.user + "@" + mail.dataset.domain;
+
   fetch("sites.json")
     .then(function (r) {
       if (!r.ok) throw new Error(r.status);

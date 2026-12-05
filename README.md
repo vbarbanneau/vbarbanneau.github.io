@@ -2,7 +2,7 @@
 
 Home page (GitHub Pages user site) listing the websites I have built: https://vbarbanneau.github.io/
 
-Static site, no build step: `index.html`, `style.css`, `app.js` (vanilla JS), and the list of sites in `sites.json`. The page is `noindex` and `robots.txt` disallows crawling.
+Static site, no build step: `index.html`, `style.css`, `app.js` (vanilla JS), and the list of sites in `sites.json`. The home page is open to search engines (`robots.txt`, `sitemap.xml`); each site decides its own indexing (the current ones are `noindex`).
 
 ## Run locally
 

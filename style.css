@@ -65,6 +65,36 @@ h1 {
   text-wrap: pretty;
 }
 
+.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.me {                       /* identity + contact, top right */
+  grid-row: 1;
+  justify-self: end;
+  display: flex; flex-direction: row-reverse; align-items: center; gap: .9rem;
+  text-align: right;
+}
+@media (min-width: 700px) {
+  .top { grid-template-columns: 1fr auto; align-items: start; }
+  .me { grid-column: 2; }
+  .intro { grid-row: 1; }
+}
+.avatar {
+  flex: none; width: 56px; height: 56px;
+  border-radius: 50%; object-fit: cover;
+  border: 1px solid var(--line);
+}
+.handle { margin: 0 0 .2rem; font-weight: 600; }
+.links {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem 1.1rem;
+  font-size: .92rem;
+}
+.links a { color: var(--muted); text-underline-offset: .2em; }
+.links a:hover, .links a:focus-visible { color: var(--ink); }
+
 .grid {
   list-style: none; margin: 0; padding: 0;
   display: grid;
