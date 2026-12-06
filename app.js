@@ -161,6 +161,11 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (n) {
       n.alt = t[n.getAttribute("data-i18n-alt")];
     });
+    document.querySelectorAll("[data-i18n-label]").forEach(function (n) {
+      var label = t[n.getAttribute("data-i18n-label")];
+      n.setAttribute("aria-label", label);
+      n.title = label;
+    });
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
@@ -177,9 +182,11 @@
     });
   });
 
-  // The address is assembled here so it is not in the markup as plain text.
+  // The address and the number are assembled here so they are not in the markup as plain text.
   var address = "mailto:" + "vbarbanneau" + "@" + "gmail.com";
   document.querySelectorAll(".js-mail").forEach(function (a) { a.href = address; });
+  var whatsapp = "https://wa.me/" + "33" + "6" + "16884061";
+  document.querySelectorAll(".js-whatsapp").forEach(function (a) { a.href = whatsapp; });
 
   applyLang();
 

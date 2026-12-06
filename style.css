@@ -105,14 +105,21 @@ h1 {
   border-radius: 50%; object-fit: cover;
   border: 1px solid var(--line);
 }
-.handle { margin: 0 0 .2rem; font-weight: 600; }
+.handle { margin: 0 0 .55rem; font-weight: 600; }
+/* Contact icons: thin outline in a round button that fills on hover. */
 .links {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem 1.1rem;
-  font-size: .92rem;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem;
 }
-.links a { color: var(--muted); text-underline-offset: .2em; }
-.links a:hover, .links a:focus-visible { color: var(--ink); }
+.links a {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid #3a3a3f; color: var(--muted);
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.links a:hover, .links a:focus-visible { background: var(--ink); border-color: var(--ink); color: #000; }
+.links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.links .icon { width: 17px; height: 17px; fill: currentColor; }
 
 .grid {
   list-style: none; margin: 0; padding: 0;
