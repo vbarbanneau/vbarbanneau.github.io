@@ -53,13 +53,15 @@ main { padding-top: clamp(2.5rem, 6vw, 4rem); }
 }
 h1 {
   margin: 0;
-  font: 300 clamp(3.5rem, 14vw, 8.5rem)/.95 var(--serif);
+  max-width: 13ch;
+  font: 300 clamp(2.6rem, 8.5vw, 5.75rem)/1 var(--serif);
   letter-spacing: -.03em;
   font-variation-settings: "opsz" 144;
+  text-wrap: balance;
 }
 .lede {
   margin: 1.5rem 0 0;
-  max-width: 34ch;
+  max-width: 44ch;
   font-size: clamp(1.05rem, 2.4vw, 1.25rem);
   color: var(--muted);
   text-wrap: pretty;
@@ -70,15 +72,32 @@ h1 {
   grid-template-columns: 1fr;
   gap: 2rem;
 }
-.me {                       /* identity + contact, top right */
+.side {                     /* identity, contact and product logos, top right */
   grid-row: 1;
   justify-self: end;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1.75rem;
+}
+.me {
   display: flex; flex-direction: row-reverse; align-items: center; gap: .9rem;
   text-align: right;
 }
+.brands {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1.1rem;
+}
+.brands a { display: block; opacity: .9; transition: opacity .25s; }
+.brands a:hover, .brands a:focus-visible { opacity: 1; }
+.brands a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+/* Heights balance the two wordmarks optically (the Yardage one has more empty space). */
+.brands img { display: block; width: auto; height: 28px; }
+.brands .brand-yardage img { height: 36px; }
+@media (min-width: 700px) {
+  .brands img { height: 32px; }
+  .brands .brand-yardage img { height: 41px; }
+}
 @media (min-width: 700px) {
   .top { grid-template-columns: 1fr auto; align-items: start; }
-  .me { grid-column: 2; }
+  .side { grid-column: 2; }
   .intro { grid-row: 1; }
 }
 .avatar {
@@ -196,6 +215,28 @@ h1 {
 .card:focus-within::after { transform: scaleX(1); }
 
 .status { padding: 2rem 0; color: var(--muted); }
+
+/* Facts under the intro */
+.proof {
+  margin: 1.5rem 0 0;
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* How I work */
+.how { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.how .group-title { margin-bottom: 1.75rem; }
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+}
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; } }
+.step { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.step-num { margin: 0 0 .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); }
+.step-title { margin: 0 0 .5rem; font: 400 1.6rem/1.15 var(--serif); }
+.step-text { margin: 0; color: var(--muted); text-wrap: pretty; }
+.how-note { margin: 1.75rem 0 0; font-size: .92rem; color: var(--muted); }
 
 /* Year and technology under the description */
 .meta {

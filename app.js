@@ -10,7 +10,18 @@
   var TEXT = {
     en: {
       skip: "Skip to the list",
-      lede: "I design and build web apps and websites, from product sites to full business software. Each one is live and ready to explore.",
+      title: "From your business to working software.",
+      lede: "I work alongside the people who run the business, learn how it really works, and ship the tool they need: an app, a back office or a website, in weeks rather than quarters.",
+      proofApps: function (n) { return n + (n > 1 ? " business apps" : " business app"); },
+      proofSites: function (n) { return n + (n > 1 ? " websites" : " website"); },
+      howTitle: "How I work",
+      step1Title: "Immerse",
+      step1Text: "I spend time with the team, on site when it helps, to learn how the work is really done before writing a line.",
+      step2Title: "Ship",
+      step2Text: "A first usable version within weeks, then improvements every week, driven by what people actually use.",
+      step3Title: "Run",
+      step3Text: "I host it, maintain it and stay accountable for it, so the tool keeps working long after launch.",
+      howNote: "Modern, AI-assisted engineering lets me move at the pace of a small team.",
       portrait: "Portrait of vbarbanneau",
       email: "Email",
       appsNote: "Full products, built end to end.",
@@ -28,7 +39,18 @@
     },
     fr: {
       skip: "Aller à la liste",
-      lede: "Je conçois et développe des applications web et des sites, du site vitrine au logiciel métier complet. Chacun est en ligne, prêt à être exploré.",
+      title: "De votre métier au logiciel qui tourne.",
+      lede: "Je travaille aux côtés de ceux qui font tourner l’activité, j’apprends comment elle fonctionne vraiment, et je livre l’outil qu’il leur faut : une app, un back-office ou un site, en quelques semaines plutôt qu’en quelques trimestres.",
+      proofApps: function (n) { return n + (n > 1 ? " apps métier" : " app métier"); },
+      proofSites: function (n) { return n + " sites"; },
+      howTitle: "Ma méthode",
+      step1Title: "S’immerger",
+      step1Text: "Je passe du temps avec l’équipe, sur place quand c’est utile, pour comprendre comment le travail se fait vraiment avant d’écrire une ligne.",
+      step2Title: "Livrer",
+      step2Text: "Une première version utilisable en quelques semaines, puis des améliorations chaque semaine, guidées par l’usage réel.",
+      step3Title: "Faire tourner",
+      step3Text: "Je l’héberge, je le maintiens et j’en reste responsable : l’outil continue de tourner bien après le lancement.",
+      howNote: "Des méthodes de développement modernes, assistées par l’IA, me permettent d’avancer au rythme d’une petite équipe.",
       portrait: "Portrait de vbarbanneau",
       email: "E-mail",
       appsNote: "Des produits complets, conçus de bout en bout.",
@@ -115,6 +137,17 @@
     });
   }
 
+  // Facts under the intro, counted from sites.json.
+  function renderProof() {
+    var proof = document.getElementById("proof");
+    if (!sites || !proof) return;
+    var t = TEXT[lang];
+    var apps = sites.filter(function (s) { return s.category === "app"; }).length;
+    var others = sites.length - apps;
+    proof.textContent = [t.proofApps(apps), t.proofSites(others), "2026"].join(" · ");
+    proof.hidden = false;
+  }
+
   function applyLang() {
     var t = TEXT[lang];
     document.documentElement.lang = lang;
@@ -129,6 +162,7 @@
     });
     if (!statut.hidden) statut.textContent = t.error;
     renderCards();
+    renderProof();
   }
 
   document.querySelectorAll("[data-lang]").forEach(function (b) {
@@ -153,6 +187,7 @@
     .then(function (data) {
       sites = data;
       renderCards();
+      renderProof();
     })
     .catch(function () {
       statut.hidden = false;
