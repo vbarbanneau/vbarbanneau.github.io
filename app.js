@@ -19,12 +19,12 @@
       step1Text: "I spend time with the team, on site when it helps, to learn how the work is really done before writing a line.",
       step2Title: "Ship",
       step2Text: "A first usable version within weeks, then improvements every week, driven by what people actually use.",
-      step3Title: "Run",
-      step3Text: "I host it, maintain it and stay accountable for it, so the tool keeps working long after launch.",
+      step3Title: "Keep improving",
+      step3Text: "I host it, maintain it and keep shipping new features, so the tool keeps up with the business and with what technology now makes possible.",
       howNote: "Modern, AI-assisted engineering lets me move at the pace of a small team.",
       portrait: "Portrait of Victor",
       email: "Email",
-      appsNote: "Full products, built end to end.",
+      appsNote: "Live products, in continuous development.",
       sitesNote: "Product sites, redesign concepts and previews.",
       contactTitle: "Have a project in mind?",
       contactText: "From a simple website to a full business app: tell me about your business.",
@@ -48,12 +48,12 @@
       step1Text: "Je passe du temps avec l’équipe, sur place quand c’est utile, pour comprendre comment le travail se fait vraiment avant d’écrire une ligne.",
       step2Title: "Livrer",
       step2Text: "Une première version utilisable en quelques semaines, puis des améliorations chaque semaine, guidées par l’usage réel.",
-      step3Title: "Faire tourner",
-      step3Text: "Je l’héberge, je le maintiens et j’en reste responsable : l’outil continue de tourner bien après le lancement.",
+      step3Title: "Faire évoluer",
+      step3Text: "Je l’héberge, je le maintiens et je continue d’y ajouter des fonctionnalités : l’outil suit l’activité et ce que la technologie permet aujourd’hui.",
       howNote: "Des méthodes de développement modernes, assistées par l’IA, me permettent d’avancer au rythme d’une petite équipe.",
       portrait: "Portrait de Victor",
       email: "E-mail",
-      appsNote: "Des produits complets, conçus de bout en bout.",
+      appsNote: "Des produits en ligne, en développement continu.",
       sitesNote: "Sites produits, concepts de refonte et aperçus.",
       contactTitle: "Un projet en tête ?",
       contactText: "Du simple site vitrine à l’app métier complète : parlez-moi de votre activité.",
@@ -109,6 +109,8 @@
     body.appendChild(el("p", "label", field(site, "label")));
     body.appendChild(el("h3", "name", site.name));
     body.appendChild(el("p", "desc", field(site, "description")));
+    var status = field(site, "status");
+    if (status) body.appendChild(el("p", "status-line", status));
     var role = field(site, "role");
     if (role) body.appendChild(el("p", "role", role));
     if (site.meta) body.appendChild(el("p", "meta", site.meta));

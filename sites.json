@@ -25,12 +25,14 @@
     "url": "https://auth.yardage.io/",
     "image": "assets/yardage-club.webp",
     "accent": "#00ffbf",
+    "status": "In active development: new features keep shipping.",
     "role": "Founder: I lead sales and work hands-on on the product and the code.",
     "meta": "2026 · Next.js",
     "fr": {
       "label": "App · Gestion de golf",
       "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec une instance par club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club en brouillon à relire et publier. Connexion requise.",
-      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code."
+      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code.",
+      "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
     }
   },
   {
@@ -42,12 +44,14 @@
     "url": "https://app.brigades.io/",
     "image": "assets/brigades-app.webp",
     "accent": "#009360",
-    "role": "Founder: I built it on my own, from product to code.",
+    "status": "In active development: new features keep shipping.",
+    "role": "Founder: I build it on my own, from product to code.",
     "meta": "2026 · Next.js",
     "fr": {
       "label": "App en ligne · Gestion de restaurant",
       "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord.",
-      "role": "Fondateur : je l’ai conçu et développé seul, du produit au code."
+      "role": "Fondateur : je le conçois et le développe seul, du produit au code.",
+      "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
     }
   },
   {
@@ -59,12 +63,12 @@
     "url": "https://www.brigades.io/",
     "image": "assets/brigades.webp",
     "accent": "#009360",
-    "role": "Founder: I built it on my own, from product to code.",
+    "role": "Founder: I build Brigades on my own, from product to code.",
     "meta": "2026 · Astro",
     "fr": {
       "label": "Site en ligne · Logiciel pour restaurants",
       "description": "Site de présentation de Brigades, en français et en anglais : ce que l’app fait pour la salle, la cuisine et le bureau, les tarifs et la FAQ. Chaque capture du site est une vraie image de l’app.",
-      "role": "Fondateur : je l’ai conçu et développé seul, du produit au code."
+      "role": "Fondateur : je conçois et développe Brigades seul, du produit au code."
     }
   },
   {
