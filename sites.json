@@ -15,6 +15,21 @@
     }
   },
   {
+    "slug": "yardage-club",
+    "category": "app",
+    "name": "Yardage Club",
+    "label": "App · Golf management",
+    "description": "Golf management platform built around the map of the course, with one instance per club. The thumbnail shows its Studio, where a course is drawn with its high-definition layers, then sent to the club as a draft to review and publish. Sign-in required.",
+    "url": "https://auth.yardage.io/",
+    "image": "assets/yardage-club.webp",
+    "accent": "#00ffbf",
+    "meta": "2026 · Next.js",
+    "fr": {
+      "label": "App · Gestion de golf",
+      "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec une instance par club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club en brouillon à relire et publier. Connexion requise."
+    }
+  },
+  {
     "slug": "brigades-app",
     "category": "app",
     "name": "Brigades app",
