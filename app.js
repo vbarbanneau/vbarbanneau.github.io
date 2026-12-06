@@ -22,7 +22,7 @@
       step3Title: "Run",
       step3Text: "I host it, maintain it and stay accountable for it, so the tool keeps working long after launch.",
       howNote: "Modern, AI-assisted engineering lets me move at the pace of a small team.",
-      portrait: "Portrait of vbarbanneau",
+      portrait: "Portrait of Victor",
       email: "Email",
       appsNote: "Full products, built end to end.",
       sitesNote: "Product sites, redesign concepts and previews.",
@@ -51,7 +51,7 @@
       step3Title: "Faire tourner",
       step3Text: "Je l’héberge, je le maintiens et j’en reste responsable : l’outil continue de tourner bien après le lancement.",
       howNote: "Des méthodes de développement modernes, assistées par l’IA, me permettent d’avancer au rythme d’une petite équipe.",
-      portrait: "Portrait de vbarbanneau",
+      portrait: "Portrait de Victor",
       email: "E-mail",
       appsNote: "Des produits complets, conçus de bout en bout.",
       sitesNote: "Sites produits, concepts de refonte et aperçus.",
@@ -109,6 +109,8 @@
     body.appendChild(el("p", "label", field(site, "label")));
     body.appendChild(el("h3", "name", site.name));
     body.appendChild(el("p", "desc", field(site, "description")));
+    var role = field(site, "role");
+    if (role) body.appendChild(el("p", "role", role));
     if (site.meta) body.appendChild(el("p", "meta", site.meta));
 
     var a = el("a", "go");

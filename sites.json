@@ -8,10 +8,12 @@
     "url": "https://yardage.io/",
     "image": "assets/yardage.webp",
     "accent": "#00ffbf",
+    "role": "Founder: I lead sales and work hands-on on the product and the code.",
     "meta": "2026 · Astro",
     "fr": {
       "label": "Site en ligne · Logiciel de gestion de golf",
-      "description": "Site de Yardage Club, logiciel de gestion de golf construit autour de la carte du parcours : direction, club-house et équipe terrain sur une même carte. L’accueil s’ouvre sur un survol 3D d’un parcours."
+      "description": "Site de Yardage Club, logiciel de gestion de golf construit autour de la carte du parcours : direction, club-house et équipe terrain sur une même carte. L’accueil s’ouvre sur un survol 3D d’un parcours.",
+      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code."
     }
   },
   {
@@ -23,10 +25,12 @@
     "url": "https://auth.yardage.io/",
     "image": "assets/yardage-club.webp",
     "accent": "#00ffbf",
+    "role": "Founder: I lead sales and work hands-on on the product and the code.",
     "meta": "2026 · Next.js",
     "fr": {
       "label": "App · Gestion de golf",
-      "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec une instance par club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club en brouillon à relire et publier. Connexion requise."
+      "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec une instance par club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club en brouillon à relire et publier. Connexion requise.",
+      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code."
     }
   },
   {
