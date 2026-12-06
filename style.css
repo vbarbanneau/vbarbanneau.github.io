@@ -1,23 +1,15 @@
 :root {
-  --bg: #f4f1ea;
-  --surface: #fbfaf6;
-  --ink: #17171a;
-  --muted: #5f5c55;
-  --line: #ddd8cc;
-  --focus: #17171a;
+  /* Dark theme only */
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --surface: #151518;
+  --ink: #f1eee6;
+  --muted: #a19d93;
+  --line: #2a2a2e;
+  --focus: #f1eee6;
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter: 16px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #101012;
-    --surface: #17171a;
-    --ink: #f1eee6;
-    --muted: #a19d93;
-    --line: #2a2a2e;
-    --focus: #f1eee6;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -38,6 +30,13 @@ a { color: inherit; }
 }
 .skip:focus { top: var(--gutter); }
 
+/* Hero band with the galaxy */
+.hero {
+  background: #000 url("assets/galaxy.webp") center calc(100% + 40px) / 100% auto no-repeat;
+}
+.hero .top { padding-bottom: clamp(6rem, 13vw, 11rem); }
+@media (max-width: 900px) { .hero { background-size: 900px auto; background-position: center bottom; } .hero .top { padding-bottom: 9.5rem; } }
+
 .top, main, .foot {
   width: 100%;
   max-width: 1240px;
@@ -45,6 +44,7 @@ a { color: inherit; }
   padding-inline: var(--gutter);
 }
 .top { padding-block: clamp(3rem, 9vw, 7rem) clamp(2rem, 5vw, 3.5rem); }
+main { padding-top: clamp(2.5rem, 6vw, 4rem); }
 .kicker {
   margin: 0 0 1rem;
   font-size: .78rem; font-weight: 600;

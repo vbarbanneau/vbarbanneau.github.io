@@ -10,7 +10,7 @@
   var TEXT = {
     en: {
       skip: "Skip to the list",
-      lede: "I design and build web apps and websites for restaurants, hotels and golf clubs. Each one is live and ready to explore.",
+      lede: "I design and build web apps and websites, from product sites to full business software. Each one is live and ready to explore.",
       portrait: "Portrait of vbarbanneau",
       email: "Email",
       appsNote: "Full products, built end to end.",
@@ -28,7 +28,7 @@
     },
     fr: {
       skip: "Aller à la liste",
-      lede: "Je conçois et développe des applications web et des sites pour les restaurants, les hôtels et les golfs. Chacun est en ligne, prêt à être exploré.",
+      lede: "Je conçois et développe des applications web et des sites, du site vitrine au logiciel métier complet. Chacun est en ligne, prêt à être exploré.",
       portrait: "Portrait de vbarbanneau",
       email: "E-mail",
       appsNote: "Des produits complets, conçus de bout en bout.",
