@@ -42,10 +42,12 @@
     "url": "https://app.brigades.io/",
     "image": "assets/brigades-app.webp",
     "accent": "#009360",
+    "role": "Founder: I built it on my own, from product to code.",
     "meta": "2026 · Next.js",
     "fr": {
       "label": "App en ligne · Gestion de restaurant",
-      "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord."
+      "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord.",
+      "role": "Fondateur : je l’ai conçu et développé seul, du produit au code."
     }
   },
   {
@@ -57,10 +59,12 @@
     "url": "https://www.brigades.io/",
     "image": "assets/brigades.webp",
     "accent": "#009360",
+    "role": "Founder: I built it on my own, from product to code.",
     "meta": "2026 · Astro",
     "fr": {
       "label": "Site en ligne · Logiciel pour restaurants",
-      "description": "Site de présentation de Brigades, en français et en anglais : ce que l’app fait pour la salle, la cuisine et le bureau, les tarifs et la FAQ. Chaque capture du site est une vraie image de l’app."
+      "description": "Site de présentation de Brigades, en français et en anglais : ce que l’app fait pour la salle, la cuisine et le bureau, les tarifs et la FAQ. Chaque capture du site est une vraie image de l’app.",
+      "role": "Fondateur : je l’ai conçu et développé seul, du produit au code."
     }
   },
   {
