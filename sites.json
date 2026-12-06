@@ -7,7 +7,12 @@
     "description": "Website of Yardage Club, golf management software built around the map of the course: management, the clubhouse and the course team on one map. The home page opens on a 3D flyover of a course.",
     "url": "https://yardage.io/",
     "image": "assets/yardage.webp",
-    "accent": "#00ffbf"
+    "accent": "#00ffbf",
+    "meta": "2026 · Astro",
+    "fr": {
+      "label": "Site en ligne · Logiciel de gestion de golf",
+      "description": "Site de Yardage Club, logiciel de gestion de golf construit autour de la carte du parcours : direction, club-house et équipe terrain sur une même carte. L’accueil s’ouvre sur un survol 3D d’un parcours."
+    }
   },
   {
     "slug": "brigades-app",
@@ -17,7 +22,12 @@
     "description": "The Brigades web app itself: till, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
     "url": "https://app.brigades.io/",
     "image": "assets/brigades-app.webp",
-    "accent": "#009360"
+    "accent": "#009360",
+    "meta": "2026 · Next.js",
+    "fr": {
+      "label": "App en ligne · Gestion de restaurant",
+      "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord."
+    }
   },
   {
     "slug": "brigades",
@@ -27,7 +37,12 @@
     "description": "Marketing site for Brigades, in French and English: what the app does for the dining room, the kitchen and the office, pricing and FAQ. Every screenshot on it is a real capture of the app.",
     "url": "https://www.brigades.io/",
     "image": "assets/brigades.webp",
-    "accent": "#009360"
+    "accent": "#009360",
+    "meta": "2026 · Astro",
+    "fr": {
+      "label": "Site en ligne · Logiciel pour restaurants",
+      "description": "Site de présentation de Brigades, en français et en anglais : ce que l’app fait pour la salle, la cuisine et le bureau, les tarifs et la FAQ. Chaque capture du site est une vraie image de l’app."
+    }
   },
   {
     "slug": "napoletano",
@@ -37,7 +52,12 @@
     "description": "Redesign of the website of a Neapolitan trattoria on rue Mirabeau: the menu reads like a printed card, with a gallery and booking, in a navy-blue dining room. Preview built with Astro.",
     "url": "https://vbarbanneau.github.io/napoletano/",
     "image": "assets/napoletano.webp",
-    "accent": "#c0412a"
+    "accent": "#c0412a",
+    "meta": "2026 · Astro",
+    "fr": {
+      "label": "Aperçu · Restaurant italien · Deauville",
+      "description": "Refonte du site d’une trattoria napolitaine rue Mirabeau : la carte se lit comme un menu imprimé, avec galerie et réservation, dans une salle bleu marine. Aperçu réalisé avec Astro."
+    }
   },
   {
     "slug": "paris-jadore",
@@ -47,7 +67,12 @@
     "description": "Unofficial redesign concept for a five-star hotel for couples in Les Batignolles: eight themed décors, private jacuzzis, a spa you can book for yourselves at night, and a restaurant under a glass roof.",
     "url": "https://vbarbanneau.github.io/paris-jadore/",
     "image": "assets/paris-jadore.webp",
-    "accent": "#c9a44f"
+    "accent": "#c9a44f",
+    "meta": "2026 · HTML & CSS",
+    "fr": {
+      "label": "Concept · Hôtel 5★ · Paris 17e",
+      "description": "Concept de refonte non officiel pour un hôtel cinq étoiles pour les couples aux Batignolles : huit décors à thème, jacuzzis privatifs, un spa à réserver pour soi la nuit et un restaurant sous verrière."
+    }
   },
   {
     "slug": "secret-de-paris",
@@ -57,6 +82,11 @@
     "description": "Unofficial redesign concept for a romantic hotel: six monument-themed rooms (Moulin Rouge, Eiffel Tower, Orsay…), a jacuzzi for two and a private spa, behind a keyhole on a plum background.",
     "url": "https://vbarbanneau.github.io/secret-de-paris/",
     "image": "assets/secret-de-paris.webp",
-    "accent": "#9b6a8f"
+    "accent": "#9b6a8f",
+    "meta": "2026 · HTML & CSS",
+    "fr": {
+      "label": "Concept · Hôtel 4★ · Paris 9e",
+      "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, derrière un trou de serrure sur fond prune."
+    }
   }
 ]

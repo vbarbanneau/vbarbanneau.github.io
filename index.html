@@ -4,40 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps &amp; sites · vbarbanneau</title>
-  <meta name="description" content="Websites and apps I have built: golf and restaurant software, hotel redesign concepts and a restaurant preview, each one live to explore.">
+  <meta name="description" content="I design and build web apps and websites for restaurants, hotels and golf clubs. Each one is live and ready to explore.">
   <link rel="canonical" href="https://vbarbanneau.github.io/">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Apps &amp; sites">
-  <meta property="og:description" content="Websites and apps I have built: golf and restaurant software, hotel redesign concepts and a restaurant preview.">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="Apps &amp; sites · vbarbanneau">
+  <meta property="og:description" content="Web apps and websites for restaurants, hotels and golf clubs, each one live and ready to explore.">
   <meta property="og:url" content="https://vbarbanneau.github.io/">
-  <meta property="og:image" content="https://vbarbanneau.github.io/assets/paris-jadore.webp">
+  <meta property="og:image" content="https://vbarbanneau.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="750">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Apps &amp; sites by vbarbanneau">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#liste">Skip to the list</a>
+  <a class="skip" href="#liste" data-i18n="skip">Skip to the list</a>
   <header class="top">
     <div class="intro">
       <p class="kicker">Portfolio</p>
       <h1>Apps &amp; sites</h1>
-      <p class="lede">Web apps and websites I have built, each one live and ready to explore.</p>
+      <p class="lede" data-i18n="lede">I design and build web apps and websites for restaurants, hotels and golf clubs. Each one is live and ready to explore.</p>
     </div>
     <div class="me">
-      <img class="avatar" src="assets/avatar.webp" width="96" height="96" alt="Portrait of vbarbanneau">
+      <img class="avatar" src="assets/avatar.webp" width="96" height="96" alt="Portrait of vbarbanneau" data-i18n-alt="portrait">
       <div>
         <p class="handle">vbarbanneau</p>
         <ul class="links" aria-label="Contact">
-          <li><a id="mail" data-user="vbarbanneau" data-domain="gmail.com" href="#contact">Email</a></li>
+          <li><a class="js-mail" href="#contact" data-i18n="email">Email</a></li>
           <li><a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener">LinkedIn</a></li>
           <li><a href="https://github.com/vbarbanneau" rel="me noopener">GitHub</a></li>
         </ul>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" lang="en">EN</button>
+          <button type="button" data-lang="fr" lang="fr">FR</button>
+        </div>
       </div>
     </div>
   </header>
@@ -46,24 +53,33 @@
     <section class="group" aria-labelledby="apps-title">
       <div class="group-head">
         <h2 class="group-title" id="apps-title">Apps</h2>
-        <p class="group-note">Full products, built end to end.</p>
+        <p class="group-note" data-i18n="appsNote">Full products, built end to end.</p>
       </div>
       <ul class="grid grid-apps" id="apps"></ul>
     </section>
     <section class="group" aria-labelledby="sites-title">
       <div class="group-head">
         <h2 class="group-title" id="sites-title">Sites</h2>
-        <p class="group-note">Product sites, redesign concepts and previews.</p>
+        <p class="group-note" data-i18n="sitesNote">Product sites, redesign concepts and previews.</p>
       </div>
       <ul class="grid" id="sites"></ul>
     </section>
     <p class="status" id="statut" role="status" hidden></p>
     <noscript><p class="status">This page needs JavaScript to show the list. Apps: <a href="https://app.brigades.io/">Brigades app</a>. Sites: <a href="https://yardage.io/">Yardage</a>, <a href="https://www.brigades.io/">Brigades</a>, <a href="https://vbarbanneau.github.io/napoletano/">Napoletano</a>, <a href="https://vbarbanneau.github.io/paris-jadore/">Paris j'Adore</a>, <a href="https://vbarbanneau.github.io/secret-de-paris/">Secret de Paris</a>.</p></noscript>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact-title" id="contact-title" data-i18n="contactTitle">Have a project in mind?</h2>
+      <p class="contact-text" data-i18n="contactText">A web app, a new website or a redesign: write to me and tell me about it.</p>
+      <p class="contact-actions">
+        <a class="button js-mail" href="#contact" data-i18n="contactButton">Email me</a>
+        <a class="contact-alt" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" data-i18n="contactLinkedin">or find me on LinkedIn</a>
+      </p>
+    </section>
   </main>
 
   <footer class="foot">
-    <p>Concepts and previews are unofficial redesign proposals; their photos belong to the businesses shown.</p>
-    <p><a href="https://github.com/vbarbanneau?tab=repositories&amp;q=topic%3Asite">vbarbanneau on GitHub</a></p>
+    <p data-i18n="footNote">Concepts and previews are unofficial redesign proposals; their photos belong to the businesses shown.</p>
+    <p><a href="https://github.com/vbarbanneau?tab=repositories&amp;q=topic%3Asite" data-i18n="footGithub">vbarbanneau on GitHub</a></p>
   </footer>
 
   <script src="app.js"></script>

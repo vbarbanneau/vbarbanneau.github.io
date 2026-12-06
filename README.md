@@ -28,6 +28,8 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    | `url` | public address of the site |
    | `image` | thumbnail path, e.g. `assets/<slug>.webp` |
    | `accent` | accent line and dot colour (hex) |
+   | `meta` | year and technology, e.g. `2026 · Astro` |
+   | `fr` | French `label` and `description` (the page switches between English and French) |
 
 2. **Add a thumbnail** to `assets/`: a capture of the live site's home page at 1440 × 900, scaled to 1200 × 750, as WebP (under 200 KB). The existing captures were made with Playwright; the scripts live in `_work/` (ignored by Git).
 
