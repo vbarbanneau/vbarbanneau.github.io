@@ -106,6 +106,12 @@
     img.decoding = "async";
     img.alt = t.homeOf + site.name;
     fig.appendChild(img);
+    if (site.protected) {
+      // Decorative: the "access" line below says it in words.
+      var lock = el("span", "shot-lock");
+      lock.setAttribute("aria-hidden", "true");
+      fig.appendChild(lock);
+    }
 
     var body = el("div", "body");
     body.appendChild(el("p", "label", field(site, "label")));
