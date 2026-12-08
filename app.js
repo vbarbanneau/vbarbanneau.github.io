@@ -34,6 +34,7 @@
       footGithub: "vbarbanneau on GitHub",
       openApp: "Open the app",
       visitSite: "Visit the site",
+      protected: "Password required",
       homeOf: "Home page of ",
       error: "The list could not be loaded. Please reload the page."
     },
@@ -63,6 +64,7 @@
       footGithub: "vbarbanneau sur GitHub",
       openApp: "Ouvrir l’app",
       visitSite: "Voir le site",
+      protected: "Accès sur mot de passe",
       homeOf: "Page d’accueil de ",
       error: "La liste n’a pas pu être chargée. Rechargez la page."
     }
@@ -114,6 +116,8 @@
     var role = field(site, "role");
     if (role) body.appendChild(el("p", "role", role));
     if (site.meta) body.appendChild(el("p", "meta", site.meta));
+    // Private preview: the site asks for a password that I send to the business.
+    if (site.protected) body.appendChild(el("p", "access", t.protected));
 
     var a = el("a", "go");
     a.href = site.url;

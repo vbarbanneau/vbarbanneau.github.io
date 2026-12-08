@@ -31,6 +31,7 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    | `status` | optional: development status, shown with a pulsing dot (used on the apps) |
    | `role` | optional: my role on the project, shown above `meta` |
    | `meta` | year and technology, e.g. `2026 · Astro` |
+   | `protected` | optional: `true` when the site is a private preview behind a password; the card says so |
    | `fr` | French `label`, `description`, `status` and `role` (the page switches between English and French) |
 
 2. **Add a thumbnail** to `assets/`: a capture of the live site's home page at 1440 × 900, scaled to 1200 × 750, as WebP (under 200 KB). The existing captures were made with Playwright; the scripts live in `_work/` (ignored by Git).
