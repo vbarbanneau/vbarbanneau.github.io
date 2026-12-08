@@ -35,6 +35,11 @@
       openApp: "Open the app",
       visitSite: "Visit the site",
       protected: "Password required",
+      pricingLink: "Website pricing",
+      pricingTitle: "Pricing (in French)",
+      pricingPdf: "Download the PDF",
+      pricingAlt: "Website pricing grid. Site: Essentiel €1,900, Signature €3,500, custom from €5,000. Monthly plans: hosting €39, follow-up €89, partner €169. One-off: small change €40, new page €250, page translation €80, extra hour €60.",
+      close: "Close",
       homeOf: "Home page of ",
       error: "The list could not be loaded. Please reload the page."
     },
@@ -65,6 +70,11 @@
       openApp: "Ouvrir l’app",
       visitSite: "Voir le site",
       protected: "Accès sur mot de passe",
+      pricingLink: "Grille tarifaire",
+      pricingTitle: "Grille tarifaire",
+      pricingPdf: "Télécharger le PDF",
+      pricingAlt: "Grille tarifaire. Création du site : Essentiel 1 900 €, Signature 3 500 €, sur mesure à partir de 5 000 €. Abonnements : Hébergement 39 €, Suivi 89 €, Partenaire 169 € par mois. À l’unité : petite modification 40 €, nouvelle page 250 €, traduction d’une page 80 €, heure supplémentaire 60 €.",
+      close: "Fermer",
       homeOf: "Page d’accueil de ",
       error: "La liste n’a pas pu être chargée. Rechargez la page."
     }
@@ -197,6 +207,20 @@
   document.querySelectorAll(".js-mail").forEach(function (a) { a.href = address; });
   var whatsapp = "https://wa.me/" + "33" + "6" + "16884061";
   document.querySelectorAll(".js-whatsapp").forEach(function (a) { a.href = whatsapp; });
+
+  // Pricing brochure: opens in a dialog; without JavaScript the link shows the image itself.
+  var viewer = document.getElementById("pricing");
+  if (viewer && typeof viewer.showModal === "function") {
+    document.querySelectorAll(".js-pricing").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector(".js-close").addEventListener("click", function () { viewer.close(); });
+    // A click on the dark backdrop (the dialog box itself, outside its content) closes it.
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+  }
 
   applyLang();
 

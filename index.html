@@ -72,6 +72,7 @@
       <div class="group-head">
         <h2 class="group-title" id="sites-title">Sites</h2>
         <p class="group-note" data-i18n="sitesNote">Product sites, redesign concepts and previews.</p>
+        <a class="pricing-link js-pricing" href="assets/pricing.webp" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span data-i18n="pricingLink">Website pricing</span></a>
       </div>
       <ul class="grid" id="sites"></ul>
     </section>
@@ -117,6 +118,16 @@
       <p><a href="https://github.com/vbarbanneau?tab=repositories&amp;q=topic%3Asite" data-i18n="footGithub">vbarbanneau on GitHub</a></p>
     </footer>
   </div>
+
+  <!-- Website pricing brochure (French), opened from the Sites heading -->
+  <dialog class="viewer" id="pricing" aria-labelledby="pricing-title">
+    <div class="viewer-bar">
+      <p class="viewer-title" id="pricing-title" data-i18n="pricingTitle">Website pricing</p>
+      <a class="viewer-pdf" href="assets/pricing.pdf" download="grille-tarifaire.pdf" data-i18n="pricingPdf">Download the PDF</a>
+      <button type="button" class="viewer-close js-close" aria-label="Close" title="Close" data-i18n-label="close"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+    </div>
+    <img src="assets/pricing.webp" width="1588" height="2246" loading="lazy" decoding="async" alt="Website pricing grid" data-i18n-alt="pricingAlt">
+  </dialog>
 
   <script src="app.js"></script>
 </body>

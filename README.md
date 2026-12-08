@@ -43,3 +43,7 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    ```
 
 No tracking and no third-party scripts: only the fonts come from Google Fonts.
+
+## Website pricing
+
+The "Website pricing" link next to the Sites heading opens the pricing brochure (in French) in a dialog. It shows `assets/pricing.webp` and offers `assets/pricing.pdf` for download. Both are exported from the brochure source, which is kept outside this repo: when the prices change, export it again and replace the two files.
