@@ -36,9 +36,10 @@
       visitSite: "Visit the site",
       protected: "Password required",
       pricingLink: "Website pricing",
-      pricingTitle: "Pricing (in French)",
+      pricingTitle: "Website pricing",
+      pricingFile: "website-pricing.pdf",
       pricingPdf: "Download the PDF",
-      pricingAlt: "Website pricing grid. Site: Essentiel €1,900, Signature €3,500, custom from €5,000. Monthly plans: hosting €39, follow-up €89, partner €169. One-off: small change €40, new page €250, page translation €80, extra hour €60.",
+      pricingAlt: "Website pricing grid. Your website: Essential €1,900, Signature €3,500, Custom from €5,000. Monthly plans: Hosting €39, Care €89, Partner €169. One-off: small change €40, new page €250, page translation €80, additional hour €60.",
       close: "Close",
       homeOf: "Home page of ",
       error: "The list could not be loaded. Please reload the page."
@@ -72,6 +73,7 @@
       protected: "Accès sur mot de passe",
       pricingLink: "Grille tarifaire",
       pricingTitle: "Grille tarifaire",
+      pricingFile: "grille-tarifaire.pdf",
       pricingPdf: "Télécharger le PDF",
       pricingAlt: "Grille tarifaire. Création du site : Essentiel 1 900 €, Signature 3 500 €, sur mesure à partir de 5 000 €. Abonnements : Hébergement 39 €, Suivi 89 €, Partenaire 169 € par mois. À l’unité : petite modification 40 €, nouvelle page 250 €, traduction d’une page 80 €, heure supplémentaire 60 €.",
       close: "Fermer",
@@ -185,6 +187,13 @@
       var label = t[n.getAttribute("data-i18n-label")];
       n.setAttribute("aria-label", label);
       n.title = label;
+    });
+    // The pricing brochure exists in both languages: assets/pricing-en.* and assets/pricing-fr.*
+    document.querySelectorAll(".js-pricing").forEach(function (a) { a.href = "assets/pricing-" + lang + ".webp"; });
+    document.querySelectorAll(".js-pricing-img").forEach(function (i) { i.src = "assets/pricing-" + lang + ".webp"; });
+    document.querySelectorAll(".js-pricing-pdf").forEach(function (a) {
+      a.href = "assets/pricing-" + lang + ".pdf";
+      a.setAttribute("download", t.pricingFile);
     });
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
