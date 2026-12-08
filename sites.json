@@ -88,6 +88,22 @@
     }
   },
   {
+    "slug": "pepet-conseil",
+    "category": "site",
+    "name": "Pepet Conseil",
+    "label": "Preview · Wealth advisory firm · Cannes",
+    "description": "Website for a wealth and investment advisory firm in Cannes, built on its logo: black and white, spaced serif capitals and a handwritten monogram. Approach, areas of advice, the firm and contact, with no scripts and no trackers.",
+    "url": "https://vbarbanneau.github.io/pepet-conseil/",
+    "protected": true,
+    "image": "assets/pepet-conseil.webp",
+    "accent": "#d8d2c4",
+    "meta": "2026 · HTML & CSS",
+    "fr": {
+      "label": "Aperçu · Cabinet de conseil patrimonial · Cannes",
+      "description": "Site d’un cabinet de conseil en patrimoine et en investissement à Cannes, construit sur son logo : noir et blanc, capitales à empattements espacées et monogramme manuscrit. Approche, domaines, le cabinet et contact, sans script ni traceur."
+    }
+  },
+  {
     "slug": "paris-jadore",
     "category": "site",
     "name": "Paris j'Adore Hotel & Spa",
