@@ -25,12 +25,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home" data-root="">
+  <!-- The header, "How I work", contact and footer are repeated in index.html, apps/index.html and sites/index.html: keep them identical. -->
   <a class="skip" href="#liste" data-i18n="skip">Skip to the list</a>
   <div class="hero">
   <header class="top">
     <div class="intro">
-      <p class="kicker">Portfolio</p>
+      <nav class="tabs" aria-label="Pages" data-i18n-label="navLabel">
+        <a href="./" aria-current="page" data-i18n="navHome">Overview</a>
+        <a href="apps/" data-i18n="navApps">Apps</a>
+        <a href="sites/" data-i18n="navSites">Websites</a>
+      </nav>
       <h1 data-i18n="title">From your business to working software.</h1>
       <p class="lede" data-i18n="lede">I work alongside the people who run the business, learn how it really works, and ship the tool they need: an app, a back office or a website, in weeks rather than quarters.</p>
       <p class="proof" id="proof" hidden></p>
@@ -61,23 +66,35 @@
   </div>
 
   <main id="liste">
-    <section class="group" aria-labelledby="apps-title">
-      <div class="group-head">
-        <h2 class="group-title" id="apps-title">Apps</h2>
-        <p class="group-note" data-i18n="appsNote">Live products, in continuous development.</p>
-      </div>
-      <ul class="grid grid-apps" id="apps"></ul>
+    <section class="group" aria-label="Apps and websites" data-i18n-label="entriesLabel">
+      <ul class="grid grid-entries">
+      <li class="card entry" style="--accent: #00ffbf">
+        <div class="entry-shots" aria-hidden="true">
+          <img src="assets/yardage-club.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
+          <img src="assets/brigades-app.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
+        </div>
+        <div class="body">
+          <p class="label" data-i18n="entryAppsLabel">Proofs of concept · Yardage Club, Brigades</p>
+          <h2 class="entry-title" data-i18n="entryAppsTitle">Business apps</h2>
+          <p class="desc" data-i18n="entryAppsText">Software built around how a business really runs: golf course management on the map of the course, till, kitchen and stock for restaurants.</p>
+          <a class="go" href="apps/"><span data-i18n="entryAppsGo">See the apps</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      <li class="card entry" style="--accent: #c9a44f">
+        <div class="entry-shots" aria-hidden="true">
+          <img src="assets/brigades.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
+          <img src="assets/yardage.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
+        </div>
+        <div class="body">
+          <p class="label" data-i18n="entrySitesLabel">Proofs of concept · Yardage, Brigades · Client previews</p>
+          <h2 class="entry-title" data-i18n="entrySitesTitle">Websites</h2>
+          <p class="desc" data-i18n="entrySitesText">Fast websites with no trackers, each delivered with a measured before and after report.</p>
+          <a class="go" href="sites/"><span data-i18n="entrySitesGo">See the websites</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      </ul>
     </section>
-    <section class="group" aria-labelledby="sites-title">
-      <div class="group-head">
-        <h2 class="group-title" id="sites-title">Sites</h2>
-        <p class="group-note" data-i18n="sitesNote">Product sites, redesign concepts and previews.</p>
-        <a class="pricing-link js-pricing" href="assets/pricing-en.webp" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span data-i18n="pricingLink">Website pricing</span></a>
-      </div>
-      <ul class="grid" id="sites"></ul>
-    </section>
-    <p class="status" id="statut" role="status" hidden></p>
-    <noscript><p class="status">This page needs JavaScript to show the list. Apps: <a href="https://auth.yardage.io/">Yardage Club</a>, <a href="https://app.brigades.io/">Brigades app</a>. Sites: <a href="https://yardage.io/">Yardage</a>, <a href="https://www.brigades.io/">Brigades</a>, <a href="https://vbarbanneau.github.io/napoletano/">Napoletano</a>, <a href="https://vbarbanneau.github.io/paris-jadore/">Paris j'Adore</a>, <a href="https://vbarbanneau.github.io/secret-de-paris/">Secret de Paris</a>.</p></noscript>
+    <noscript><p class="status">Apps: <a href="https://auth.yardage.io/">Yardage Club</a>, <a href="https://app.brigades.io/">Brigades app</a>. Sites: <a href="https://yardage.io/">Yardage</a>, <a href="https://www.brigades.io/">Brigades</a>.</p></noscript>
 
     <section class="how" aria-labelledby="how-title">
       <h2 class="group-title" id="how-title" data-i18n="howTitle">How I work</h2>
@@ -119,15 +136,6 @@
     </footer>
   </div>
 
-  <!-- Website pricing brochure (English or French, set by app.js), opened from the Sites heading -->
-  <dialog class="viewer" id="pricing" aria-labelledby="pricing-title">
-    <div class="viewer-bar">
-      <p class="viewer-title" id="pricing-title" data-i18n="pricingTitle">Website pricing</p>
-      <a class="viewer-pdf js-pricing-pdf" href="assets/pricing-en.pdf" download="website-pricing.pdf" data-i18n="pricingPdf">Download the PDF</a>
-      <button type="button" class="viewer-close js-close" aria-label="Close" title="Close" data-i18n-label="close"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
-    </div>
-    <img class="js-pricing-img" src="assets/pricing-en.webp" width="1588" height="2246" loading="lazy" decoding="async" alt="Website pricing grid" data-i18n-alt="pricingAlt">
-  </dialog>
 
   <script src="app.js"></script>
 </body>

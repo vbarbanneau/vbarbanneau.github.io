@@ -1,8 +1,14 @@
 # Sites
 
-Home page (GitHub Pages user site) listing the websites I have built: https://vbarbanneau.github.io/
+Portfolio (GitHub Pages user site) of the apps and websites I have built: https://vbarbanneau.github.io/
 
-Static site, no build step: `index.html`, `style.css`, `app.js` (vanilla JS), and the list of sites in `sites.json`. The home page is open to search engines (`robots.txt`, `sitemap.xml`); each site decides its own indexing (the current ones are `noindex`).
+Three pages, each one a separate entry point that can be sent on its own:
+
+- `index.html`: overview, with one entry for the apps and one for the websites;
+- `apps/`: the business apps, as proofs of concept (Yardage Club, Brigades);
+- `sites/`: the websites of my own products as proofs of concept (Yardage, Brigades), then the private previews of client sites and redesign concepts, with their measured results and the pricing brochure.
+
+Static site, no build step: the three pages, `style.css`, `app.js` (vanilla JS, shared by the three pages) and the list of sites in `sites.json`. The header, "How I work", contact and footer are repeated in the three pages: keep them identical. The language follows the browser (French for a French browser, English otherwise) until the visitor picks one. The home page is open to search engines (`robots.txt`, `sitemap.xml`); each site decides its own indexing (the current ones are `noindex`).
 
 ## Run locally
 
@@ -21,7 +27,8 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    | Field | Purpose |
    |---|---|
    | `slug` | short id, also the thumbnail file name |
-   | `category` | `app` (web app, shown first, in larger cards) or `site` |
+   | `category` | `app` (web app, on the Apps page) or `site` (on the Websites page) |
+   | `poc` | optional: `true` for my own products (proofs of concept, larger cards at the top); other sites go under "Private previews" |
    | `name` | name shown on the card |
    | `label` | small tag, e.g. `Concept · 5★ hotel · Paris 17th` |
    | `description` | one or two accurate sentences |
@@ -32,6 +39,7 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    | `role` | optional: my role on the project, shown above `meta` |
    | `meta` | year and technology, e.g. `2026 · Astro` |
    | `protected` | optional: `true` when the site is a private preview behind a password; the card says so |
+   | `results` | optional: measured results of the home page, each one `[old site, new site]` (`null` for a first site): `performance` (mobile Lighthouse), `weight` (bytes), `cookies`, plus `scripts` and `trackers` (not shown). Do not type them: they come from the delivery report (see below) |
    | `fr` | French `label`, `description`, `status` and `role` (the page switches between English and French) |
 
 2. **Add a thumbnail** to `assets/`: a capture of the live site's home page at 1440 × 900, scaled to 1200 × 750, as WebP (under 200 KB). The existing captures were made with Playwright; the scripts live in `_work/` (ignored by Git).
@@ -44,6 +52,14 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
 
 No tracking and no third-party scripts: only the fonts come from Google Fonts.
 
+## Measured results
+
+The figures on the preview cards come from the local before and after report of each client site (one PDF per site, never published). After a report is generated, copy its figures here from the reports folder:
+
+```
+node _outil/vers-portfolio.mjs <path to this repo>/sites.json
+```
+
 ## Website pricing
 
-The "Website pricing" link next to the Sites heading opens the pricing brochure in a dialog, in the language of the page. It shows `assets/pricing-en.webp` or `assets/pricing-fr.webp` and offers the matching `assets/pricing-en.pdf` or `assets/pricing-fr.pdf` for download. All four are exported from the brochure source (one file per language), which is kept outside this repo: when the prices change, export both languages again and replace the four files.
+The "Website pricing" link under the intro of the Websites page opens the pricing brochure in a dialog, in the language of the page. It shows `assets/pricing-en.webp` or `assets/pricing-fr.webp` and offers the matching `assets/pricing-en.pdf` or `assets/pricing-fr.pdf` for download. All four are exported from the brochure source (one file per language), which is kept outside this repo: when the prices change, export both languages again and replace the four files.

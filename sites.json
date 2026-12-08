@@ -2,6 +2,7 @@
   {
     "slug": "yardage",
     "category": "site",
+    "poc": true,
     "name": "Yardage",
     "label": "Live site · Golf management software",
     "description": "Website of Yardage Club, golf management software built around the map of the course: management, the clubhouse and the course team on one map. The home page opens on a 3D flyover of a course.",
@@ -19,6 +20,7 @@
   {
     "slug": "yardage-club",
     "category": "app",
+    "poc": true,
     "name": "Yardage Club",
     "label": "App · Golf management",
     "description": "Golf management platform built around the map of the course, with one instance per club. The thumbnail shows its Studio, where a course is drawn with its high-definition layers, then sent to the club as a draft to review and publish. Sign-in required.",
@@ -38,6 +40,7 @@
   {
     "slug": "brigades-app",
     "category": "app",
+    "poc": true,
     "name": "Brigades app",
     "label": "Live app · Restaurant management",
     "description": "The Brigades web app itself: till, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
@@ -57,6 +60,7 @@
   {
     "slug": "brigades",
     "category": "site",
+    "poc": true,
     "name": "Brigades",
     "label": "Live site · Restaurant software",
     "description": "Marketing site for Brigades, in French and English: what the app does for the dining room, the kitchen and the office, pricing and FAQ. Every screenshot on it is a real capture of the app.",
@@ -85,6 +89,14 @@
     "fr": {
       "label": "Aperçu · Restaurant italien · Deauville",
       "description": "Refonte du site d’une trattoria napolitaine rue Mirabeau : la carte se lit comme un menu imprimé, avec galerie et réservation, dans une salle bleu marine. Aperçu réalisé avec Astro."
+    },
+    "results": {
+      "date": "2026-12-08",
+      "performance": [66, 99],
+      "weight": [1575897, 798190],
+      "scripts": [79, 4],
+      "trackers": [0, 0],
+      "cookies": [7, 0]
     }
   },
   {
@@ -101,6 +113,14 @@
     "fr": {
       "label": "Aperçu · Cabinet de conseil patrimonial · Cannes",
       "description": "Site d’un cabinet de conseil en patrimoine et en investissement à Cannes, construit sur son logo : noir et blanc, capitales à empattements espacées et monogramme manuscrit. Approche, domaines, le cabinet et contact, sans script ni traceur."
+    },
+    "results": {
+      "date": "2026-12-08",
+      "performance": [null, 100],
+      "weight": [null, 127910],
+      "scripts": [null, 0],
+      "trackers": [null, 0],
+      "cookies": [null, 0]
     }
   },
   {
@@ -117,6 +137,14 @@
     "fr": {
       "label": "Concept · Hôtel 5★ · Paris 17e",
       "description": "Concept de refonte non officiel pour un hôtel cinq étoiles pour les couples aux Batignolles : huit décors à thème, jacuzzis privatifs, un spa à réserver pour soi la nuit et un restaurant sous verrière."
+    },
+    "results": {
+      "date": "2026-12-08",
+      "performance": [29, 87],
+      "weight": [14662559, 774118],
+      "scripts": [74, 5],
+      "trackers": [3, 0],
+      "cookies": [7, 0]
     }
   },
   {
@@ -133,6 +161,14 @@
     "fr": {
       "label": "Concept · Hôtel 4★ · Paris 9e",
       "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, derrière un trou de serrure sur fond prune."
+    },
+    "results": {
+      "date": "2026-12-08",
+      "performance": [37, 91],
+      "weight": [19885904, 602258],
+      "scripts": [63, 6],
+      "trackers": [5, 0],
+      "cookies": [8, 0]
     }
   }
 ]
