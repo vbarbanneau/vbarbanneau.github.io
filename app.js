@@ -66,6 +66,9 @@
       mb: "MB",
       kb: "KB",
       pricingLink: "Website pricing",
+      offerLead: "Already have a website?",
+      offerLink: "Send me its address and I will measure its speed, weight and cookies for free.",
+      offerSubject: "Free measurement of my website",
       pricingTitle: "Website pricing",
       pricingFile: "website-pricing.pdf",
       pricingPdf: "Download the PDF",
@@ -130,6 +133,9 @@
       mb: "Mo",
       kb: "Ko",
       pricingLink: "Grille tarifaire",
+      offerLead: "Vous avez déjà un site ?",
+      offerLink: "Envoyez-moi son adresse : je mesure gratuitement sa vitesse, son poids et ses cookies.",
+      offerSubject: "Mesure gratuite de mon site",
       pricingTitle: "Grille tarifaire",
       pricingFile: "grille-tarifaire.pdf",
       pricingPdf: "Télécharger le PDF",
@@ -301,6 +307,10 @@
     document.querySelectorAll(".js-pricing-pdf").forEach(function (a) {
       a.href = root + "assets/pricing-" + lang + ".pdf";
       a.setAttribute("download", t.pricingFile);
+    });
+    // Free measurement offer (sites/): an email with a subject in the page language.
+    document.querySelectorAll(".js-offer").forEach(function (a) {
+      a.href = address + "?subject=" + encodeURIComponent(t.offerSubject);
     });
     // Legal notice: one article per language; without JavaScript both stay visible.
     document.querySelectorAll("[data-lang-block]").forEach(function (n) {

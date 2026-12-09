@@ -478,6 +478,9 @@ body:has(.viewer[open]) { overflow: hidden; }
 
 /* Website pricing under the intro of the Websites page */
 .hero-actions { margin: 1.75rem 0 0; }
+.hero-offer { margin: 1rem 0 0; max-width: 46ch; font-size: .92rem; color: var(--muted); text-wrap: pretty; }
+.hero-offer a { color: var(--ink); text-underline-offset: .2em; }
+.hero-offer a:hover { text-decoration-thickness: 2px; }
 .hero-actions .pricing-link { margin: 0; background: rgba(11, 11, 13, .55); }
 
 /* Measured results on a preview card: old site → new site */
