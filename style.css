@@ -366,6 +366,7 @@ h1 {
 .foot::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--line); }
 .foot p { margin: 0; max-width: 62ch; }
 .foot a:hover { color: var(--ink); }
+.viewer:focus { outline: none; }
 .foot-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .foot-links a[aria-current] { color: var(--ink); text-decoration: none; }
 

@@ -343,6 +343,21 @@
     viewer.querySelector(".js-close").addEventListener("click", function () { viewer.close(); });
     // A click on the dark backdrop (the dialog box itself, outside its content) closes it.
     viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+    // Direct link for posts and bios: sites/#pricing (or #tarifs) opens the brochure on load.
+    var pricingHash = /^#(pricing|tarifs)$/;
+    var openFromHash = function () {
+      if (!pricingHash.test(location.hash) || viewer.open) return;
+      viewer.showModal();
+      // Focus the dialog itself: on load, focusing its first link would draw a focus ring on it.
+      viewer.setAttribute("tabindex", "-1");
+      viewer.focus();
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    // Closing it drops the hash, so a reload or a shared link does not reopen it by surprise.
+    viewer.addEventListener("close", function () {
+      if (pricingHash.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    });
   }
 
   applyLang();
