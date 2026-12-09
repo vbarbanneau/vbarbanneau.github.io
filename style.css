@@ -366,6 +366,20 @@ h1 {
 .foot::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--line); }
 .foot p { margin: 0; max-width: 62ch; }
 .foot a:hover { color: var(--ink); }
+.foot-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.foot-links a[aria-current] { color: var(--ink); text-decoration: none; }
+
+/* Legal notice (legal/): plain reading page */
+.legal-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 2rem 0; }
+.legal-top .tabs, .legal-top .lang { margin: 0; }
+.legal article { max-width: 68ch; }
+.legal article + article { margin-top: 3rem; }
+.legal h1 { max-width: none; font-size: clamp(2.2rem, 6vw, 3.5rem); }
+.legal h2 { margin: 2.25rem 0 .5rem; font: 400 1.35rem/1.2 var(--serif); }
+.legal p { margin: 0 0 .9rem; color: var(--muted); overflow-wrap: anywhere; }
+.legal a { text-underline-offset: .2em; }
+.legal a:hover { color: var(--ink); }
+.legal-note { margin-top: .9rem; font-size: .9rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

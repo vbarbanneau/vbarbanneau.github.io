@@ -1,4 +1,4 @@
-// Shared by the three pages (index.html, apps/, sites/): renders the cards from sites.json
+// Shared by the pages (index.html, apps/, sites/, legal/): renders the cards from sites.json
 // (see the README to add a site) and switches the page between English and French.
 (function () {
   "use strict";
@@ -54,6 +54,7 @@
       contactLinkedin: "or find me on LinkedIn",
       footNote: "Concepts and previews are unofficial redesign proposals; their photos belong to the businesses shown.",
       footGithub: "vbarbanneau on GitHub",
+      footLegal: "Legal notice",
       openApp: "Open the app",
       visitSite: "Visit the site",
       protected: "Password required",
@@ -117,6 +118,7 @@
       contactLinkedin: "ou me retrouver sur LinkedIn",
       footNote: "Les concepts et aperçus sont des propositions de refonte non officielles ; leurs photos appartiennent aux établissements présentés.",
       footGithub: "vbarbanneau sur GitHub",
+      footLegal: "Mentions légales",
       openApp: "Ouvrir l’app",
       visitSite: "Voir le site",
       protected: "Accès sur mot de passe",
@@ -300,6 +302,10 @@
       a.href = root + "assets/pricing-" + lang + ".pdf";
       a.setAttribute("download", t.pricingFile);
     });
+    // Legal notice: one article per language; without JavaScript both stay visible.
+    document.querySelectorAll("[data-lang-block]").forEach(function (n) {
+      n.hidden = n.getAttribute("data-lang-block") !== lang;
+    });
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
@@ -321,6 +327,9 @@
   document.querySelectorAll(".js-mail").forEach(function (a) { a.href = address; });
   var whatsapp = "https://wa.me/" + "33" + "6" + "16884061";
   document.querySelectorAll(".js-whatsapp").forEach(function (a) { a.href = whatsapp; });
+  // The legal notice shows them as text.
+  document.querySelectorAll(".js-mail-text").forEach(function (a) { a.textContent = address.slice(7); });
+  document.querySelectorAll(".js-phone").forEach(function (n) { n.textContent = "+33 6 " + "16 88 40 61"; });
 
   // Pricing brochure: opens in a dialog; without JavaScript the link shows the image itself.
   var viewer = document.getElementById("pricing");

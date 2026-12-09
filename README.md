@@ -8,7 +8,9 @@ Three pages, each one a separate entry point that can be sent on its own:
 - `apps/`: the business apps, as proofs of concept (Yardage Club, Brigades);
 - `sites/`: the websites of my own products as proofs of concept (Yardage, Brigades), then the private previews of client sites and redesign concepts, with their measured results and the pricing brochure.
 
-Static site, no build step: the three pages, `style.css`, `app.js` (vanilla JS, shared by the three pages) and the list of sites in `sites.json`. The header, "How I work", contact and footer are repeated in the three pages: keep them identical. The language follows the browser (French for a French browser, English otherwise) until the visitor picks one. The home page is open to search engines (`robots.txt`, `sitemap.xml`); each site decides its own indexing (the current ones are `noindex`).
+The legal notice required by French law (LCEN, art. 6) is in `legal/`, in French (reference version) and English, linked from every footer. It is `noindex` and stays out of `sitemap.xml`. Publisher, host and data sections must stay true: update it if the business details, the host or the data the site handles change (a new font source, a form, a script).
+
+Static site, no build step: the three pages, `style.css`, `app.js` (vanilla JS, shared by all the pages) and the list of sites in `sites.json`. The header, "How I work", contact and footer are repeated in the three pages: keep them identical. The language follows the browser (French for a French browser, English otherwise) until the visitor picks one. The home page is open to search engines (`robots.txt`, `sitemap.xml`); each site decides its own indexing (the current ones are `noindex`).
 
 ## Run locally
 
