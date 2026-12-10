@@ -152,7 +152,7 @@
     "category": "site",
     "name": "Secret de Paris, Hotel & Spa",
     "label": "Concept · 4★ hotel · Paris 9th",
-    "description": "Unofficial redesign concept for a romantic hotel: six monument-themed rooms (Moulin Rouge, Eiffel Tower, Orsay…), a jacuzzi for two and a private spa, behind a keyhole on a plum background.",
+    "description": "Unofficial redesign concept for a romantic hotel: six monument-themed rooms (Moulin Rouge, Eiffel Tower, Orsay…), a jacuzzi for two and a private spa, first glimpsed through a keyhole.",
     "url": "https://vbarbanneau.github.io/secret-de-paris/",
     "protected": true,
     "image": "assets/secret-de-paris.webp",
@@ -160,7 +160,7 @@
     "meta": "2026 · HTML & CSS",
     "fr": {
       "label": "Concept · Hôtel 4★ · Paris 9e",
-      "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, derrière un trou de serrure sur fond prune."
+      "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, que l’on découvre par un trou de serrure."
     },
     "results": {
       "date": "2026-12-10",
