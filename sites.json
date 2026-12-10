@@ -140,8 +140,8 @@
     },
     "results": {
       "date": "2026-12-10",
-      "performance": [27, 87],
-      "weight": [14662559, 774119],
+      "performance": [27, 98],
+      "weight": [14662559, 310475],
       "scripts": [74, 5],
       "trackers": [3, 0],
       "cookies": [7, 0]
@@ -164,9 +164,9 @@
     },
     "results": {
       "date": "2026-12-10",
-      "performance": [32, 91],
-      "weight": [19885904, 602261],
-      "scripts": [63, 6],
+      "performance": [32, 98],
+      "weight": [19885904, 1180861],
+      "scripts": [63, 5],
       "trackers": [3, 0],
       "cookies": [8, 0]
     }
