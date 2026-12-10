@@ -8,13 +8,14 @@
     "description": "Website of Yardage Club, golf management software built around the map of the course: management, the clubhouse and the course team on one map. The home page opens on a 3D flyover of a course.",
     "url": "https://yardage.io/",
     "image": "assets/yardage.webp",
+    "imageSmall": "assets/yardage-640.webp",
     "accent": "#00ffbf",
     "role": "Founder: I lead sales and work hands-on on the product and the code.",
     "meta": "2026 · Astro",
     "fr": {
       "label": "Site en ligne · Logiciel de gestion de golf",
-      "description": "Site de Yardage Club, logiciel de gestion de golf construit autour de la carte du parcours : direction, club-house et équipe terrain sur une même carte. L’accueil s’ouvre sur un survol 3D d’un parcours.",
-      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code."
+      "description": "Site de Yardage Club, logiciel de gestion de golf construit autour de la carte du parcours : direction, club-house et équipe terrain sur une même carte. L’accueil s’ouvre sur un survol 3D d’un parcours.",
+      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code."
     }
   },
   {
@@ -24,17 +25,24 @@
     "name": "Yardage Club",
     "label": "App · Golf management",
     "description": "Golf management platform built around the map of the course, with one instance per club. The thumbnail shows its Studio, where a course is drawn with its high-definition layers, then sent to the club as a draft to review and publish. Sign-in required.",
+    "pitch": "Golf management platform built around the map of the course.",
+    "points": ["One instance per club", "A Studio to draw the course with its high-definition layers", "The club gets each drawing as a draft, then reviews and publishes it"],
+    "caption": "Yardage Club Studio: a course drawn on its map",
     "url": "https://auth.yardage.io/",
     "image": "assets/yardage-club.webp",
+    "imageSmall": "assets/yardage-club-640.webp",
     "accent": "#00ffbf",
     "status": "In active development: new features keep shipping.",
     "role": "Founder: I lead sales and work hands-on on the product and the code.",
     "meta": "2026 · Next.js",
     "fr": {
+      "pitch": "Plateforme de gestion de golf construite autour de la carte du parcours.",
+      "points": ["Une instance par club", "Un Studio pour dessiner le parcours avec ses couches haute définition", "Le club reçoit chaque tracé en brouillon, le relit et le publie"],
+      "caption": "Studio de Yardage Club : un parcours dessiné sur sa carte",
       "label": "App · Gestion de golf",
       "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec une instance par club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club en brouillon à relire et publier. Connexion requise.",
-      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code.",
-      "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
+      "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code.",
+      "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
     }
   },
   {
@@ -44,17 +52,24 @@
     "name": "Brigades app",
     "label": "Live app · Restaurant management",
     "description": "The Brigades web app itself: till, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
+    "pitch": "Till, kitchen and back office in one tool for restaurants.",
+    "points": ["Till, kitchen and recipe costing", "Stock, purchasing and HACCP", "An AI assistant, on desktop, tablet and phone"],
+    "caption": "Brigades app: the dashboard",
     "url": "https://app.brigades.io/",
     "image": "assets/brigades-app.webp",
+    "imageSmall": "assets/brigades-app-640.webp",
     "accent": "#009360",
     "status": "In active development: new features keep shipping.",
     "role": "Founder: I build it on my own, from product to code.",
     "meta": "2026 · Next.js",
     "fr": {
+      "pitch": "La caisse, la cuisine et le bureau dans un seul outil pour les restaurants.",
+      "points": ["Caisse, cuisine et fiches techniques", "Stock, achats et HACCP", "Un assistant IA, sur ordinateur, tablette et téléphone"],
+      "caption": "Application Brigades : le tableau de bord",
       "label": "App en ligne · Gestion de restaurant",
-      "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord.",
-      "role": "Fondateur : je le conçois et le développe seul, du produit au code.",
-      "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
+      "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord.",
+      "role": "Fondateur : je le conçois et le développe seul, du produit au code.",
+      "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
     }
   },
   {
@@ -66,13 +81,14 @@
     "description": "Marketing site for Brigades, in French and English: what the app does for the dining room, the kitchen and the office, pricing and FAQ. Every screenshot on it is a real capture of the app.",
     "url": "https://www.brigades.io/",
     "image": "assets/brigades.webp",
+    "imageSmall": "assets/brigades-640.webp",
     "accent": "#009360",
     "role": "Founder: I build Brigades on my own, from product to code.",
     "meta": "2026 · Astro",
     "fr": {
       "label": "Site en ligne · Logiciel pour restaurants",
-      "description": "Site de présentation de Brigades, en français et en anglais : ce que l’app fait pour la salle, la cuisine et le bureau, les tarifs et la FAQ. Chaque capture du site est une vraie image de l’app.",
-      "role": "Fondateur : je conçois et développe Brigades seul, du produit au code."
+      "description": "Site de présentation de Brigades, en français et en anglais : ce que l’app fait pour la salle, la cuisine et le bureau, les tarifs et la FAQ. Chaque capture du site est une vraie image de l’app.",
+      "role": "Fondateur : je conçois et développe Brigades seul, du produit au code."
     }
   },
   {
@@ -84,11 +100,12 @@
     "url": "https://vbarbanneau.github.io/napoletano/",
     "protected": true,
     "image": "assets/napoletano.webp",
+    "imageSmall": "assets/napoletano-640.webp",
     "accent": "#c0412a",
     "meta": "2026 · Astro",
     "fr": {
       "label": "Aperçu · Restaurant italien · Deauville",
-      "description": "Refonte du site d’une trattoria napolitaine rue Mirabeau : la carte se lit comme un menu imprimé, avec galerie et réservation, dans une salle bleu marine. Aperçu réalisé avec Astro."
+      "description": "Refonte du site d’une trattoria napolitaine rue Mirabeau : la carte se lit comme un menu imprimé, avec galerie et réservation, dans une salle bleu marine. Aperçu réalisé avec Astro."
     },
     "results": {
       "date": "2026-12-08",
@@ -108,11 +125,12 @@
     "url": "https://vbarbanneau.github.io/pepet-conseil/",
     "protected": true,
     "image": "assets/pepet-conseil.webp",
+    "imageSmall": "assets/pepet-conseil-640.webp",
     "accent": "#d8d2c4",
     "meta": "2026 · HTML & CSS",
     "fr": {
       "label": "Aperçu · Cabinet de conseil patrimonial · Cannes",
-      "description": "Site d’un cabinet de conseil en patrimoine et en investissement à Cannes, construit sur son logo : noir et blanc, capitales à empattements espacées et monogramme manuscrit. Approche, domaines, le cabinet et contact, sans script ni traceur."
+      "description": "Site d’un cabinet de conseil en patrimoine et en investissement à Cannes, construit sur son logo : noir et blanc, capitales à empattements espacées et monogramme manuscrit. Approche, domaines, le cabinet et contact, sans script ni traceur."
     },
     "results": {
       "date": "2026-12-08",
@@ -132,11 +150,12 @@
     "url": "https://vbarbanneau.github.io/paris-jadore/",
     "protected": true,
     "image": "assets/paris-jadore.webp",
+    "imageSmall": "assets/paris-jadore-640.webp",
     "accent": "#c9a44f",
     "meta": "2026 · HTML & CSS",
     "fr": {
       "label": "Concept · Hôtel 5★ · Paris 17e",
-      "description": "Concept de refonte non officiel pour un hôtel cinq étoiles pour les couples aux Batignolles : huit décors à thème, jacuzzis privatifs, un spa à réserver pour soi la nuit et un restaurant sous verrière."
+      "description": "Concept de refonte non officiel pour un hôtel cinq étoiles pour les couples aux Batignolles : huit décors à thème, jacuzzis privatifs, un spa à réserver pour soi la nuit et un restaurant sous verrière."
     },
     "results": {
       "date": "2026-12-10",
@@ -156,11 +175,12 @@
     "url": "https://vbarbanneau.github.io/secret-de-paris/",
     "protected": true,
     "image": "assets/secret-de-paris.webp",
+    "imageSmall": "assets/secret-de-paris-640.webp",
     "accent": "#9b6a8f",
     "meta": "2026 · HTML & CSS",
     "fr": {
       "label": "Concept · Hôtel 4★ · Paris 9e",
-      "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, que l’on découvre par un trou de serrure."
+      "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, que l’on découvre par un trou de serrure."
     },
     "results": {
       "date": "2026-12-10",

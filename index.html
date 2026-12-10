@@ -22,81 +22,124 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Fonts load without holding back the first paint. -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+  <script>(function(d){var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="en"&&l!=="fr")l=/^fr\b/i.test(navigator.language||"")?"fr":"en";d.lang=l;d.classList.add("js")})(document.documentElement)</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home" data-root="">
-  <!-- The header, "How I work", contact and footer are repeated in index.html, apps/index.html and sites/index.html: keep them identical. -->
-  <a class="skip" href="#liste" data-i18n="skip">Skip to the list</a>
-  <div class="hero">
-  <header class="top">
-    <div class="intro">
+  <!-- The top bar, contact block and footer are repeated in the pages: keep them identical. -->
+  <a class="skip" href="#content" data-i18n="skip">Skip to the content</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="who" href="./"><img src="assets/avatar.webp" width="32" height="32" alt="">Victor</a>
       <nav class="tabs" aria-label="Pages" data-i18n-label="navLabel">
         <a href="./" aria-current="page" data-i18n="navHome">Overview</a>
         <a href="apps/" data-i18n="navApps">Apps</a>
         <a href="sites/" data-i18n="navSites">Websites</a>
       </nav>
-      <h1 data-i18n="title">From your business to working software.</h1>
-      <p class="lede" data-i18n="lede">I work alongside the people who run the business, learn how it really works, and ship the tool they need: an app, a back office or a website, in weeks rather than quarters.</p>
-      <p class="proof" id="proof" hidden></p>
-    </div>
-    <div class="side">
-      <div class="me">
-        <img class="avatar" src="assets/avatar.webp" width="96" height="96" alt="Portrait of Victor" data-i18n-alt="portrait">
-        <div>
-          <p class="handle">Victor</p>
-          <ul class="links" aria-label="Contact">
-            <li><a class="js-mail" href="#contact" aria-label="Email" title="Email" data-i18n-label="email"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></a></li>
-            <li><a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg></a></li>
-            <li><a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a></li>
-            <li><a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a></li>
-          </ul>
-          <div class="lang" role="group" aria-label="Language">
-            <button type="button" data-lang="en" lang="en">EN</button>
-            <button type="button" data-lang="fr" lang="fr">FR</button>
-          </div>
+      <div class="bar-end">
+        <div class="social">
+        <a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg></a>
+        <a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
+        <a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a>
         </div>
+        <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="fr" lang="fr">FR</button>
       </div>
-      <ul class="brands" aria-label="Products">
-        <li class="brand-yardage"><a href="https://yardage.io/" aria-label="Yardage"><img src="assets/logos/yardage.svg" width="708" height="182" alt="Yardage"></a></li>
-        <li><a href="https://www.brigades.io/" aria-label="Brigades"><img src="assets/logos/brigades.svg" width="526" height="120" alt="Brigades"></a></li>
-      </ul>
+        <a class="button small js-mail" href="#contact" data-i18n="contactButton">Email me</a>
+        <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+      </div>
+      <div class="menu" id="menu" hidden>
+        <nav aria-label="Pages" data-i18n-label="navLabel">
+        <a href="./" aria-current="page" data-i18n="navHome">Overview</a>
+        <a href="apps/" data-i18n="navApps">Apps</a>
+        <a href="sites/" data-i18n="navSites">Websites</a>
+        </nav>
+        <div class="social">
+        <a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg></a>
+        <a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
+        <a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a>
+        </div>
+        <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="fr" lang="fr">FR</button>
+      </div>
+      </div>
     </div>
   </header>
-  </div>
 
-  <main id="liste">
-    <section class="group" aria-label="Apps and websites" data-i18n-label="entriesLabel">
-      <ul class="grid grid-entries">
-      <li class="card entry" style="--accent: #00ffbf">
-        <div class="entry-shots" aria-hidden="true">
-          <img src="assets/yardage-club.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
-          <img src="assets/brigades-app.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
+  <div class="stage">
+    <div class="sky" aria-hidden="true"><img src="assets/galaxy.webp" srcset="assets/galaxy-small.webp 1920w, assets/galaxy.webp 3840w" sizes="(min-width: 900px) 3000px, 640px" alt="" width="3840" height="720"></div>
+    <div class="wrap stage-in">
+      <div class="intro">
+        <h1 data-i18n="title">From your business to working software.</h1>
+        <p class="lede" data-i18n="lede">I work alongside the people who run the business, learn how it really works, and ship the tool they need: an app, a back office or a website, in weeks rather than quarters.</p>
+        <p class="actions"><a class="button" href="#content" data-i18n="seeProjects">See the projects</a><a class="button ghost js-mail" href="#contact" data-i18n="contactButton">Email me</a></p>
+        <p class="proof" id="proof"></p>
+      </div>
+      <section class="show" aria-label="Projects" data-i18n-label="projects">
+        <div class="screens">
+          <a class="screen on" data-site="yardage" href="https://yardage.io/en/" aria-label="Yardage: visit the site">
+            <span class="media"><img data-hero="yardage" width="1280" height="800" alt="Home page of Yardage: a 3D flyover of a golf course"></span>
+            <noscript><span class="media still-media"><img src="assets/hero/yardage-en.webp" width="1280" height="800" alt="Home page of Yardage: a 3D flyover of a golf course"></span></noscript>
+          </a>
+          <a class="screen" data-site="brigades" href="https://www.brigades.io/en" aria-label="Brigades: visit the site" tabindex="-1" aria-hidden="true">
+            <span class="media"><img data-hero="brigades" width="1280" height="800" alt="Home page of Brigades: the margin on a 27 euro dish"></span>
+            <noscript><span class="media still-media"><img src="assets/hero/brigades-en.webp" width="1280" height="800" alt="Home page of Brigades: the margin on a 27 euro dish"></span></noscript>
+          </a>
         </div>
-        <div class="body">
-          <p class="label" data-i18n="entryAppsLabel">Proofs of concept · Yardage Club, Brigades</p>
-          <h2 class="entry-title" data-i18n="entryAppsTitle">Business apps</h2>
-          <p class="desc" data-i18n="entryAppsText">Software built around how a business really runs: golf course management on the map of the course, till, kitchen and stock for restaurants.</p>
-          <a class="go" href="apps/"><span data-i18n="entryAppsGo">See the apps</span><span class="arrow" aria-hidden="true">→</span></a>
+        <div class="picks">
+          <button type="button" class="pick" aria-pressed="true" style="--c: #00ffbf"><b>Yardage</b><span data-i18n="lineYardage">A whole golf course on one map.</span><i></i></button>
+          <button type="button" class="pick" aria-pressed="false" style="--c: #009360"><b>Brigades</b><span data-i18n="lineBrigades">The restaurant, from order to margin.</span><i></i></button>
+          <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animations"></button>
         </div>
-      </li>
-      <li class="card entry" style="--accent: #c9a44f">
-        <div class="entry-shots" aria-hidden="true">
-          <img src="assets/brigades.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
-          <img src="assets/yardage.webp" width="1200" height="750" alt="" loading="eager" decoding="async">
-        </div>
-        <div class="body">
-          <p class="label" data-i18n="entrySitesLabel">Proofs of concept · Yardage, Brigades · Client previews</p>
-          <h2 class="entry-title" data-i18n="entrySitesTitle">Websites</h2>
-          <p class="desc" data-i18n="entrySitesText">Fast websites with no trackers, each delivered with a measured before and after report.</p>
-          <a class="go" href="sites/"><span data-i18n="entrySitesGo">See the websites</span><span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </li>
+      </section>
+    </div>
+  </div>
+  <script>(function(i){i.src="assets/hero/"+i.getAttribute("data-hero")+"-"+document.documentElement.lang+".webp"})(document.querySelector("[data-hero]"))</script>
+
+  <main id="content">
+    <section class="wrap" aria-label="Apps and websites" data-i18n-label="entriesLabel">
+      <ul class="entries">
+        <li class="entry" style="--accent: #00ffbf">
+          <div class="entry-shots" aria-hidden="true">
+            <img src="assets/yardage-club.webp" srcset="assets/yardage-club-640.webp 640w, assets/yardage-club.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
+            <img src="assets/brigades-app.webp" srcset="assets/brigades-app-640.webp 640w, assets/brigades-app.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="entry-body">
+            <p class="label" data-i18n="entryAppsLabel">Proofs of concept · Yardage Club, Brigades</p>
+            <h2 class="entry-title" data-i18n="entryAppsTitle">Business apps</h2>
+            <p class="desc" data-i18n="entryAppsText">Software built around how a business really runs: golf course management on the map of the course, till, kitchen and stock for restaurants.</p>
+            <a class="go" href="apps/"><span data-i18n="entryAppsGo">See the apps</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="entry" style="--accent: #c9a44f">
+          <div class="entry-shots" aria-hidden="true">
+            <img src="assets/brigades.webp" srcset="assets/brigades-640.webp 640w, assets/brigades.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
+            <img src="assets/yardage.webp" srcset="assets/yardage-640.webp 640w, assets/yardage.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="entry-body">
+            <p class="label" data-i18n="entrySitesLabel">Proofs of concept · Yardage, Brigades · Client previews</p>
+            <h2 class="entry-title" data-i18n="entrySitesTitle">Websites</h2>
+            <p class="desc" data-i18n="entrySitesText">Fast websites with no trackers, each delivered with a measured before and after report.</p>
+            <a class="go" href="sites/"><span data-i18n="entrySitesGo">See the websites</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </li>
       </ul>
     </section>
-    <noscript><p class="status">Apps: <a href="https://auth.yardage.io/">Yardage Club</a>, <a href="https://app.brigades.io/">Brigades app</a>. Sites: <a href="https://yardage.io/">Yardage</a>, <a href="https://www.brigades.io/">Brigades</a>.</p></noscript>
 
-    <section class="how" aria-labelledby="how-title">
+    <section class="figures rv" id="figures" aria-labelledby="figures-title">
+      <div class="wrap">
+        <h2 class="group-title" id="figures-title" data-i18n="figuresTitle">Before and after, measured</h2>
+        <dl class="figure-list" id="figure-list"></dl>
+        <p class="figures-note" id="figures-note"></p>
+      </div>
+    </section>
+
+    <section class="how wrap rv" aria-labelledby="how-title">
       <h2 class="group-title" id="how-title" data-i18n="howTitle">How I work</h2>
       <ol class="steps">
         <li class="step">
@@ -117,20 +160,20 @@
       </ol>
       <p class="how-note" data-i18n="howNote">I work with modern, AI-assisted engineering methods.</p>
     </section>
-
+    <noscript><p class="status wrap">Apps: <a href="https://auth.yardage.io/">Yardage Club</a>, <a href="https://app.brigades.io/">Brigades app</a>. Sites: <a href="https://yardage.io/en/">Yardage</a>, <a href="https://www.brigades.io/en">Brigades</a>.</p></noscript>
   </main>
 
   <div class="closing">
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <h2 class="contact-title" id="contact-title" data-i18n="contactTitle">Have a project in mind?</h2>
       <p class="contact-text" data-i18n="contactText">From a simple website to a full business app: tell me about your business.</p>
       <p class="contact-actions">
         <a class="button js-mail" href="#contact" data-i18n="contactButton">Email me</a>
+        <a class="button ghost js-whatsapp" href="#contact" rel="noopener">WhatsApp</a>
         <a class="contact-alt" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" data-i18n="contactLinkedin">or find me on LinkedIn</a>
       </p>
     </section>
-
-    <footer class="foot">
+    <footer class="foot wrap">
       <p data-i18n="footNote">Concepts and previews are unofficial redesign proposals; their photos belong to the businesses shown.</p>
       <p class="foot-links"><a href="https://github.com/vbarbanneau?tab=repositories&amp;q=topic%3Asite" data-i18n="footGithub">vbarbanneau on GitHub</a><a href="legal/" data-i18n="footLegal">Legal notice</a></p>
     </footer>
