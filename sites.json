@@ -139,9 +139,9 @@
       "description": "Concept de refonte non officiel pour un hôtel cinq étoiles pour les couples aux Batignolles : huit décors à thème, jacuzzis privatifs, un spa à réserver pour soi la nuit et un restaurant sous verrière."
     },
     "results": {
-      "date": "2026-12-08",
-      "performance": [29, 87],
-      "weight": [14662559, 774118],
+      "date": "2026-12-10",
+      "performance": [27, 87],
+      "weight": [14662559, 774119],
       "scripts": [74, 5],
       "trackers": [3, 0],
       "cookies": [7, 0]
@@ -163,11 +163,11 @@
       "description": "Concept de refonte non officiel pour un hôtel romantique : six chambres sur le thème des monuments (Moulin Rouge, tour Eiffel, Orsay…), un jacuzzi pour deux et un spa privatif, derrière un trou de serrure sur fond prune."
     },
     "results": {
-      "date": "2026-12-08",
-      "performance": [37, 91],
-      "weight": [19885904, 602258],
+      "date": "2026-12-10",
+      "performance": [32, 91],
+      "weight": [19885904, 602261],
       "scripts": [63, 6],
-      "trackers": [5, 0],
+      "trackers": [3, 0],
       "cookies": [8, 0]
     }
   }
