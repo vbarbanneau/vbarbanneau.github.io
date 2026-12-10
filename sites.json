@@ -24,9 +24,9 @@
     "poc": true,
     "name": "Yardage Club",
     "label": "App · Golf management",
-    "description": "Golf management platform built around the map of the course, with one instance per club. The thumbnail shows its Studio, where a course is drawn with its high-definition layers, then sent to the club as a draft to review and publish. Sign-in required.",
+    "description": "Golf management platform built around the map of the course, with a space for each club. The thumbnail shows its Studio, where a course is drawn with its high-definition layers, then sent to the club: the first version already published, every later change as a draft to review and publish. Sign-in required.",
     "pitch": "Golf management platform built around the map of the course.",
-    "points": ["One instance per club", "A Studio to draw the course with its high-definition layers", "The club gets each drawing as a draft, then reviews and publishes it"],
+    "points": ["A space for each club", "A Studio to draw the course with its high-definition layers", "The first drawing arrives published, then every change as a draft the club reviews and publishes"],
     "caption": "Yardage Club Studio: a course drawn on its map",
     "url": "https://auth.yardage.io/",
     "image": "assets/yardage-club.webp",
@@ -37,10 +37,10 @@
     "meta": "2026 · Next.js",
     "fr": {
       "pitch": "Plateforme de gestion de golf construite autour de la carte du parcours.",
-      "points": ["Une instance par club", "Un Studio pour dessiner le parcours avec ses couches haute définition", "Le club reçoit chaque tracé en brouillon, le relit et le publie"],
+      "points": ["Un espace pour chaque club", "Un Studio pour dessiner le parcours avec ses couches haute définition", "Le premier tracé arrive publié, puis chaque modification en brouillon, que le club relit et publie"],
       "caption": "Studio de Yardage Club : un parcours dessiné sur sa carte",
       "label": "App · Gestion de golf",
-      "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec une instance par club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club en brouillon à relire et publier. Connexion requise.",
+      "description": "Plateforme de gestion de golf construite autour de la carte du parcours, avec un espace pour chaque club. La miniature montre son Studio, où le parcours est dessiné avec ses couches haute définition, puis envoyé au club : la première version déjà publiée, chaque modification suivante en brouillon à relire et publier. Connexion requise.",
       "role": "Fondateur : je porte la relation commerciale et je travaille directement sur le produit et le code.",
       "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
     }
