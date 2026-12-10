@@ -108,8 +108,8 @@
       "description": "Refonte du site d’une trattoria napolitaine rue Mirabeau : la carte se lit comme un menu imprimé, avec galerie et réservation, dans une salle bleu marine. Aperçu réalisé avec Astro."
     },
     "results": {
-      "date": "2026-12-08",
-      "performance": [66, 99],
+      "date": "2026-12-10",
+      "performance": [60, 99],
       "weight": [1575897, 798190],
       "scripts": [79, 4],
       "trackers": [0, 0],
