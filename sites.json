@@ -51,9 +51,9 @@
     "poc": true,
     "name": "Brigades app",
     "label": "Live app · Restaurant management",
-    "description": "The Brigades web app itself: till, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
-    "pitch": "Till, kitchen and back office in one tool for restaurants.",
-    "points": ["Till, kitchen and recipe costing", "Stock, purchasing and HACCP", "An AI assistant, on desktop, tablet and phone"],
+    "description": "The Brigades web app itself: order taking, kitchen, recipe costing, stock, purchasing, HACCP and an AI assistant in one tool for restaurants, on desktop, tablet and phone. Sign-in required; the thumbnail is its dashboard.",
+    "pitch": "Dining room, kitchen and back office in one tool for restaurants.",
+    "points": ["Order taking, kitchen and recipe costing", "Stock, purchasing and HACCP", "An AI assistant, on desktop, tablet and phone"],
     "caption": "Brigades app: the dashboard",
     "url": "https://app.brigades.io/",
     "image": "assets/brigades-app.webp",
@@ -63,11 +63,11 @@
     "role": "Founder: I build it on my own, from product to code.",
     "meta": "2026 · Next.js",
     "fr": {
-      "pitch": "La caisse, la cuisine et le bureau dans un seul outil pour les restaurants.",
-      "points": ["Caisse, cuisine et fiches techniques", "Stock, achats et HACCP", "Un assistant IA, sur ordinateur, tablette et téléphone"],
+      "pitch": "La salle, la cuisine et le bureau dans un seul outil pour les restaurants.",
+      "points": ["Prise de commande, cuisine et fiches techniques", "Stock, achats et HACCP", "Un assistant IA, sur ordinateur, tablette et téléphone"],
       "caption": "Application Brigades : le tableau de bord",
       "label": "App en ligne · Gestion de restaurant",
-      "description": "L’application Brigades elle-même : caisse, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord.",
+      "description": "L’application Brigades elle-même : prise de commande, cuisine, fiches techniques, stock, achats, HACCP et un assistant IA dans un seul outil pour les restaurants, sur ordinateur, tablette et téléphone. Connexion requise ; la miniature montre son tableau de bord.",
       "role": "Fondateur : je le conçois et le développe seul, du produit au code.",
       "status": "En développement actif : de nouvelles fonctionnalités sortent en continu."
     }
