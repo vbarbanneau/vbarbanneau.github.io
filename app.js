@@ -29,9 +29,7 @@
       figureWeight: "Page weight",
       figureCookies: "Cookies",
       figuresNote: function (n) { return "Averages across " + n + " redesigns, unofficial concepts included, home page. The speed score is Lighthouse on mobile, out of 100."; },
-      requestAccess: "Request access",
-      requestSubject: "Access request: ",
-      havePassword: "I have the password",
+      openPreview: "Open the preview",
       navLabel: "Pages",
       navHome: "Overview",
       navApps: "Apps",
@@ -112,9 +110,7 @@
       figureWeight: "Poids de la page",
       figureCookies: "Cookies",
       figuresNote: function (n) { return "Moyennes sur " + n + " refontes, concepts non officiels compris, page d’accueil. Le score de vitesse est celui de Lighthouse sur mobile, sur 100."; },
-      requestAccess: "Demander l’accès",
-      requestSubject: "Demande d’accès\u00a0: ",
-      havePassword: "J’ai le mot de passe",
+      openPreview: "Ouvrir l’aperçu",
       navLabel: "Pages",
       navHome: "Accueil",
       navApps: "Apps",
@@ -333,12 +329,11 @@
     if (site.meta) body.appendChild(el("p", "meta", site.meta));
 
     if (site.protected) {
-      // Private preview behind a password that I send to the business. The password link stays:
-      // clients use it.
+      // Private preview: the link opens its password screen, or the page itself once the visitor
+      // has asked that screen to remember the password.
       body.appendChild(el("p", "access", t.protected));
       var actions = el("p", "card-actions");
-      actions.appendChild(link("button", address + "?subject=" + encodeURIComponent(t.requestSubject + site.name), t.requestAccess, site.name));
-      actions.appendChild(link("password", site.url, t.havePassword, site.name));
+      actions.appendChild(link("button", site.url, t.openPreview, site.name));
       body.appendChild(actions);
     } else {
       body.appendChild(go(site.url, t.visitSite, site.name));

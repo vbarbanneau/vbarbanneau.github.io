@@ -286,8 +286,6 @@ html:not(.js) .figures, html:not(.js) main > section:has([data-list]) { display:
   .grid-private .after { font-size: clamp(1.7rem, 2.35vw, 2.1rem); }
   .grid-private .name { font-size: 1.9rem; }
 }
-.password { font-size: .88rem; color: var(--muted); text-underline-offset: .2em; padding-block: .3rem; }
-.password:hover { color: var(--ink); }
 
 /* How I work */
 .how { margin-top: clamp(3.5rem, 8vw, 6rem); }

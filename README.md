@@ -46,7 +46,7 @@ then open http://localhost:8000/ (the page fetches `sites.json`, so opening the 
    | `status` | optional: development status, shown with a dot (used on the apps) |
    | `role` | optional: my role on the project |
    | `meta` | year and technology, e.g. `2026 · Astro` |
-   | `protected` | optional: `true` when the site is a private preview behind a password: the card offers "Request access" (an email naming the site) and a discreet link for those who have the password |
+   | `protected` | optional: `true` when the site is a private preview behind a password: the card says so and has one button, which opens the preview's password screen (or the page itself once that screen has remembered the password) |
    | `results` | optional: measured results of the home page, each one `[old site, new site]` (`null` for a first site): `performance` (mobile Lighthouse), `weight` (bytes), `cookies`, plus `scripts` and `trackers` (not shown). Do not type them: they come from the delivery report (see below) |
    | `fr` | French `label`, `description`, `status`, `role`, `pitch`, `points` and `caption` (the page switches between English and French) |
 
