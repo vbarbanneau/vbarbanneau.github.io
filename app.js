@@ -88,7 +88,7 @@
       pricingTitle: "Website pricing",
       pricingFile: "website-pricing.pdf",
       pricingPdf: "Download the PDF",
-      pricingAlt: "Website pricing grid. Your website: Essential €1,900, Signature €3,500, Custom from €5,000. Monthly plans: Hosting €39, with cookie-free audience measurement; Care €89, with 2 small edits a month, not carried over; Partner €169, with 6 small edits a month, not carried over. One-off: small change €40, new page €250, page translation €80, additional hour €60.",
+      pricingAlt: "Website pricing grid. Your website: Essential €1,900, Signature €3,500, Custom from €5,000. Monthly plans: Hosting €39; Care €89, with 2 small edits a month, not carried over; Partner €169, with 6 small edits a month, not carried over. One-off: small change €40, new page €250, page translation €80, additional hour €60.",
       close: "Close",
       homeOf: "Home page of ",
       error: "The list could not be loaded. Please reload the page."
@@ -169,7 +169,7 @@
       pricingTitle: "Grille tarifaire",
       pricingFile: "grille-tarifaire.pdf",
       pricingPdf: "Télécharger le PDF",
-      pricingAlt: "Grille tarifaire. Création du site\u00a0: Essentiel 1 900 €, Signature 3 500 €, sur mesure à partir de 5 000 €. Abonnements\u00a0: Hébergement 39 € par mois, avec la mesure d’audience sans cookie\u00a0; Suivi 89 € par mois, avec 2 retouches par mois, non cumulables\u00a0; Partenaire 169 € par mois, avec 6 retouches par mois, non cumulables. À l’unité\u00a0: petite modification 40 €, nouvelle page 250 €, traduction d’une page 80 €, heure supplémentaire 60 €.",
+      pricingAlt: "Grille tarifaire. Création du site\u00a0: Essentiel 1 900 €, Signature 3 500 €, sur mesure à partir de 5 000 €. Abonnements\u00a0: Hébergement 39 € par mois\u00a0; Suivi 89 € par mois, avec 2 retouches par mois, non cumulables\u00a0; Partenaire 169 € par mois, avec 6 retouches par mois, non cumulables. À l’unité\u00a0: petite modification 40 €, nouvelle page 250 €, traduction d’une page 80 €, heure supplémentaire 60 €.",
       close: "Fermer",
       homeOf: "Page d’accueil de ",
       error: "La liste n’a pas pu être chargée. Rechargez la page."
