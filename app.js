@@ -1,4 +1,4 @@
-// Shared by the pages (index.html, apps/, sites/, legal/): renders the content that comes from
+// Shared by the pages (index.html, apps/, sites/, legal/, vos-donnees/): renders the content that comes from
 // sites.json (see the README to add a site), runs the home page screens, the phone menu and the
 // scroll reveal, and switches the page between English and French.
 (function () {

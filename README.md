@@ -12,6 +12,8 @@ The pricing brochure has a direct link for posts and bios: https://vbarbanneau.g
 
 The legal notice required by French law (LCEN, art. 6) is in `legal/`, in French (reference version) and English, linked from every footer. It is `noindex` and stays out of `sitemap.xml`. Publisher, host and data sections must stay true: update it if the business details, the host or the data the site handles change (a new font source, a form, a script).
 
+`vos-donnees/` tells the people I write to about my services what I do with their data (GDPR, art. 14), in French (reference version) and English. Its link goes in the prospecting messages, so keep its address stable. It is linked from the legal notice, `noindex` and out of `sitemap.xml`. Its durations and commitments follow the prospecting rules (kept outside this repo): change both together. No prospect name or data ever goes in this repo.
+
 Static site, no build step: the three pages, `style.css`, `app.js` (vanilla JS, shared by all the pages) and the list of sites in `sites.json`. The top bar, contact block and footer are repeated in the pages: keep them identical. A short inline script in each `<head>` picks the language before the first paint. The language follows the browser (French for a French browser, English otherwise) until the visitor picks one. The home page is open to search engines (`robots.txt`, `sitemap.xml`); each site decides its own indexing (the current ones are `noindex`).
 
 ## Run locally
