@@ -316,13 +316,16 @@ html:not(.js) .figures, html:not(.js) main > section:has([data-list]) { display:
 .foot-links a[aria-current] { color: var(--ink); text-decoration: none; }
 .viewer:focus { outline: none; }
 
-/* Legal notice (legal/): plain reading page */
+/* Legal notice (legal/) and data notice (vos-donnees/): plain reading pages */
 .legal { padding-top: calc(var(--bar) + clamp(2.5rem, 6vw, 4rem)); }
 .legal article { max-width: 68ch; }
 .legal article + article { margin-top: 3rem; }
 .legal h1 { max-width: none; font-size: clamp(2.2rem, 6vw, 3.5rem); }
 .legal h2 { margin: 2.25rem 0 .5rem; font: 400 1.35rem/1.2 var(--serif); }
 .legal p { margin: 0 0 .9rem; color: var(--muted); overflow-wrap: anywhere; }
+.legal ul { margin: 0 0 .9rem; padding-left: 1.2rem; color: var(--muted); }
+.legal li { margin-bottom: .4rem; }
+.legal strong { color: var(--ink); font-weight: 600; }
 .legal a { text-underline-offset: .2em; }
 .legal a:hover { color: var(--ink); }
 .legal-note { margin-top: .9rem; font-size: .9rem; }
