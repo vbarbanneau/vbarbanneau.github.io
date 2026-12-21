@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Victor · Websites</title>
-  <meta name="description" content="Fast websites with no advertising and no cookies, each delivered with a measured before and after report. Product sites and private client previews.">
+  <meta name="description" content="Websites for restaurants, hotels and independent businesses, with published prices. Each one is delivered with a measured before and after report.">
   <link rel="canonical" href="https://vbarbanneau.github.io/sites/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="Victor · Websites">
-  <meta property="og:description" content="Fast websites with no advertising and no cookies, each delivered with a measured before and after report. Product sites and private client previews.">
+  <meta property="og:description" content="Websites for restaurants, hotels and independent businesses, with published prices. Each one is delivered with a measured before and after report.">
   <meta property="og:url" content="https://vbarbanneau.github.io/sites/">
   <meta property="og:image" content="https://vbarbanneau.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,18 +26,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   <script>(function(d){var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="en"&&l!=="fr")l=/^fr\b/i.test(navigator.language||"")?"fr":"en";d.lang=l;d.classList.add("js")})(document.documentElement)</script>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=refonte-20261221">
 </head>
-<body data-page="sites" data-root="../">
-  <!-- The top bar, contact block and footer are repeated in the pages: keep them identical. -->
-  <a class="skip" href="#content" data-i18n="skip">Skip to the content</a>
+<body class="r" data-page="sites" data-root="../">
+  <!-- The top bar, contact block, footer and phone tab bar are repeated in the pages: keep them identical. -->
+  <a class="skip" href="#content"><span lang="fr" data-l="fr">Aller au contenu</span><span lang="en" data-l="en">Skip to the content</span></a>
   <header class="bar">
     <div class="wrap bar-in">
       <a class="who" href="../"><img src="../assets/avatar.webp" width="32" height="32" alt="">Victor</a>
-      <nav class="tabs" aria-label="Pages" data-i18n-label="navLabel">
-        <a href="../" data-i18n="navHome">Overview</a>
-        <a href="../apps/" data-i18n="navApps">Apps</a>
-        <a href="../sites/" aria-current="page" data-i18n="navSites">Websites</a>
+      <nav class="tabs" aria-label="Pages">
+        <a href="../sites/" aria-current="page"><span lang="fr" data-l="fr">Sites web</span><span lang="en" data-l="en">Websites</span></a>
+        <a href="../apps/"><span lang="fr" data-l="fr">Applications</span><span lang="en" data-l="en">Apps</span></a>
+        <a href="../contact/">Contact</a>
       </nav>
       <div class="bar-end">
         <div class="social">
@@ -45,88 +45,96 @@
         <a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
         <a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a>
         </div>
-        <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" lang="en">EN</button>
-        <button type="button" data-lang="fr" lang="fr">FR</button>
-      </div>
-        <a class="button small js-mail" href="#contact" data-i18n="contactButton">Email me</a>
-        <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
-      </div>
-      <div class="menu" id="menu" hidden>
-        <nav aria-label="Pages" data-i18n-label="navLabel">
-        <a href="../" data-i18n="navHome">Overview</a>
-        <a href="../apps/" data-i18n="navApps">Apps</a>
-        <a href="../sites/" aria-current="page" data-i18n="navSites">Websites</a>
-        </nav>
-        <div class="social">
-        <a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg></a>
-        <a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
-        <a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a>
-        </div>
-        <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" lang="en">EN</button>
-        <button type="button" data-lang="fr" lang="fr">FR</button>
-      </div>
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div>
+        <a class="button small js-mail" href="#contact" data-subject-fr="Mon projet" data-subject-en="My project"><span lang="fr" data-l="fr">M’écrire</span><span lang="en" data-l="en">Email me</span></a>
       </div>
     </div>
   </header>
 
-  <div class="pagehead">
+  <div class="pagehead m-head">
     <div class="wrap">
-      <h1 data-i18n="sitesTitle">Fast websites, with the figures to prove it.</h1>
-      <p class="lede" data-i18n="sitesLede">Light pages built for phones first, with no advertising and no cookies. Every site is delivered with a measured before and after report: speed, search, accessibility and privacy.</p>
-      <p class="hero-actions"><a class="pricing-link js-pricing" href="../assets/pricing-en.webp" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span data-i18n="pricingLink">Website pricing</span></a></p>
-      <p class="hero-offer"><span data-i18n="offerLead">Already have a website?</span> <a class="js-offer" href="#contact" data-i18n="offerLink">Send me its address and I will measure its speed, weight and cookies for free.</a></p>
+      <p class="home-kicker"><span lang="fr" data-l="fr">Sites web</span><span lang="en" data-l="en">Websites</span></p>
+      <h1 class="m-half"><span lang="fr" data-l="fr">La qualité d’une agence, <em>à moitié prix.</em></span><span lang="en" data-l="en">Agency quality, <em>at half the price.</em></span></h1>
+      <p class="lede"><span lang="fr" data-l="fr">Des pages légères, pensées d’abord pour le téléphone, sans publicité ni cookie. Chaque site est livré avec un rapport avant/après mesuré.</span><span lang="en" data-l="en">Light pages built for phones first, with no advertising and no cookies. Every site is delivered with a measured before and after report.</span></p>
+      <p class="actions"><a class="button js-mail" href="#contact" data-subject-fr="Un site" data-subject-en="A website"><span lang="fr" data-l="fr">Écrire pour un site</span><span lang="en" data-l="en">Write about a website</span></a><a class="button ghost" href="#mesure"><span lang="fr" data-l="fr">J’ai déjà un site</span><span lang="en" data-l="en">I already have one</span></a></p>
     </div>
   </div>
 
   <main id="content">
-    <section class="wrap" aria-labelledby="poc-sites-title">
-      <div class="group-head">
-        <h2 class="group-title" id="poc-sites-title" data-i18n="pocTitle">Proofs of concept</h2>
-        <p class="group-note" data-i18n="pocSitesNote">The websites of my own products, live.</p>
-      </div>
-      <ul class="grid" data-list="site-poc"></ul>
-    </section>
-    <section class="wrap previews" aria-labelledby="previews-title">
-      <div class="group-head">
-        <h2 class="group-title" id="previews-title" data-i18n="previewsTitle">Private previews</h2>
-        <p class="group-note" data-i18n="previewsNote">Client sites and redesign concepts, shared under a password. Figures: home page, mobile Lighthouse score, old site → new site.</p>
-      </div>
-      <ul class="grid grid-private" data-list="site-private"></ul>
-    </section>
-    <p class="status wrap" id="statut" role="status" hidden></p>
-    <noscript><p class="status wrap">This page needs JavaScript to show the list. Sites: <a href="https://yardage.io/">Yardage</a>, <a href="https://www.brigades.io/">Brigades</a>, <a href="https://vbarbanneau.github.io/napoletano/">Napoletano</a>, <a href="https://vbarbanneau.github.io/paris-jadore/">Paris j'Adore</a>, <a href="https://vbarbanneau.github.io/secret-de-paris/">Secret de Paris</a>.</p></noscript>
+  <section class="wrap m-sec m-anchor" id="tarifs">
+    <span class="m-anchor" id="pricing"></span>
+    <h2 class="group-title"><span lang="fr" data-l="fr">Création du site</span><span lang="en" data-l="en">Your website</span></h2>
+    <p class="m-intro"><span lang="fr" data-l="fr">Paiement unique. Le site vous appartient.</span><span lang="en" data-l="en">One-off payment. The site is yours.</span></p>
+    <div class="m-cols">
+      <article class="m-box red"><span class="m-tag"><span lang="fr" data-l="fr">Restaurant · commerce</span><span lang="en" data-l="en">Restaurant · shop</span></span><h3><span lang="fr" data-l="fr">Essentiel</span><span lang="en" data-l="en">Essential</span></h3><p class="m-price"><span lang="fr" data-l="fr">1 900 €</span><span lang="en" data-l="en">€1,900</span></p><p><span lang="fr" data-l="fr">En agence : <s>4 000 à 8 000 €</s> *</span><span lang="en" data-l="en">Agency price: <s>€4,000 to €8,000</s> *</span></p><ul><li><span lang="fr" data-l="fr">5 à 7 pages, design sur mesure</span><span lang="en" data-l="en">5 to 7 pages, custom design</span></li><li><span lang="fr" data-l="fr">Parfait sur mobile et rapide</span><span lang="en" data-l="en">Fast and flawless on mobile</span></li><li><span lang="fr" data-l="fr">Bonnes bases pour Google</span><span lang="en" data-l="en">Solid foundations for Google</span></li><li><span lang="fr" data-l="fr">En ligne sur votre nom de domaine</span><span lang="en" data-l="en">Live on your own domain name</span></li></ul><a class="button ghost js-mail" href="#contact" data-subject-fr="Offre Essentiel" data-subject-en="Essential offer"><span lang="fr" data-l="fr">Choisir Essentiel</span><span lang="en" data-l="en">Choose Essential</span></a></article>
+      <article class="m-box gold rec"><span class="m-tag"><span lang="fr" data-l="fr">Hôtel · restaurant</span><span lang="en" data-l="en">Hotel · restaurant</span></span><span class="m-badge"><span lang="fr" data-l="fr">Recommandé</span><span lang="en" data-l="en">Recommended</span></span><h3>Signature</h3><p class="m-price"><span lang="fr" data-l="fr">3 500 €</span><span lang="en" data-l="en">€3,500</span></p><p><span lang="fr" data-l="fr">En agence : <s>8 000 à 15 000 €</s> *</span><span lang="en" data-l="en">Agency price: <s>€8,000 to €15,000</s> *</span></p><ul><li><span lang="fr" data-l="fr">Tout l’Essentiel</span><span lang="en" data-l="en">Everything in Essential</span></li><li><span lang="fr" data-l="fr">10 à 15 pages : chambres, spa, carte…</span><span lang="en" data-l="en">10 to 15 pages: rooms, spa, menu…</span></li><li><span lang="fr" data-l="fr">Bilingue français / anglais</span><span lang="en" data-l="en">Bilingual French / English</span></li><li><span lang="fr" data-l="fr">Galerie photo mise en valeur</span><span lang="en" data-l="en">Showcase photo gallery</span></li><li><span lang="fr" data-l="fr">Lien vers votre moteur de réservation</span><span lang="en" data-l="en">Link to your booking engine</span></li></ul><a class="button js-mail" href="#contact" data-subject-fr="Offre Signature" data-subject-en="Signature offer"><span lang="fr" data-l="fr">Choisir Signature</span><span lang="en" data-l="en">Choose Signature</span></a></article>
+      <article class="m-box violet"><span class="m-tag"><span lang="fr" data-l="fr">Groupe · projet spécial</span><span lang="en" data-l="en">Group · special project</span></span><h3><span lang="fr" data-l="fr">Sur mesure</span><span lang="en" data-l="en">Custom</span></h3><p class="m-price"><span lang="fr" data-l="fr"><small>dès</small> 5 000 €</span><span lang="en" data-l="en"><small>from</small> €5,000</span></p><p><span lang="fr" data-l="fr">En agence : <s>15 000 € et plus</s> *</span><span lang="en" data-l="en">Agency price: <s>€15,000 and up</s> *</span></p><ul><li><span lang="fr" data-l="fr">Sur devis, selon votre projet</span><span lang="en" data-l="en">Quoted for your project</span></li><li><span lang="fr" data-l="fr">Plusieurs établissements</span><span lang="en" data-l="en">Several locations</span></li><li><span lang="fr" data-l="fr">Fonctions propres à votre métier</span><span lang="en" data-l="en">Features specific to your trade</span></li><li><span lang="fr" data-l="fr">Jusqu’à l’application de gestion</span><span lang="en" data-l="en">Up to a full management app</span></li></ul><a class="button ghost js-mail" href="#contact" data-subject-fr="Projet sur mesure" data-subject-en="Custom project"><span lang="fr" data-l="fr">Demander un devis</span><span lang="en" data-l="en">Ask for a quote</span></a></article>
+    </div>
+  </section>
+
+  <section class="wrap m-sec">
+    <h2 class="group-title"><span lang="fr" data-l="fr">Abonnement mensuel</span><span lang="en" data-l="en">Monthly plans</span></h2>
+    <p class="m-intro"><span lang="fr" data-l="fr">12 mois d’engagement, puis sans engagement. Une retouche : une modification de texte, d’image ou de réglage sur une page existante.</span><span lang="en" data-l="en">12-month commitment, then cancel anytime. A small edit: a change of text, image or setting on an existing page.</span></p>
+    <div class="m-cols">
+      <article class="m-box grey"><span class="m-tag"><span lang="fr" data-l="fr">L’indispensable</span><span lang="en" data-l="en">The essentials</span></span><h3><span lang="fr" data-l="fr">Hébergement</span><span lang="en" data-l="en">Hosting</span></h3><p class="m-price"><span lang="fr" data-l="fr">39 € <small>/ mois</small></span><span lang="en" data-l="en">€39 <small>/ month</small></span></p><ul><li><span lang="fr" data-l="fr">Hébergement et sécurité</span><span lang="en" data-l="en">Hosting and security</span></li><li><span lang="fr" data-l="fr">Surveillance du site</span><span lang="en" data-l="en">Site monitoring</span></li><li><span lang="fr" data-l="fr">Nom de domaine renouvelé</span><span lang="en" data-l="en">Domain name renewal</span></li></ul></article>
+      <article class="m-box gold rec"><span class="m-tag"><span lang="fr" data-l="fr">Le site vit avec vous</span><span lang="en" data-l="en">Your site keeps up with you</span></span><span class="m-badge"><span lang="fr" data-l="fr">Recommandé</span><span lang="en" data-l="en">Recommended</span></span><h3><span lang="fr" data-l="fr">Suivi</span><span lang="en" data-l="en">Care</span></h3><p class="m-price"><span lang="fr" data-l="fr">89 € <small>/ mois</small></span><span lang="en" data-l="en">€89 <small>/ month</small></span></p><ul><li><span lang="fr" data-l="fr">Tout l’Hébergement</span><span lang="en" data-l="en">Everything in Hosting</span></li><li><span lang="fr" data-l="fr">2 retouches par mois, non cumulables</span><span lang="en" data-l="en">2 small edits a month, not carried over</span></li><li><span lang="fr" data-l="fr">Carte, menus, offres, photos à jour</span><span lang="en" data-l="en">Menus, offers and photos kept current</span></li></ul></article>
+      <article class="m-box mint"><span class="m-tag"><span lang="fr" data-l="fr">Pour aller plus loin</span><span lang="en" data-l="en">Going further</span></span><h3><span lang="fr" data-l="fr">Partenaire</span><span lang="en" data-l="en">Partner</span></h3><p class="m-price"><span lang="fr" data-l="fr">169 € <small>/ mois</small></span><span lang="en" data-l="en">€169 <small>/ month</small></span></p><ul><li><span lang="fr" data-l="fr">Tout le Suivi, avec 6 retouches par mois, non cumulables</span><span lang="en" data-l="en">Everything in Care, with 6 small edits a month, not carried over</span></li><li><span lang="fr" data-l="fr">Une nouvelle page par trimestre</span><span lang="en" data-l="en">One new page every quarter</span></li><li><span lang="fr" data-l="fr">Vos demandes traitées en priorité</span><span lang="en" data-l="en">Your requests handled first</span></li></ul></article>
+    </div>
+    <p class="m-fine"><span lang="fr" data-l="fr">À l’unité : petite modification 40 € · nouvelle page 250 € · traduction d’une page en anglais 80 € · heure de travail au-delà 60 €.</span><span lang="en" data-l="en">One-off: small change €40 · new page €250 · page translation (French ↔ English) €80 · additional hour €60.</span></p>
+    <p class="m-fine"><span lang="fr" data-l="fr">Acompte de 30 % à la signature, solde à la mise en ligne. Prix nets, TVA non applicable, art. 293 B du CGI. Grille valable à partir de décembre 2026, susceptible d’évoluer. * Prix en agence : ordres de grandeur indicatifs pour des prestations comparables en France, d’après des barèmes publiés (La Fabrique du Net, Plateya, 2026).</span><span lang="en" data-l="en">30% deposit on signature, balance when the site goes live. Net prices, VAT not applicable (art. 293 B CGI). Prices valid from December 2026 and subject to change. * Agency prices: indicative ranges for comparable services in France, based on published rates (La Fabrique du Net, Plateya, 2026).</span> <a href="../assets/pricing-en.pdf" data-href-fr="../assets/pricing-fr.pdf" data-href-en="../assets/pricing-en.pdf"><span lang="fr" data-l="fr">La grille en PDF</span><span lang="en" data-l="en">The grid as a PDF</span></a></p>
+  </section>
+
+  <section class="wrap m-sec m-anchor" id="mesure">
+    <div class="m-box">
+      <h3><span lang="fr" data-l="fr">Vous avez déjà un site ?</span><span lang="en" data-l="en">Already have a website?</span></h3>
+      <p><span lang="fr" data-l="fr">Envoyez-moi son adresse : je mesure gratuitement sa vitesse, son poids et ses cookies.</span><span lang="en" data-l="en">Send me its address and I will measure its speed, weight and cookies for free.</span></p>
+      <p><a class="button js-mail" href="#contact" data-subject-fr="Mesure gratuite de mon site" data-subject-en="Free measurement of my website"><span lang="fr" data-l="fr">Faire mesurer mon site</span><span lang="en" data-l="en">Measure my website</span></a></p>
+    </div>
+  </section>
+
+  <section class="wrap m-sec">
+    <h2 class="group-title"><span lang="fr" data-l="fr">Réalisations</span><span lang="en" data-l="en">Work</span></h2>
+    <p class="m-intro"><span lang="fr" data-l="fr">Les sites de mes propres produits, en ligne.</span><span lang="en" data-l="en">The websites of my own products, live.</span></p>
+    <div class="m-cols two">
+      <a class="m-shot" href="https://www.brigades.io/en" data-href-fr="https://www.brigades.io/" data-href-en="https://www.brigades.io/en"><img lang="fr" data-l="fr" loading="lazy" decoding="async" src="../assets/brigades-home-fr.webp" width="1440" height="900" alt="Accueil du site Brigades"><img lang="en" data-l="en" loading="lazy" decoding="async" src="../assets/brigades-home-en.webp" width="1440" height="900" alt="Brigades home page"><span class="cap">brigades.io ↗</span></a>
+      <a class="m-shot" href="https://yardage.io/en/" data-href-fr="https://yardage.io/" data-href-en="https://yardage.io/en/"><img lang="fr" data-l="fr" loading="lazy" decoding="async" src="../assets/hero/yardage-fr.webp" alt="Accueil du site Yardage"><img lang="en" data-l="en" loading="lazy" decoding="async" src="../assets/hero/yardage-en.webp" alt="Yardage home page"><span class="cap">yardage.io ↗</span></a>
+    </div>
+  </section>
+
+  <section class="wrap previews" aria-labelledby="previews-title" hidden>
+    <div class="group-head">
+      <h2 class="group-title" id="previews-title"><span lang="fr" data-l="fr">Aperçus privés</span><span lang="en" data-l="en">Private previews</span></h2>
+      <p class="group-note"><span lang="fr" data-l="fr">Sites clients et concepts de refonte, partagés sur mot de passe.</span><span lang="en" data-l="en">Client sites and redesign concepts, shared under a password.</span></p>
+    </div>
+    <ul class="grid grid-private" data-list="site-private"></ul>
+  </section>
+  <p class="status wrap" id="statut" role="status" hidden></p>
   </main>
 
   <div class="closing">
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <h2 class="contact-title" id="contact-title" data-i18n="contactTitle">Have a project in mind?</h2>
-      <p class="contact-text" data-i18n="contactText">From a simple website to a full business app: tell me about your business.</p>
+    <section class="contact wrap m-anchor" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact-title" id="contact-title"><span lang="fr" data-l="fr">Un projet en tête ?</span><span lang="en" data-l="en">Have a project in mind?</span></h2>
+      <p class="contact-text"><span lang="fr" data-l="fr">Du simple site vitrine à l’app métier complète : parlez-moi de votre activité.</span><span lang="en" data-l="en">From a simple website to a full business app: tell me about your business.</span></p>
       <p class="contact-actions">
-        <a class="button js-mail" href="#contact" data-i18n="contactButton">Email me</a>
+        <a class="button js-mail" href="#contact" data-subject-fr="Mon projet" data-subject-en="My project"><span lang="fr" data-l="fr">M’écrire</span><span lang="en" data-l="en">Email me</span></a>
         <a class="button ghost js-whatsapp" href="#contact" rel="noopener">WhatsApp</a>
-        <a class="contact-alt" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" data-i18n="contactLinkedin">or find me on LinkedIn</a>
+        <a class="contact-alt" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener"><span lang="fr" data-l="fr">ou me retrouver sur LinkedIn</span><span lang="en" data-l="en">or find me on LinkedIn</span></a>
       </p>
+      <p class="m-fine js-mail-text"></p>
     </section>
     <footer class="foot wrap">
-      <p data-i18n="footNote">Concepts and previews are unofficial redesign proposals; their photos belong to the businesses shown.</p>
-      <p class="foot-links"><a href="https://github.com/vbarbanneau?tab=repositories&amp;q=topic%3Asite" data-i18n="footGithub">vbarbanneau on GitHub</a><a href="../legal/" data-i18n="footLegal">Legal notice</a></p>
+      <p>Victor · Paris</p>
+      <p class="foot-links"><a href="https://github.com/vbarbanneau" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener">LinkedIn</a><a href="../legal/"><span lang="fr" data-l="fr">Mentions légales</span><span lang="en" data-l="en">Legal notice</span></a><a href="../vos-donnees/"><span lang="fr" data-l="fr">Vos données</span><span lang="en" data-l="en">Your data</span></a></p>
     </footer>
   </div>
 
+  <nav class="m-bottom" aria-label="Pages">
+    <a href="../"><span lang="fr" data-l="fr">Accueil</span><span lang="en" data-l="en">Home</span></a>
+    <a href="../sites/" aria-current="page"><span lang="fr" data-l="fr">Sites web</span><span lang="en" data-l="en">Websites</span></a>
+    <a href="../apps/"><span lang="fr" data-l="fr">Applications</span><span lang="en" data-l="en">Apps</span></a>
+    <a href="../contact/">Contact</a>
+  </nav>
 
-  <!-- Website pricing brochure (English or French, set by app.js) -->
-  <dialog class="viewer" id="pricing" aria-labelledby="pricing-title">
-    <div class="viewer-bar">
-      <p class="viewer-title" id="pricing-title" data-i18n="pricingTitle">Website pricing</p>
-      <a class="viewer-pdf js-pricing-pdf" href="../assets/pricing-en.pdf" download="website-pricing.pdf" data-i18n="pricingPdf">Download the PDF</a>
-      <button type="button" class="viewer-close js-close" aria-label="Close" title="Close" data-i18n-label="close"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
-    </div>
-    <img class="js-pricing-img" src="../assets/pricing-en.webp" width="1588" height="2246" loading="lazy" decoding="async" alt="Website pricing grid" data-i18n-alt="pricingAlt">
-  </dialog>
-
-
-  <script src="../app.js"></script>
+  <script src="../app.js?v=refonte-20261221"></script>
 </body>
 </html>

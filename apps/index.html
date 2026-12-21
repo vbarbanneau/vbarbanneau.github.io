@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Victor · Business apps</title>
-  <meta name="description" content="Business apps built from the inside: Yardage Club for golf courses and Brigades for restaurants, in continuous development.">
+  <meta name="description" content="Business apps built from the inside: Yardage for golf courses and Brigades for restaurants, in continuous development.">
   <link rel="canonical" href="https://vbarbanneau.github.io/apps/">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="Victor · Business apps">
-  <meta property="og:description" content="Business apps built from the inside: Yardage Club for golf courses and Brigades for restaurants, in continuous development.">
+  <meta property="og:description" content="Business apps built from the inside: Yardage for golf courses and Brigades for restaurants, in continuous development.">
   <meta property="og:url" content="https://vbarbanneau.github.io/apps/">
   <meta property="og:image" content="https://vbarbanneau.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,18 +26,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   <script>(function(d){var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="en"&&l!=="fr")l=/^fr\b/i.test(navigator.language||"")?"fr":"en";d.lang=l;d.classList.add("js")})(document.documentElement)</script>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=refonte-20261221">
 </head>
-<body data-page="apps" data-root="../">
-  <!-- The top bar, contact block and footer are repeated in the pages: keep them identical. -->
-  <a class="skip" href="#content" data-i18n="skip">Skip to the content</a>
+<body class="r" data-page="apps" data-root="../">
+  <!-- The top bar, contact block, footer and phone tab bar are repeated in the pages: keep them identical. -->
+  <a class="skip" href="#content"><span lang="fr" data-l="fr">Aller au contenu</span><span lang="en" data-l="en">Skip to the content</span></a>
   <header class="bar">
     <div class="wrap bar-in">
       <a class="who" href="../"><img src="../assets/avatar.webp" width="32" height="32" alt="">Victor</a>
-      <nav class="tabs" aria-label="Pages" data-i18n-label="navLabel">
-        <a href="../" data-i18n="navHome">Overview</a>
-        <a href="../apps/" aria-current="page" data-i18n="navApps">Apps</a>
-        <a href="../sites/" data-i18n="navSites">Websites</a>
+      <nav class="tabs" aria-label="Pages">
+        <a href="../sites/"><span lang="fr" data-l="fr">Sites web</span><span lang="en" data-l="en">Websites</span></a>
+        <a href="../apps/" aria-current="page"><span lang="fr" data-l="fr">Applications</span><span lang="en" data-l="en">Apps</span></a>
+        <a href="../contact/">Contact</a>
       </nav>
       <div class="bar-end">
         <div class="social">
@@ -45,68 +45,62 @@
         <a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
         <a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a>
         </div>
-        <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" lang="en">EN</button>
-        <button type="button" data-lang="fr" lang="fr">FR</button>
-      </div>
-        <a class="button small js-mail" href="#contact" data-i18n="contactButton">Email me</a>
-        <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
-      </div>
-      <div class="menu" id="menu" hidden>
-        <nav aria-label="Pages" data-i18n-label="navLabel">
-        <a href="../" data-i18n="navHome">Overview</a>
-        <a href="../apps/" aria-current="page" data-i18n="navApps">Apps</a>
-        <a href="../sites/" data-i18n="navSites">Websites</a>
-        </nav>
-        <div class="social">
-        <a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg></a>
-        <a href="https://github.com/vbarbanneau" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
-        <a class="js-whatsapp" href="#contact" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></a>
-        </div>
-        <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" lang="en">EN</button>
-        <button type="button" data-lang="fr" lang="fr">FR</button>
-      </div>
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div>
+        <a class="button small js-mail" href="#contact" data-subject-fr="Mon projet" data-subject-en="My project"><span lang="fr" data-l="fr">M’écrire</span><span lang="en" data-l="en">Email me</span></a>
       </div>
     </div>
   </header>
 
-  <div class="pagehead">
+  <div class="pagehead m-head">
     <div class="wrap">
-      <h1 data-i18n="appsTitle">Business apps, built from the inside.</h1>
-      <p class="lede" data-i18n="appsLede">I learn how the business really runs, then ship the app or back office it needs, in weeks rather than quarters, and keep improving it with the team.</p>
+      <p class="home-kicker">Applications</p>
+      <h1><span lang="fr" data-l="fr">Des apps métier, construites de l’intérieur.</span><span lang="en" data-l="en">Business apps, built from the inside.</span></h1>
+      <p class="lede"><span lang="fr" data-l="fr">J’apprends comment l’activité fonctionne vraiment, puis je livre l’app ou le back-office qu’il lui faut, et je continue de l’améliorer avec l’équipe.</span><span lang="en" data-l="en">I learn how the business really runs, then ship the app or back office it needs, and keep improving it with the team.</span></p>
+      <p class="actions"><a class="button js-mail" href="#contact" data-subject-fr="Une application" data-subject-en="An app"><span lang="fr" data-l="fr">Écrire pour une app</span><span lang="en" data-l="en">Write about an app</span></a></p>
     </div>
   </div>
 
   <main id="content">
-    <section class="wrap" aria-labelledby="poc-apps-title">
-      <div class="group-head">
-        <h2 class="group-title" id="poc-apps-title" data-i18n="pocTitle">Proofs of concept</h2>
-        <p class="group-note" data-i18n="pocAppsNote">My own products, in continuous development: the proof of what I can build for you.</p>
-      </div>
-      <ul class="apps" data-list="app"></ul>
-    </section>
-    <p class="status wrap" id="statut" role="status" hidden></p>
-    <noscript><p class="status wrap">Yardage Club, golf management (in active development): <a href="https://auth.yardage.io/">open the app</a>. Brigades, restaurant management (in active development): <a href="https://app.brigades.io/">open the app</a>.</p></noscript>
+  <section class="wrap m-sec">
+    <div class="m-cols two">
+      <article class="m-box"><div class="m-shot"><img src="../assets/brigades-recipe.webp" width="1440" height="900" alt="Recipe card of a dish with cost, food cost and margin" data-alt-fr="Fiche technique d’un plat, avec coût, food cost et marge" data-alt-en="Recipe card of a dish with cost, food cost and margin"><span class="cap"><span lang="fr" data-l="fr">Écran de la démo, données d’exemple</span><span lang="en" data-l="en">Screen from the demo, sample data, in French</span></span></div><h3>Brigades</h3><p><span lang="fr" data-l="fr">La salle, la cuisine et le bureau dans un seul outil pour les restaurants.</span><span lang="en" data-l="en">Dining room, kitchen and back office in one tool for restaurants.</span></p><ul><li><span lang="fr" data-l="fr">Prise de commande, cuisine et fiches techniques</span><span lang="en" data-l="en">Order taking, kitchen and recipe costing</span></li><li><span lang="fr" data-l="fr">Stock, achats et HACCP</span><span lang="en" data-l="en">Stock, purchasing and HACCP</span></li><li><span lang="fr" data-l="fr">Un assistant IA, sur ordinateur, tablette et téléphone</span><span lang="en" data-l="en">An AI assistant, on desktop, tablet and phone</span></li></ul><div class="m-links"><a href="https://www.brigades.io/en" data-href-fr="https://www.brigades.io/" data-href-en="https://www.brigades.io/en"><span lang="fr" data-l="fr">Le site</span><span lang="en" data-l="en">Website</span> ↗</a><a href="https://app.brigades.io/"><span lang="fr" data-l="fr">L’app (connexion)</span><span lang="en" data-l="en">The app (sign-in)</span> ↗</a></div></article>
+      <article class="m-box"><div class="m-shot"><img src="../assets/yardage-studio.webp" alt="Yardage Studio: a course drawn on its map" data-alt-fr="Studio de Yardage : un parcours dessiné sur sa carte" data-alt-en="Yardage Studio: a course drawn on its map"></div><h3>Yardage</h3><p><span lang="fr" data-l="fr">Un logiciel de gestion de golf construit autour de la carte du parcours.</span><span lang="en" data-l="en">Golf management software built around the map of the course.</span></p><ul><li><span lang="fr" data-l="fr">Un espace pour chaque club</span><span lang="en" data-l="en">A space for each club</span></li><li><span lang="fr" data-l="fr">Un Studio pour dessiner le parcours avec ses couches haute définition</span><span lang="en" data-l="en">A Studio to draw the course with its high-definition layers</span></li><li><span lang="fr" data-l="fr">Le premier tracé arrive publié, puis chaque modification en brouillon</span><span lang="en" data-l="en">The first drawing arrives published, then every change as a draft</span></li></ul><div class="m-links"><a href="https://yardage.io/en/" data-href-fr="https://yardage.io/" data-href-en="https://yardage.io/en/"><span lang="fr" data-l="fr">Le site</span><span lang="en" data-l="en">Website</span> ↗</a><a href="https://auth.yardage.io/"><span lang="fr" data-l="fr">L’app (connexion)</span><span lang="en" data-l="en">The app (sign-in)</span> ↗</a></div></article>
+    </div>
+  </section>
+  <section class="how wrap">
+    <h2 class="group-title"><span lang="fr" data-l="fr">Ma méthode</span><span lang="en" data-l="en">How I work</span></h2>
+    <ol class="steps">
+      <li class="step"><p class="step-num">01</p><h3 class="step-title"><span lang="fr" data-l="fr">S’immerger</span><span lang="en" data-l="en">Immerse</span></h3><p class="step-text"><span lang="fr" data-l="fr">Je passe du temps avec l’équipe, sur place quand c’est utile, avant d’écrire une ligne.</span><span lang="en" data-l="en">I spend time with the team, on site when it helps, before writing a line.</span></p></li>
+      <li class="step"><p class="step-num">02</p><h3 class="step-title"><span lang="fr" data-l="fr">Livrer</span><span lang="en" data-l="en">Ship</span></h3><p class="step-text"><span lang="fr" data-l="fr">Une première version utilisable en quelques semaines, puis des améliorations chaque semaine.</span><span lang="en" data-l="en">A first usable version within weeks, then improvements every week.</span></p></li>
+      <li class="step"><p class="step-num">03</p><h3 class="step-title"><span lang="fr" data-l="fr">Faire évoluer</span><span lang="en" data-l="en">Keep improving</span></h3><p class="step-text"><span lang="fr" data-l="fr">Je l’héberge, je le maintiens et je l’enrichis, avec des méthodes modernes, assistées par l’IA.</span><span lang="en" data-l="en">I host, maintain and extend it, with modern, AI-assisted engineering methods.</span></p></li>
+    </ol>
+  </section>
   </main>
 
   <div class="closing">
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <h2 class="contact-title" id="contact-title" data-i18n="contactTitle">Have a project in mind?</h2>
-      <p class="contact-text" data-i18n="contactText">From a simple website to a full business app: tell me about your business.</p>
+    <section class="contact wrap m-anchor" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact-title" id="contact-title"><span lang="fr" data-l="fr">Un projet en tête ?</span><span lang="en" data-l="en">Have a project in mind?</span></h2>
+      <p class="contact-text"><span lang="fr" data-l="fr">Du simple site vitrine à l’app métier complète : parlez-moi de votre activité.</span><span lang="en" data-l="en">From a simple website to a full business app: tell me about your business.</span></p>
       <p class="contact-actions">
-        <a class="button js-mail" href="#contact" data-i18n="contactButton">Email me</a>
+        <a class="button js-mail" href="#contact" data-subject-fr="Mon projet" data-subject-en="My project"><span lang="fr" data-l="fr">M’écrire</span><span lang="en" data-l="en">Email me</span></a>
         <a class="button ghost js-whatsapp" href="#contact" rel="noopener">WhatsApp</a>
-        <a class="contact-alt" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener" data-i18n="contactLinkedin">or find me on LinkedIn</a>
+        <a class="contact-alt" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener"><span lang="fr" data-l="fr">ou me retrouver sur LinkedIn</span><span lang="en" data-l="en">or find me on LinkedIn</span></a>
       </p>
+      <p class="m-fine js-mail-text"></p>
     </section>
     <footer class="foot wrap">
-      <p data-i18n="footNote">Concepts and previews are unofficial redesign proposals; their photos belong to the businesses shown.</p>
-      <p class="foot-links"><a href="https://github.com/vbarbanneau?tab=repositories&amp;q=topic%3Asite" data-i18n="footGithub">vbarbanneau on GitHub</a><a href="../legal/" data-i18n="footLegal">Legal notice</a></p>
+      <p>Victor · Paris</p>
+      <p class="foot-links"><a href="https://github.com/vbarbanneau" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener">LinkedIn</a><a href="../legal/"><span lang="fr" data-l="fr">Mentions légales</span><span lang="en" data-l="en">Legal notice</span></a><a href="../vos-donnees/"><span lang="fr" data-l="fr">Vos données</span><span lang="en" data-l="en">Your data</span></a></p>
     </footer>
   </div>
 
+  <nav class="m-bottom" aria-label="Pages">
+    <a href="../"><span lang="fr" data-l="fr">Accueil</span><span lang="en" data-l="en">Home</span></a>
+    <a href="../sites/"><span lang="fr" data-l="fr">Sites web</span><span lang="en" data-l="en">Websites</span></a>
+    <a href="../apps/" aria-current="page"><span lang="fr" data-l="fr">Applications</span><span lang="en" data-l="en">Apps</span></a>
+    <a href="../contact/">Contact</a>
+  </nav>
 
-  <script src="../app.js"></script>
+  <script src="../app.js?v=refonte-20261221"></script>
 </body>
 </html>
