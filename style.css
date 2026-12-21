@@ -200,7 +200,7 @@ html:not(.js) .screen > .media, html:not(.js) .picks { display: none; }
 /* Portfolio home: the visual system from the approved mockup. */
 .home-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 500px; display: flex; align-items: center; border-bottom: 1px solid var(--line); background: #090b0b; }
 .home-sky { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #090b0b 3%, rgba(9,11,11,.9) 42%, rgba(9,11,11,.35)), linear-gradient(0deg, #090b0b 0%, transparent 55%), url("assets/galaxy.webp") center 43% / cover; opacity: .8; }
-.home-hero-in { padding-block: 4.5rem 3.5rem; }
+.home-hero-in { padding-block: 6rem 3.5rem; }
 .home-kicker, .selected-kicker { margin: 0 0 .45rem; color: #00ffbf; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .home-hero h1 { max-width: 760px; font-size: clamp(3rem, 6.1vw, 4.75rem); }
 .home-hero .lede { max-width: 610px; }
@@ -225,7 +225,7 @@ html:not(.js) .screen > .media, html:not(.js) .picks { display: none; }
 .work-links a:hover { border-color: #00ffbf77; color: #00ffbf; }
 @media (max-width: 760px) {
   .home-hero { min-height: 490px; }
-  .home-hero-in { padding-block: 3.5rem 2.75rem; }
+  .home-hero-in { padding-block: 5rem 2.75rem; }
   .project-grid { grid-template-columns: 1fr; }
   .project-shot { height: 190px; }
 }
