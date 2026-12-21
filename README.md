@@ -71,6 +71,6 @@ node _outil/vers-portfolio.mjs <path to this repo>/sites.json
 
 ## Brigades screens
 
-`assets/brigades-*.webp` are captures of the brigades.io marketing site, taken on 21 December 2026. The app screens on that site are redrawn with sample figures, and the captions say so. Capture them again when that site changes.
+`assets/brigades-home-*.webp` are captures of the brigades.io marketing site and `assets/brigades-recipe*.webp` are captures of the Brigades demo (recipe card, sample data; the phone one has the read-only banner cropped), all taken on 21 December 2026. The app screens on the marketing site are redrawn with sample figures; the captions say which is which. Capture them again when that site changes.
 
 No tracking and no third-party scripts: only the fonts come from Google Fonts.
