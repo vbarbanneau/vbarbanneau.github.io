@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Victor · From your business to working software</title>
+  <title>Victor Â· From your business to working software</title>
   <meta name="description" content="From a business to working software: web apps, back offices and websites, shipped in weeks rather than quarters.">
   <link rel="canonical" href="https://vbarbanneau.github.io/">
   <meta name="color-scheme" content="dark">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:title" content="Victor · From your business to working software">
+  <meta property="og:title" content="Victor Â· From your business to working software">
   <meta property="og:description" content="From a business to working software: web apps, back offices and websites, shipped in weeks rather than quarters.">
   <meta property="og:url" content="https://vbarbanneau.github.io/">
   <meta property="og:image" content="https://vbarbanneau.github.io/assets/og-image.jpg">
@@ -71,35 +71,16 @@
     </div>
   </header>
 
-  <div class="stage">
-    <div class="sky" aria-hidden="true"><img src="assets/galaxy.webp" srcset="assets/galaxy-small.webp 1920w, assets/galaxy.webp 3840w" sizes="(min-width: 900px) 3000px, 640px" alt="" width="3840" height="720"></div>
-    <div class="wrap stage-in">
-      <div class="intro">
-        <h1 data-i18n="title">From your business to working software.</h1>
-        <p class="lede" data-i18n="lede">I work alongside the people who run the business, learn how it really works, and ship the tool they need: an app, a back office or a website, in weeks rather than quarters.</p>
-        <p class="actions"><a class="button" href="#content" data-i18n="seeProjects">See the projects</a><a class="button ghost js-mail" href="#contact" data-i18n="contactButton">Email me</a></p>
-        <p class="proof" id="proof"></p>
-      </div>
-      <section class="show" aria-label="Projects" data-i18n-label="projects">
-        <div class="screens">
-          <a class="screen on" data-site="yardage" href="https://yardage.io/en/" aria-label="Yardage: visit the site">
-            <span class="media"><img data-hero="yardage" width="1280" height="800" alt="Home page of Yardage: a 3D flyover of a golf course"></span>
-            <noscript><span class="media still-media"><img src="assets/hero/yardage-en.webp" width="1280" height="800" alt="Home page of Yardage: a 3D flyover of a golf course"></span></noscript>
-          </a>
-          <a class="screen" data-site="brigades" href="https://www.brigades.io/en" aria-label="Brigades: visit the site" tabindex="-1" aria-hidden="true">
-            <span class="media"><img data-hero="brigades" width="1280" height="800" alt="Home page of Brigades: the margin on a 27 euro dish"></span>
-            <noscript><span class="media still-media"><img src="assets/hero/brigades-en.webp" width="1280" height="800" alt="Home page of Brigades: the margin on a 27 euro dish"></span></noscript>
-          </a>
-        </div>
-        <div class="picks">
-          <button type="button" class="pick" aria-pressed="true" style="--c: #00ffbf"><b>Yardage</b><span data-i18n="lineYardage">A whole golf course on one map.</span><i></i></button>
-          <button type="button" class="pick" aria-pressed="false" style="--c: #009360"><b>Brigades</b><span data-i18n="lineBrigades">The restaurant, from order to margin.</span><i></i></button>
-          <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animations"></button>
-        </div>
-      </section>
+  <section class="home-hero">
+    <div class="home-sky" aria-hidden="true"></div>
+    <div class="wrap home-hero-in">
+      <p class="home-kicker" data-i18n="homeKicker">Independent product builder Â· Paris</p>
+      <h1 data-i18n="title">From your business to working software.</h1>
+      <p class="lede" data-i18n="lede">I work alongside the people who run the business, learn how it really works, and ship the tool they need: an app, a back office or a website, in weeks rather than quarters.</p>
+      <p class="actions"><a class="button" href="#content" data-i18n="seeProjects">Explore the work</a><a class="button ghost js-mail" href="#contact" data-i18n="contactButton">Email me</a></p>
+      <p class="proof" id="proof"></p>
     </div>
-  </div>
-  <script>(function(i){i.src="assets/hero/"+i.getAttribute("data-hero")+"-"+document.documentElement.lang+".webp"})(document.querySelector("[data-hero]"))</script>
+  </section>
 
   <main id="content">
     <section class="wrap" aria-label="Apps and websites" data-i18n-label="entriesLabel">
@@ -108,32 +89,12 @@
         <h2 class="group-title" data-i18n="selectedTitle">Built around real work.</h2>
         <p class="selected-note" data-i18n="selectedNote">Products and websites, designed, shipped and continuously improved.</p>
       </div>
-      <ul class="entries">
-        <li class="entry" style="--accent: #00ffbf">
-          <div class="entry-shots" aria-hidden="true">
-            <img src="assets/yardage-club.webp" srcset="assets/yardage-club-640.webp 640w, assets/yardage-club.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
-            <img src="assets/brigades-app.webp" srcset="assets/brigades-app-640.webp 640w, assets/brigades-app.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
-          </div>
-          <div class="entry-body">
-            <p class="label" data-i18n="entryAppsLabel">Proofs of concept · Yardage Club, Brigades</p>
-            <h2 class="entry-title" data-i18n="entryAppsTitle">Business apps</h2>
-            <p class="desc" data-i18n="entryAppsText">Software built around how a business really runs: golf course management on the map of the course, order taking, kitchen and stock for restaurants.</p>
-            <a class="go" href="apps/"><span data-i18n="entryAppsGo">See the apps</span><span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li class="entry" style="--accent: #c9a44f">
-          <div class="entry-shots" aria-hidden="true">
-            <img src="assets/brigades.webp" srcset="assets/brigades-640.webp 640w, assets/brigades.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
-            <img src="assets/yardage.webp" srcset="assets/yardage-640.webp 640w, assets/yardage.webp 1200w" sizes="(min-width: 900px) 500px, 80vw" width="1200" height="750" alt="" loading="lazy" decoding="async">
-          </div>
-          <div class="entry-body">
-            <p class="label" data-i18n="entrySitesLabel">Proofs of concept · Yardage, Brigades · Client previews</p>
-            <h2 class="entry-title" data-i18n="entrySitesTitle">Websites</h2>
-            <p class="desc" data-i18n="entrySitesText">Fast websites with no advertising and no cookies, each delivered with a measured before and after report.</p>
-            <a class="go" href="sites/"><span data-i18n="entrySitesGo">See the websites</span><span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </li>
-      </ul>
+      <div class="project-grid">
+        <a class="project-card" href="https://auth.yardage.io/"><div class="project-shot"><img src="assets/yardage-club.webp" width="1200" height="750" alt="Yardage Club app interface" loading="lazy" decoding="async"></div><div class="project-body"><p class="project-meta"><span data-i18n="yardageMeta">LIVE PRODUCT · GOLF</span><span>2026</span></p><h3 data-i18n="yardageName">Yardage Club</h3><p class="project-desc" data-i18n="yardageDesc">A connected workspace for golf clubs, from course data to daily operations.</p><div class="project-foot"><span class="project-tag" data-i18n="yardageTag">Product · Web app</span><span class="project-link" data-i18n="exploreLink">Explore ↗</span></div></div></a>
+        <a class="project-card" href="https://app.brigades.io/"><div class="project-shot"><img src="assets/brigades-app.webp" width="1200" height="750" alt="Brigades restaurant software" loading="lazy" decoding="async"></div><div class="project-body"><p class="project-meta"><span data-i18n="brigadesMeta">LIVE PRODUCT · HOSPITALITY</span><span>2026</span></p><h3 data-i18n="brigadesName">Brigades</h3><p class="project-desc" data-i18n="brigadesDesc">Restaurant operations connected from order to margin.</p><div class="project-foot"><span class="project-tag" data-i18n="brigadesTag">Founder · Product &amp; code</span><span class="project-link" data-i18n="exploreLink">Explore ↗</span></div></div></a>
+        <a class="project-card" href="https://yardage.io/en/"><div class="project-shot"><img src="assets/yardage.webp" width="1200" height="750" alt="Yardage golf website" loading="lazy" decoding="async"></div><div class="project-body"><p class="project-meta"><span data-i18n="yardageSiteMeta">WEBSITE · GOLF</span><span>2026</span></p><h3 data-i18n="yardageSiteName">Yardage</h3><p class="project-desc" data-i18n="yardageSiteDesc">A whole golf course on one map, presented through a 3D flyover.</p><div class="project-foot"><span class="project-tag" data-i18n="yardageSiteTag">Website · Product</span><span class="project-link" data-i18n="exploreLink">Explore ↗</span></div></div></a>
+      </div>
+      <nav class="work-links"><a href="apps/" data-i18n="allApps">Explore all apps →</a><a href="sites/" data-i18n="allSites">Explore all websites →</a></nav>
     </section>
 
     <section class="figures rv" id="figures" aria-labelledby="figures-title">
