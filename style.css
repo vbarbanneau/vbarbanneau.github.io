@@ -434,3 +434,86 @@ body:has(.viewer[open]) { overflow: hidden; }
   .bar { position: static; }
   .pause, .burger, .menu { display: none !important; }
 }
+
+/* Home, Websites, Apps and Contact */
+:root { --mint: #00ffbf; --gold: #c8a743; --gold-line: #706741; }
+/* Both languages are in the markup; only the one of <html lang> is shown. */
+html[lang="en"] [data-l="fr"], html[lang="fr"] [data-l="en"] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:where(.r) :is(h2, h3, h4, p, figure) { margin-top: 0; }
+:where(.r) figure { margin-inline: 0; }
+:where(.r) img { max-width: 100%; height: auto; }
+.m-anchor { scroll-margin-top: calc(var(--bar) + 12px); }
+.m-sec { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.m-sec > .group-title { margin-bottom: .6rem; }
+.m-intro { color: var(--muted); max-width: 58ch; margin-bottom: 1.75rem; }
+.m-cols { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.m-box { display: flex; flex-direction: column; gap: .7rem; min-width: 0; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.m-box.rec { border-color: var(--gold-line); background: linear-gradient(#1c1b15, var(--surface)); }
+.m-box h3 { margin: 0; font: 400 1.6rem/1.2 var(--serif); }
+.m-box p { margin: 0; color: var(--muted); font-size: .95rem; }
+.m-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; font-size: .92rem; }
+.m-box li { padding-left: 1.3rem; position: relative; }
+.m-box li::before { content: "✓"; position: absolute; left: 0; color: var(--dot, var(--mint)); }
+.m-box .button { margin-top: auto; text-align: center; }
+.m-tag { display: flex; align-items: center; gap: .55rem; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.m-tag::before { content: ""; width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--dot, var(--mint)); }
+.m-badge { align-self: flex-start; padding: .2rem .7rem; border-radius: 999px; background: var(--gold); color: #17140a; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.m-price { font: 300 2.6rem/1.05 var(--serif) !important; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+.m-price small { font: 400 .9rem var(--sans); color: var(--muted); }
+.red { --dot: #c04423; } .gold { --dot: #c8a743; } .violet { --dot: #a16890; } .grey { --dot: #9f9c94; } .mint { --dot: #00ffbd; }
+.m-fine { margin-top: 1.25rem; font-size: .82rem; color: var(--muted); }
+.m-fine:empty { display: none; }
+.m-shot { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; }
+.m-shot picture { display: block; }
+.m-shot img { display: block; width: 100%; height: auto; }
+.m-shot .cap { display: block; padding: .6rem 1rem; font-size: .8rem; color: var(--muted); }
+.m-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.m-links a { padding: .55rem .85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .85rem; text-decoration: none; }
+.m-links a:hover { border-color: #00ffbf77; color: var(--mint); }
+.m-head h1 { max-width: 16ch; }
+.m-half em { font-style: italic; color: var(--gold); }
+
+/* Home: the needs, the price lists and the two products */
+.m-needs .m-box { gap: .9rem; }
+.m-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.m-tabs button { min-height: 44px; font: 600 .85rem var(--sans); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+.m-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+html:not(.js) .m-tabs { display: none; }
+.m-rows { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+html:not(.js) [data-panel] + [data-panel] { margin-top: 1rem; }
+.m-row { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto auto; align-items: center; gap: .5rem 1.5rem; padding: 18px 22px; border-top: 1px solid var(--line); }
+.m-row:first-child { border-top: 0; }
+.m-row h3 { margin: 0; font: 400 1.4rem/1.2 var(--serif); }
+.m-row p { margin: 0; color: var(--muted); font-size: .9rem; }
+.m-row .m-price { font-size: 1.9rem !important; white-space: nowrap; }
+.m-row.rec { background: linear-gradient(90deg, #1c1b15, var(--surface)); box-shadow: inset 3px 0 var(--gold); }
+.m-product { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; align-items: center; margin-bottom: 3rem; }
+.m-product h3 { font: 400 2rem/1.15 var(--serif); margin-bottom: .6rem; }
+.m-product p { color: var(--muted); }
+.m-product.flip > div:first-child { order: 2; }
+@media (max-width: 599px) {
+  .m-phone-fit img { max-width: 300px; margin-inline: auto; }
+}
+
+/* Phone: the pages are a tab bar at the bottom */
+.m-bottom { display: none; }
+@media (max-width: 899px) {
+  .m-cols, .m-cols.two { grid-template-columns: minmax(0, 1fr); }
+  .m-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .m-row p { grid-column: 1 / -1; order: 3; }
+  .m-row .button { grid-column: 1 / -1; order: 4; justify-self: start; }
+  .m-product { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .m-product.flip > div:first-child { order: 0; }
+  .bar-end > .lang { display: flex; }
+  .m-bottom { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0; z-index: 90; background: rgba(0, 0, 0, .94); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .m-bottom a { display: grid; place-items: center; min-height: 60px; padding: .3rem; text-align: center; font-size: .72rem; font-weight: 600; color: var(--muted); text-decoration: none; border-top: 2px solid transparent; }
+  .m-bottom a[aria-current] { color: var(--ink); border-top-color: var(--mint); }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  html:not(.js) .m-bottom { display: none; }
+  html:not(.js) body { padding-bottom: 0; }
+}
+@media print {
+  .m-bottom { display: none; }
+}
