@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Choix from '../../fragments/ContactChoix.astro';
+---
+<Base page="contact" path="/contact/" title="Victor · Contact" description="Tell me about your business: a website, an app, or a free measurement of your current site.">
+  <div class="pagehead" slot="hero">
+    <div class="wrap">
+      <h1><T fr="Parlons de votre activité." en="Let’s talk about your business." /></h1>
+      <p class="lede"><T fr="Choisissez l’objet : votre messagerie s’ouvre, déjà adressée." en="Pick a subject: your email opens, already addressed." /></p>
+    </div>
+  </div>
+  <Choix />
+</Base>

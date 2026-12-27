@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+---
+<Base page="404" path="/404.html" noindex closing={false} title="Victor · Page introuvable / Page not found" description="Cette page n’existe pas.">
+  <div class="legal wrap access">
+    <h1><T fr="Cette page n’existe pas." en="This page does not exist." /></h1>
+    <p><a class="button" href="/"><T fr="Revenir à l’accueil" en="Back to the home page" /></a></p>
+  </div>
+</Base>
