@@ -48,4 +48,12 @@ Each text is written in both languages, `<T fr="…" en="…" />` or a pair of `
 
 ## Publishing
 
-GitHub Pages currently serves the root of `main` as it is, with no build. This version needs its `dist/` folder published instead, so **do not merge it into `main` before the way of publishing has been changed**: the site would lose its home page.
+`.github/workflows/publish.yml` builds the site and publishes `dist/` at each change on `main`. It runs `npm run check:publish` first: a broken link or a remaining "À compléter par Victor" stops it, and the version online stays.
+
+First time, in this order:
+
+1. in the repository, Settings > Pages > Source: choose "GitHub Actions" (until now: branch `main`, folder `/`);
+2. merge this version into `main`;
+3. check the pages online, including `/acces/` with a real preview.
+
+To undo a change: revert its commit on `main`, which publishes again. The first publication cannot be undone by a revert alone: the former site has no build, so also set the source back to branch `main`, folder `/`.

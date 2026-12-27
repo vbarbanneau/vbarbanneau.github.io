@@ -1,5 +1,6 @@
 // Checks the built site (dist/): internal links and anchors, files, nothing loaded from another site,
-// weights. Lists the facts still to be completed. Run after `npm run build`.
+// weights. Lists the facts still to be completed; with --publish they are errors, so that no
+// "À compléter par Victor" goes online. Run after `npm run build`.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -35,6 +36,7 @@ for (const css of files.filter((f) => f.endsWith('.css'))) {
 }
 const kb = (ext) => Math.round(files.filter((f) => f.endsWith(ext)).reduce((a, f) => a + fs.statSync(f).size, 0) / 1024);
 console.log(`${pages.length} pages, ${links} internal links and files checked. JS ${kb('.js')} KB, CSS ${kb('.css')} KB (uncompressed).`);
-todo.forEach((t) => console.log('To complete: ' + t));
+if (process.argv.includes('--publish')) errors.push(...todo.map((t) => 'to complete before publishing: ' + t));
+else todo.forEach((t) => console.log('To complete: ' + t));
 errors.forEach((e) => console.error('ERROR ' + e));
 process.exitCode = errors.length ? 1 : 0;
