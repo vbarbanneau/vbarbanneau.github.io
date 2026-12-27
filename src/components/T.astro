@@ -1,0 +1,5 @@
+---
+// A text in both languages; global.css shows the one of <html lang>.
+const { fr, en } = Astro.props;
+---
+<span lang="fr" data-l="fr">{fr}</span><span lang="en" data-l="en">{en}</span>

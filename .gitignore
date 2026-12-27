@@ -1,1 +1,4 @@
 _work/
+node_modules/
+dist/
+.astro/
