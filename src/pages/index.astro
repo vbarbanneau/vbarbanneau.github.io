@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import Product from '../components/Product.astro';
 import Offre from '../fragments/OffreAccueil.astro';
-import Tarifs from '../fragments/TarifsAccueil.astro';
 import Methode from '../fragments/Methode.astro';
 import { products } from '../data/products.js';
 
@@ -40,7 +39,6 @@ const shapes = [
   {products.map((p) => <Product product={p} />)}
   <div class="offer-zone">
     <Offre />
-    <Tarifs />
   </div>
   <Methode />
 </Base>

@@ -1,4 +1,4 @@
-// Shared by all the pages: language, contact links, price tabs, product stories, private access.
+// Shared by all the pages: language, contact links, product stories, private access.
 const root = document.documentElement;
 const all = (s, n = document) => [...n.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -37,33 +37,6 @@ const onScroll = () => bar.classList.toggle('solid', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Price lists of the home page, one at a time. Without JavaScript all three show.
-const tabs = all('[data-tab]');
-function showTab(tab) {
-  tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-  });
-  all('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
-}
-tabs.forEach((t, i) => {
-  t.id = 'tab-' + t.dataset.tab;
-  const panel = document.querySelector(`[data-panel="${t.dataset.tab}"]`);
-  panel.id = 'panel-' + t.dataset.tab;
-  panel.setAttribute('aria-labelledby', t.id);
-  t.setAttribute('aria-controls', panel.id);
-  t.addEventListener('click', () => showTab(t));
-  t.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    showTab(next);
-    next.focus();
-  });
-});
-if (tabs.length) showTab(tabs[0]);
-
 // Blocks that rise as they enter the screen. The hidden state is only set here, so nothing stays
 // invisible without JavaScript, and blocks already on screen do not blink.
 if (!calm.matches && 'IntersectionObserver' in window) {
@@ -72,7 +45,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
     e.target.classList.remove('below');
     seen.unobserve(e.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  all('[data-reveal], .m-box, .m-row, .step, .product-head, .statement').forEach((n) => {
+  all('[data-reveal], .m-box, .step, .product-head, .statement').forEach((n) => {
     if (n.getBoundingClientRect().top < innerHeight) return;
     n.classList.add('rise', 'below');
     seen.observe(n);
