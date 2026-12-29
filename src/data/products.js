@@ -1,8 +1,9 @@
 // Yardage and Brigades. Every sentence comes from this repo or from a public page:
-// - Yardage: yardage.io, yardage.io/club/ and yardage.io/a-propos/, read on 27 December 2026;
+// - Yardage: yardage.io, yardage.io/club/ and yardage.io/a-propos/, read on 29 December 2026;
 // - Brigades: the former portfolio texts and the captures of its demo (brigades.io was unreachable that day).
 // `view` picks what the sticky screen shows during a step: `media` is one of the product's screens,
-// `zoom` the scale and `at` the point it zooms on (percentages of the screen).
+// `zoom` the scale (`zoomPhone` on a phone, where a whole screen is too small to read) and `at` the
+// point it zooms on (percentages of the screen). `src` is one file, or one per language.
 
 export const products = [
   {
@@ -11,8 +12,8 @@ export const products = [
     logo: { src: '/assets/logos/yardage.svg', width: 708, height: 182 },
     pitch: { fr: 'Tout un golf, sur une seule carte.', en: 'A whole golf club, on one map.' },
     text: {
-      fr: 'Un logiciel de gestion de golf construit autour de la carte du parcours : la direction, le club-house et l’équipe terrain sur une même carte, avec un espace pour chaque club.',
-      en: 'Golf management software built around the map of the course: management, the clubhouse and the course team on one map, with a space for each club.',
+      fr: 'Une solution de gestion de golf construite autour de la carte du parcours : la direction, le club-house et l’équipe terrain sur une même carte, avec un espace pour chaque club.',
+      en: 'A golf management solution built around the map of the course: management, the clubhouse and the course team on one map, with a space for each club.',
     },
     role: {
       fr: 'Cofondé avec Rodolphe, qui conçoit et développe le logiciel. J’apporte le golf, le produit et la relation avec les clubs, et je code aussi depuis 2024.',
@@ -23,16 +24,26 @@ export const products = [
       { fr: 'Ouvrir l’app (connexion)', en: 'Open the app (sign-in)', href: { fr: 'https://auth.yardage.io/', en: 'https://auth.yardage.io/' } },
     ],
     media: {
-      studio: {
-        src: '/assets/yardage-studio.webp', width: 1200, height: 750,
-        alt: { fr: 'Studio de Yardage : un parcours dessiné sur sa carte', en: 'Yardage Studio: a course drawn on its map' },
-        caption: { fr: 'Le Studio de Yardage. Fond : © IGN – Géoplateforme', en: 'Yardage Studio. Background: © IGN – Géoplateforme' },
+      draw: {
+        src: { fr: '/assets/yardage-app-draw-fr.webp', en: '/assets/yardage-app-draw-en.webp' }, width: 1280, height: 800,
+        alt: { fr: 'L’app Yardage en mode dessin : les trous, les bunkers et l’eau tracés sur la photo aérienne', en: 'The Yardage app in build mode: holes, bunkers and water drawn on the aerial photograph' },
+        caption: { fr: 'Le dessin du parcours, golf de démonstration inventé. Fond : © IGN – Géoplateforme', en: 'Drawing the course, made-up demo golf club. Background: © IGN – Géoplateforme' },
+      },
+      map: {
+        src: { fr: '/assets/yardage-app-map-fr.webp', en: '/assets/yardage-app-map-en.webp' }, width: 1280, height: 800,
+        alt: { fr: 'La carte de l’app Yardage : la liste de ce qui est à traiter et la fiche du green du 1', en: 'The map of the Yardage app: the list of what needs doing and the details of green 1' },
+        caption: { fr: 'La carte au quotidien, golf de démonstration inventé. Fond : © IGN – Géoplateforme', en: 'The map, day to day, made-up demo golf club. Background: © IGN – Géoplateforme' },
       },
       flyover: {
         video: { fr: '/assets/hero/yardage-fr.mp4', en: '/assets/hero/yardage-en.mp4' },
         poster: { fr: '/assets/hero/yardage-fr.webp', en: '/assets/hero/yardage-en.webp' }, width: 1280, height: 800,
-        alt: { fr: 'Accueil de yardage.io : survol 3D d’un parcours', en: 'yardage.io home page: 3D flyover of a course' },
-        caption: { fr: 'Survol réalisé avec le moteur interne de Yardage', en: 'Flyover made with Yardage’s in-house engine' },
+        alt: { fr: 'Le nouvel accueil de yardage.io, sur un survol 3D d’un parcours', en: 'The new yardage.io home page, over a 3D flyover of a course' },
+        caption: { fr: 'yardage.io. Survol réalisé avec le moteur interne de Yardage', en: 'yardage.io. Flyover made with Yardage’s in-house engine' },
+      },
+      versions: {
+        src: { fr: '/assets/yardage-app-versions-fr.webp', en: '/assets/yardage-app-versions-en.webp' }, width: 1280, height: 800,
+        alt: { fr: 'L’app Yardage : l’historique des versions publiées, à côté du parcours entier', en: 'The Yardage app: the history of published versions, next to the whole course' },
+        caption: { fr: 'Les versions publiées, golf de démonstration inventé. Fond : © IGN – Géoplateforme', en: 'Published versions, made-up demo golf club. Background: © IGN – Géoplateforme' },
       },
     },
     steps: [
@@ -42,15 +53,15 @@ export const products = [
           fr: 'Tout part du parcours. Chaque trou, chaque green, chaque bâtiment est sur la carte, et toute l’équipe du club travaille dessus.',
           en: 'Everything starts from the course. Every hole, every green, every building is on the map, and the whole club team works on it.',
         },
-        view: { media: 'studio', zoom: 1.75, at: [88, 42] },
+        view: { media: 'draw', zoom: 1, zoomPhone: 1.5, at: [70, 40] },
       },
       {
         title: { fr: 'Produit', en: 'Product' },
         text: {
-          fr: 'Le greenkeeping est disponible : tâches, bons de travail, traitements et registre phytosanitaire. Treize autres modules sont en développement, des heures de départ à la caisse.',
-          en: 'Greenkeeping is available: tasks, work orders, treatments and the plant protection register. Thirteen more modules are in development, from tee times to the point of sale.',
+          fr: 'Le greenkeeping est disponible : tâches, bons de travail, traitements et registre phytosanitaire. Treize autres modules s’ajouteront sur la même carte, des heures de départ à la caisse.',
+          en: 'Greenkeeping is available: tasks, work orders, treatments and the plant protection register. Thirteen more modules will join it on the same map, from tee times to the point of sale.',
         },
-        view: { media: 'studio', zoom: 1, at: [50, 50] },
+        view: { media: 'map', zoom: 1, zoomPhone: 1.7, at: [100, 14] },
       },
       {
         title: { fr: 'Technique', en: 'Engineering' },
@@ -66,7 +77,7 @@ export const products = [
           fr: 'Le premier tracé du parcours arrive publié dans l’espace du club ; chaque modification suivante arrive en brouillon, que le club relit et publie.',
           en: 'The first drawing of the course arrives published in the club’s space; every later change arrives as a draft the club reviews and publishes.',
         },
-        view: { media: 'studio', zoom: 1.9, at: [100, 92] },
+        view: { media: 'versions', zoom: 1, zoomPhone: 1.7, at: [0, 22] },
       },
     ],
   },

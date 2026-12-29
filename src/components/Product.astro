@@ -3,7 +3,7 @@
 import T from './T.astro';
 const { product: p } = Astro.props;
 const first = p.steps[0].view;
-const transform = (v) => `--z:${v.zoom};--x:${v.at[0]}%;--y:${v.at[1]}%`;
+const transform = (v) => `--z:${v.zoom};${v.zoomPhone ? `--zp:${v.zoomPhone};` : ''}--x:${v.at[0]}%;--y:${v.at[1]}%`;
 ---
 <section class="product" id={p.id} data-product aria-labelledby={`${p.id}-t`}>
   <div class="wrap">
@@ -24,6 +24,8 @@ const transform = (v) => `--z:${v.zoom};--x:${v.at[0]}%;--y:${v.at[1]}%`;
             <figure class:list={['stage-media', { on: key === first.media, portrait: m.portrait }]} data-media={key} style={key === first.media ? transform(first) : undefined}>
               {m.video ? (
                 ['fr', 'en'].map((l) => <video lang={l} data-l={l} data-src={m.video[l]} data-poster={m.poster[l]} width={m.width} height={m.height} muted playsinline loop preload="none" aria-label={m.alt[l]}></video>)
+              ) : m.src.fr ? (
+                ['fr', 'en'].map((l) => <img lang={l} data-l={l} src={m.src[l]} width={m.width} height={m.height} loading="lazy" decoding="async" alt={m.alt[l]}>)
               ) : (
                 <img src={m.src} width={m.width} height={m.height} loading="lazy" decoding="async" alt={m.alt.en} data-alt-fr={m.alt.fr} data-alt-en={m.alt.en}>
               )}
