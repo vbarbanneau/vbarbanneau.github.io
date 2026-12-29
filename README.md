@@ -44,7 +44,7 @@ Each text is written in both languages, `<T fr="…" en="…" />` or a pair of `
 
 ## Screens
 
-`brigades-recipe*.webp` are captures of the Brigades demo with sample data; `brigades-home-*.webp` come from brigades.io; `yardage-app-*` are screens of the Yardage app on its made-up demo club (« Golf du Moulin du Vieux Pays », background © IGN – Géoplateforme), taken from yardage.io; `hero/yardage-*` show the yardage.io home page of 28 December 2026: its own film under its real text.
+`brigades-bookings`, `brigades-planning`, `brigades-dashboard` and `brigades-floor-phone` are captures of the Brigades demo (made-up restaurant « Le Petit Bistrot », sample data, 29 December 2026); `brigades-home-*.webp` come from brigades.io; `yardage-app-*` are screens of the Yardage app on its made-up demo club (« Golf du Moulin du Vieux Pays », background © IGN – Géoplateforme), taken from yardage.io; `hero/yardage-*` show the yardage.io home page of 28 December 2026: its own film under its real text.
 
 ## Publishing
 

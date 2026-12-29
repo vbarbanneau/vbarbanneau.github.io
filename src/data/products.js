@@ -3,7 +3,7 @@
 // - Brigades: the former portfolio texts and the captures of its demo (brigades.io was unreachable that day).
 // `view` picks what the sticky screen shows during a step: `media` is one of the product's screens,
 // `zoom` the scale (`zoomPhone` on a phone, where a whole screen is too small to read) and `at` the
-// point it zooms on (percentages of the screen). `src` is one file, or one per language.
+// point it zooms on (percentages of the screen; `atPhone` on a phone). `src` is one file, or one per language.
 
 export const products = [
   {
@@ -99,15 +99,25 @@ export const products = [
       { fr: 'Ouvrir l’app (connexion)', en: 'Open the app (sign-in)', href: { fr: 'https://app.brigades.io/', en: 'https://app.brigades.io/' } },
     ],
     media: {
-      recipe: {
-        src: '/assets/brigades-recipe.webp', width: 1440, height: 900,
-        alt: { fr: 'Fiche technique d’un plat, avec coût, food cost et marge', en: 'Recipe card of a dish with cost, food cost and margin' },
-        caption: { fr: 'Écran de la démo, données d’exemple', en: 'Screen from the demo, sample data, in French' },
+      bookings: {
+        src: '/assets/brigades-bookings.webp', width: 2880, height: 1800,
+        alt: { fr: 'Les réservations de la semaine, jour par jour, avec l’heure, les couverts, la table et le statut', en: 'The week’s bookings, day by day, with time, covers, table and status' },
+        caption: { fr: 'Les réservations, données d’exemple', en: 'The bookings, sample data, in French' },
+      },
+      planning: {
+        src: '/assets/brigades-planning.webp', width: 2880, height: 1800,
+        alt: { fr: 'Le planning de l’équipe : les services du midi et du soir, les absences et les heures de chacun', en: 'The team schedule: lunch and dinner shifts, absences and each person’s hours' },
+        caption: { fr: 'Le planning, données d’exemple', en: 'The schedule, sample data, in French' },
+      },
+      dashboard: {
+        src: '/assets/brigades-dashboard.webp', width: 2880, height: 1800,
+        alt: { fr: 'Le tableau de bord sur 30 jours : chiffre d’affaires, food cost, pertes et alertes de stock', en: 'The dashboard over 30 days: revenue, food cost, waste and stock alerts' },
+        caption: { fr: 'Le tableau de bord, données d’exemple', en: 'The dashboard, sample data, in French' },
       },
       phone: {
-        src: '/assets/brigades-recipe-phone.webp', width: 750, height: 1204, portrait: true,
-        alt: { fr: 'La même fiche technique sur un téléphone', en: 'The same recipe card on a phone' },
-        caption: { fr: 'La même fiche sur téléphone, données d’exemple', en: 'The same card on a phone, sample data, in French' },
+        src: '/assets/brigades-floor-phone.webp', width: 780, height: 1252, portrait: true,
+        alt: { fr: 'Les tables occupées, sur un téléphone', en: 'The occupied tables, on a phone' },
+        caption: { fr: 'La salle sur téléphone, données d’exemple', en: 'The dining room on a phone, sample data, in French' },
       },
     },
     steps: [
@@ -117,15 +127,15 @@ export const products = [
           fr: 'Un restaurant tient en trois lieux : la salle, la cuisine, le bureau. L’outil les réunit, et chacun y retrouve son travail.',
           en: 'A restaurant runs in three places: the dining room, the kitchen, the office. The tool brings them together, and everyone finds their own work in it.',
         },
-        view: { media: 'recipe', zoom: 1.9, at: [0, 45] },
+        view: { media: 'bookings', zoom: 1.275, zoomPhone: 2.96, at: [91.1, 87.6], atPhone: [29.7, 46.6] },
       },
       {
         title: { fr: 'Produit', en: 'Product' },
         text: {
-          fr: 'De la fiche technique au stock : les ingrédients, les quantités, les pertes et le coût de chaque plat au même endroit que les achats et l’HACCP.',
-          en: 'From the recipe card to the stock: the ingredients, quantities, waste and cost of each dish, in the same place as purchasing and HACCP.',
+          fr: 'Du planning de l’équipe aux fiches techniques : les réservations, les horaires, le stock, les achats et l’HACCP sont au même endroit.',
+          en: 'From the team schedule to recipe costing: bookings, shifts, stock, purchasing and HACCP are in the same place.',
         },
-        view: { media: 'recipe', zoom: 1.8, at: [32, 88] },
+        view: { media: 'planning', zoom: 1.291, zoomPhone: 2.6, at: [87.2, 57.7], atPhone: [31.9, 74.0] },
       },
       {
         title: { fr: 'Technique', en: 'Engineering' },
@@ -133,15 +143,15 @@ export const products = [
           fr: 'Une application web (Next.js) qui s’adapte à l’ordinateur, à la tablette et au téléphone, avec un assistant IA intégré.',
           en: 'A web app (Next.js) that adapts to desktop, tablet and phone, with a built-in AI assistant.',
         },
-        view: { media: 'phone', zoom: 1, at: [50, 50] },
+        view: { media: 'phone', zoom: 1, zoomPhone: 1.7, at: [50, 0] },
       },
       {
         title: { fr: 'Résultat', en: 'Result' },
         text: {
-          fr: 'Le coût, la marge et le food cost d’un plat se lisent d’un coup d’œil, face à l’objectif.',
-          en: 'The cost, margin and food cost of a dish can be read at a glance, against the target.',
+          fr: 'Le chiffre d’affaires, le food cost, les pertes et les alertes de stock se lisent d’un coup d’œil, sur un jour, une semaine ou un mois.',
+          en: 'Revenue, food cost, waste and stock alerts can be read at a glance, over a day, a week or a month.',
         },
-        view: { media: 'recipe', zoom: 1.7, at: [62, 32] },
+        view: { media: 'dashboard', zoom: 1.275, zoomPhone: 2.3, at: [91.1, 0.0], atPhone: [34.4, 31.5] },
       },
     ],
   },
