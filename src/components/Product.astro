@@ -3,7 +3,7 @@
 import T from './T.astro';
 const { product: p } = Astro.props;
 const first = p.steps[0].view;
-const transform = (v) => `--z:${v.zoom};${v.zoomPhone ? `--zp:${v.zoomPhone};` : ''}--x:${v.at[0]}%;--y:${v.at[1]}%`;
+const transform = (v) => `--z:${v.zoom};${v.zoomPhone ? `--zp:${v.zoomPhone};` : ''}--x:${v.at[0]}%;--y:${v.at[1]}%${v.atPhone ? `;--xp:${v.atPhone[0]}%;--yp:${v.atPhone[1]}%` : ''}`;
 ---
 <section class="product" id={p.id} data-product aria-labelledby={`${p.id}-t`}>
   <div class="wrap">
