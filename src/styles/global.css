@@ -168,26 +168,9 @@ html:not(.js) .lang, html:not(.js) .shapes { display: none; }
 .m-box > .m-badge { position: absolute; top: 1.5rem; right: 1.4rem; }
 .m-fine { max-width: 78ch; margin: 1.5rem 0 0; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
 .m-links { margin-top: 1.4rem; }
-.m-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
-.m-tabs button { min-height: 46px; padding: .4rem 1.2rem; border: 0; border-radius: 999px; background: var(--raised); color: var(--muted); font-weight: 600; cursor: pointer; }
-.m-tabs button:hover { color: var(--ink); }
-.m-tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
-html:not(.js) .m-tabs { display: none; }
-.m-rows { margin-top: 1.4rem; border-top: 1px solid var(--line); }
-.m-row { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-.m-row p { grid-column: 1 / -1; margin: 0; color: var(--muted); }
-.m-row p:empty, .m-row > span:empty { display: none; }
-.m-row .m-price { font-size: 1.7rem; }
-.m-row .button { justify-self: end; }
-.m-row h3 { grid-column: 1 / -1; }
-.m-row .m-badge { margin-left: .5rem; vertical-align: middle; }
 @media (min-width: 900px) {
   .m-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .m-box { padding: 2.1rem 2rem 2rem; }
-  .m-row { grid-template-columns: 3.2fr 6fr 2.4fr 7rem; gap: 2rem; }
-  .m-row p, .m-row h3 { grid-column: auto; }
-  .m-row p:empty, .m-row > span:empty { display: block; }
-  .m-row .m-price { justify-self: end; }
 }
 
 /* Method */

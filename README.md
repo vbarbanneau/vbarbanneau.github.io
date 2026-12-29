@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build): the source is in `src/`, `npm run build
 
 | Page | Purpose |
 |---|---|
-| `/` | hero, Yardage and Brigades, the offer, the prices, how I work, contact |
+| `/` | hero, Yardage and Brigades, the offer with its starting prices, how I work, contact |
 | `/apps/` | the two products and how I work |
 | `/sites/` | the website offer; direct links `/sites/#tarifs`, `/sites/#pricing` and `/sites/#mesure` |
 | `/contact/` | three email buttons, each with its subject |
@@ -27,7 +27,7 @@ npm run check     # after a build: links, anchors, nothing loaded from another s
 
 - **Switches:** `src/data/site.js`. `SHOW_NAPOLETANO` shows or hides the Napoletano card, `SHOW_PRIVATE_ACCESS` the "Private access" link in the footer.
 - **Yardage and Brigades:** `src/data/products.js`: texts, role, links, screens and the zoom of each step. A `todo` shows "À compléter par Victor" on the page: replace it with the fact, or remove it. State only what a public page or this repo says.
-- **Prices:** `src/fragments/OffreAccueil.astro`, `TarifsAccueil.astro` and `OffreSites.astro`: change all three, then replace `public/assets/pricing-en.pdf` and `pricing-fr.pdf`. The brochure source is kept outside this repo.
+- **Prices:** `src/fragments/OffreAccueil.astro` (the three starting prices) and `OffreSites.astro` (all the prices): change both, then replace `public/assets/pricing-en.pdf` and `pricing-fr.pdf`. The brochure source is kept outside this repo.
 - **Notices:** `src/fragments/MentionsLegales.astro` and `VosDonnees.astro`. Publisher, host and data sections must stay true. No prospect name or data ever goes in this repo.
 - **Colours, type, layout:** `src/styles/global.css`.
 - **Hero animation:** `src/scripts/sky.js` (canvas, no library). **Everything else that moves:** `src/scripts/site.js`.
