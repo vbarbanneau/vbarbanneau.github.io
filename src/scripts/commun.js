@@ -20,4 +20,5 @@ function applyLang() {
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch { /* pas de stockage */ } applyLang(); }));
 
-export { $, $$, root, draws, L, esc, narrow, address, applyLang };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+export { $, $$, root, draws, L, esc, narrow, address, applyLang, still };

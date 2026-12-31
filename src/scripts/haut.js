@@ -1,5 +1,5 @@
-// Le haut de l'accueil. Se charge après ciel.js. Le ciel n'est pas touché : tout se dessine devant lui.
-import { $, $$, root, L, narrow } from './commun.js';
+// Le haut de l'accueil et celui d'Applications. Se charge après ciel.js. Le ciel n'est pas touché : tout se dessine devant lui.
+import { $, $$, root, L, narrow, still } from './commun.js';
 // `html.vif` est posé dans la page quand les animations sont permises ; sans lui, la scène finale est simplement là, fixe.
 const mix = (a, b, k) => a + (b - a) * k, lim = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const step = (p, a, b) => { const k = lim((p - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -110,4 +110,22 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
   may.addEventListener('change', () => { if (slow) return; root.classList.toggle('vif', may.matches); if (!may.matches) wait(null); if (!may.matches) [title, tab, big, tel, ...words].forEach((n) => n.removeAttribute('style')); else reset(); });
   fetch('/assets/plan.json').then((r) => r.json()).then((d) => { data = d; reset(); }).catch(() => { root.classList.remove('vif'); wait(null); });
   if (!root.classList.contains('vif')) wait(null);
+})();
+
+/* Applications. Les vrais écrans dans l'espace : ils arrivent du fond, puis suivent doucement la souris et le défilement. */
+(() => {
+  const zone = $('.espace'); if (!zone) return;
+  const deep = $('.flotte', zone); let mx = 0, my = 0, x = 0, y = 0, s = 0, run = false, seen = true, last = 0;
+  function frame(t) {
+    if (!seen || still.matches || document.hidden) { run = false; return; }
+    requestAnimationFrame(frame); const k = 1 - Math.exp(-Math.min(60, t - last) / 260); last = t;
+    const r = zone.getBoundingClientRect(), go = lim(-r.top / r.height);
+    x = mix(x, mx, k); y = mix(y, my, k); s = mix(s, go, 1 - (1 - k) ** 2);
+    deep.style.setProperty('--x', (x + Math.sin(t / 5200) * .16).toFixed(4)); deep.style.setProperty('--y', (y + Math.cos(t / 6400) * .16).toFixed(4)); deep.style.setProperty('--s', s.toFixed(4));
+  }
+  const wake = () => { if (run || slow || still.matches) return; run = true; last = performance.now(); requestAnimationFrame(frame); };
+  zone.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; });
+  document.addEventListener('pointerleave', () => { mx = my = 0; });
+  new IntersectionObserver((es) => { seen = es.at(-1).isIntersecting; if (seen) wake(); }).observe(zone);
+  document.addEventListener('visibilitychange', wake); still.addEventListener('change', () => { deep.removeAttribute('style'); wake(); });
 })();

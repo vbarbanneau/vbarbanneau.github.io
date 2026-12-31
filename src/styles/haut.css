@@ -1,4 +1,4 @@
-/* Le haut de l'accueil. Se charge après style.css et pages.css. */
+/* Le haut de l'accueil et celui d'Applications. Se charge après style.css et pages.css. */
 .haut { --plein: calc(100svh - var(--bar)); padding: 0; }
 .haut h1 { font-size: clamp(3rem, 8.7vw, 9rem); line-height: .97; letter-spacing: -.05em; }
 .haut img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -43,3 +43,25 @@
 /* Le film de l'étang et son bouton de pause */
 .ecran video { border-radius: inherit; } .haut .film-b { z-index: 2; pointer-events: auto; } .vif .ecran:not(.net) .film-b { visibility: hidden; }
 .haut [data-film] { position: absolute; }
+
+/* Applications : les vrais écrans dans l'espace. */
+.espace { overflow: clip; min-height: max(var(--plein), 560px); display: grid; align-items: center; }
+.espace .wrap { position: relative; z-index: 2; } .espace .txt { display: grid; gap: clamp(1.4rem, 2.6vw, 2.1rem); } .espace h1 { max-width: 9em; font-size: clamp(2.7rem, 4.6vw, 5.4rem); } .espace .lede { max-width: min(27em, 38vw); font-size: 1.2rem; }
+.flotte { --x: 0; --y: 0; --s: 0; position: absolute; inset: 0; z-index: 1; perspective: 1500px; perspective-origin: 34% 46%; pointer-events: none; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.flotte > div { position: absolute; left: max(67%, 50% + 44vw - 389px); top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateY(calc(-27deg + var(--x) * 4.5deg + var(--s) * 20deg)) rotateX(calc(9deg - var(--y) * 3.5deg - var(--s) * 9deg)) rotateZ(calc(3deg - var(--s) * 3deg)); }
+.pan { position: absolute; border-radius: 14px; background: #08090b; box-shadow: 0 0 90px rgb(166 186 255 / 9%); outline: 1px solid transparent; transform: translate(-50%, -50%) translate3d(var(--px), calc(var(--py) - var(--s) * var(--v, 0px)), var(--pz)); }
+.pan picture { display: block; height: 100%; } .pan picture, .pan img { border-radius: inherit; object-position: top; }
+/* La lumière des bords : un filet clair en haut à gauche, qui glisse un peu avec la souris. */
+.pan::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(calc(128deg + var(--x) * 26deg), rgb(255 255 255 / 85%), rgb(255 255 255 / 14%) 30%, rgb(255 255 255 / 5%) 62%, rgb(255 226 190 / 42%)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pan.a { --px: 17.500vw; --py: -11vw; --pz: -330px; --v: 40px; width: 80vw; aspect-ratio: 16 / 9; }
+.pan.b { --px: 15vw; --py: 16.500vw; --pz: 40px; --v: 130px; width: 41vw; aspect-ratio: 16 / 9; }
+.pan.c { --px: -5.500vw; --py: 6vw; --pz: 230px; --v: 230px; width: 15vw; aspect-ratio: 1170 / 2532; border-radius: 22px; }
+@media (max-width: 899px) {
+  .espace { align-items: start; padding-top: clamp(1.6rem, 5vh, 3rem); min-height: max(var(--plein), 640px); } .espace h1 { font-size: clamp(2.1rem, 10.8vw, 5rem); } .espace .lede { max-width: 27em; font-size: 1.08rem; }
+  .flotte { perspective: 1000px; perspective-origin: 50% 60%; } .flotte > div { left: 50%; top: 76%; transform: rotateY(calc(-20deg + var(--s) * 20deg)) rotateX(calc(14deg - var(--s) * 14deg)) rotateZ(calc(4deg - var(--s) * 4deg)); }
+  .pan.a { --px: 10vw; --py: -2vw; --pz: -200px; width: 118vw; } .pan.b { --px: 22vw; --py: 44vw; --pz: -60px; width: 92vw; } .pan.c { --px: -19vw; --py: 24vw; --pz: 90px; width: 40vw; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pan { animation: arrive 1.7s cubic-bezier(.12, .8, .2, 1) backwards; } .pan.b { animation-delay: .16s; } .pan.c { animation-delay: .32s; }
+  @keyframes arrive { from { opacity: 0; transform: translate(-50%, -50%) translate3d(calc(var(--px) * .2), calc(var(--py) * .2), -3400px); } 35% { opacity: 1; } }
+}

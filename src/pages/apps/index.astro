@@ -1,19 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import T from '../../components/T.astro';
 import Product from '../../components/Product.astro';
-import Rangement from '../../fragments/Rangement.astro';
+import Haut from '../../fragments/HautApps.astro';
 import Methode from '../../fragments/Methode.astro';
 import { products } from '../../data/products.js';
+import '../../styles/haut.css';
 ---
 <Base page="apps" path="/apps/" title="Victor · Business apps" description="Business apps built from the inside: Yardage for golf courses and Brigades for restaurants, in continuous development.">
-  <section class="hero head"><canvas id="sky" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="txt">
-        <h1><T fr="Des applications, construites de l’intérieur." en="Apps, built from the inside." /></h1>
-        <p class="lede"><T fr="J’apprends comment l’activité fonctionne vraiment, puis je livre l’app ou le back-office qu’il lui faut, et je continue de l’améliorer avec l’équipe." en="I learn how the business really runs, then ship the app or back office it needs, and keep improving it with the team." /></p>
-        <p class="actions"><a class="b js-mail" href="/contact/" data-subject-fr="Une application" data-subject-en="An app"><T fr="Écrire pour une app" en="Write about an app" /></a></p></div><Rangement /></div>
-  </section>
+  <Haut />
   {products.map((p) => <Product product={p} full />)}
   <Methode />
 </Base>
+<script>
+  import '../../scripts/site.js';
+  import '../../scripts/haut.js';
+</script>

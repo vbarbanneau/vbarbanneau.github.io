@@ -55,7 +55,7 @@ export const products = [
           fr: 'Le premier tracé du parcours arrive publié dans l’espace du club ; chaque modification suivante arrive en brouillon, que le club relit et publie.',
           en: 'The first drawing of the course arrives published in the club’s space; every later change arrives as a draft the club reviews and publishes.',
         },
-        views: ['y-versions', 'y-publier'],
+        views: ['y-trace', 'y-publier'],
       },
     ],
   },

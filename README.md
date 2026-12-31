@@ -31,7 +31,7 @@ npm run check     # after a build: links, anchors, nothing loaded from another s
 - **Prices:** `src/fragments/OffreAccueil.astro` (the three starting prices) and `OffreSites.astro` (all the prices): change both, then replace `public/assets/pricing-en.pdf` and `pricing-fr.pdf`. The brochure source is kept outside this repo.
 - **Notices:** `src/fragments/MentionsLegales.astro` and `VosDonnees.astro`. Publisher, host and data sections must stay true. No prospect name or data ever goes in this repo.
 - **Colours, type, layout:** `src/styles/global.css`; the top of the home page: `src/styles/haut.css`.
-- **Top of the home page:** `src/scripts/haut.js` (canvas, no library) draws `public/assets/plan.json`, computed from the two screens it ends on: compute it again if one of them changes.
+- **Top of the home page:** `src/scripts/haut.js` (canvas, no library) draws `public/assets/plan.json`, computed from the two screens it ends on: compute it again if one of them changes. The same file moves the real screens at the top of the Apps page (`src/fragments/HautApps.astro`).
 - **Sky:** `src/scripts/ciel.js` (WebGL2, dark theme only), with `public/assets/ciel*.webp` when it cannot run. Victor approved this drawing: ask him before any change.
 - **Message, method, films, themes:** `src/scripts/page.js`. **Notes to tidy, price choice, private access:** `src/scripts/pages.js`.
 

@@ -1,6 +1,5 @@
 // Le message, la méthode, les films, le thème. Se charge en dernier : c'est lui qui écrit les textes une première fois. Rien n'est envoyé ni gardé, à part la langue et le thème choisis.
-import { $, $$, root, draws, L, esc, address, applyLang } from './commun.js';
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+import { $, $$, root, draws, L, esc, address, applyLang, still } from './commun.js';
 let sky = { star() {}, paint() {} };
 
 /* 2. Le message s'écrit avec le visiteur */
@@ -78,10 +77,7 @@ if (grow) drawMethod();
     const at = (s) => { const n2 = $(s); if (!n2) return null; const b = n2.getBoundingClientRect(), o = hero.getBoundingClientRect(); return b.width ? [b.left - o.left, b.top - o.top, b.width, b.height] : null; };
         const box = at('[data-stars]'), shape = box && shapes[$('[data-stars]').dataset.stars];
     if (shape) nodes = shape.map(([x, yy, jump]) => [box[0] + x * box[2], box[1] + yy * box[3], jump]);
-    else if (at('#sort') && w > 899) {
-      const t = at('.head h1'), q = at('#rangement'), [X, Y, W2] = t;
-      nodes = [[X + 6, Y - 34], [X + W2 * .2, Y - 88], [X + W2 * .42, Y - 56], [X + W2 * .68, Y - 104], [X + W2 * .92, Y - 72], [q[0] - 44, Y + 4], [q[0] - 62, Y + 96], [q[0] - 34, Y + 170]];
-    } else nodes = []; // accueil : de la poussière seulement, haut.js dessine le reste
+    else nodes = []; // accueil et Applications : de la poussière seulement, haut.js dessine le reste
   }
   const quiet = !!$('[data-stars]');
   const colours = () => { const s = getComputedStyle(root), day = root.dataset.theme === 'light'; ink = { cold: s.getPropertyValue('--cold').trim(), star: s.getPropertyValue('--star').trim(), day, k: day ? .62 : 1 }; };

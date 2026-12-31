@@ -3,41 +3,6 @@ import { $, $$, draws, L, address } from './commun.js';
 const euro = (n) => L([`${String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f')}\u00a0€`, `€${String(n).replace(/\B(?=(\d{3})+$)/g, ',')}`]);
 const mailTo = (subject, body) => address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
 
-/* Applications : des notes éparpillées, puis un seul outil. [x %, y %, rotation] */
-if ($('#sort')) {
-  const box = $('#sort'), notes = [
-    [['Devis à envoyer', 'Quote to send'], [2, 6, -4]],
-    [['Rendez-vous, jeudi 10:00', 'Meeting, Thursday 10:00'], [47, 2, 3]],
-    [['Commande à préparer', 'Order to prepare'], [22, 30, -2]],
-    [['Client à rappeler', 'Customer to call back'], [50, 52, 5]],
-    [['Facture à relancer', 'Invoice to follow up'], [4, 66, -5]],
-  ];
-  const S = { from: 'paper', tidy: false, done: new Set() };
-  box.innerHTML = '<p class="s-head"><span></span><b></b></p>' + notes.map((n, i) => `<button class="slip" data-n="${i}" style="--x:${n[1][0]};--y:${n[1][1]};--r:${n[1][2]};--i:${i}"><i aria-hidden="true"></i><span></span></button>`).join('');
-  const draw = () => {
-    const left = notes.length - S.done.size;
-    box.dataset.from = S.from; box.classList.toggle('tidy', S.tidy);
-    $('.s-head span', box).textContent = L(['À faire', 'To do']); $('.s-head b', box).textContent = left;
-    $$('.slip', box).forEach((b, i) => {
-      $('span', b).textContent = L(notes[i][0]); b.disabled = !S.tidy;
-      b.classList.toggle('done', S.done.has(i)); if (S.tidy) b.setAttribute('aria-pressed', String(S.done.has(i))); else b.removeAttribute('aria-pressed');
-    });
-    $$('[data-from]:not(#sort)').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.from === S.from)));
-    $('#sort-guide').textContent = !S.tidy ? L(['Tout est éparpillé. Touchez « Ranger ».', 'Everything is scattered. Tap “Tidy up”.'])
-      : left === notes.length ? L(['Un seul endroit. Touchez ce qui est fait.', 'One single place. Tap what is done.'])
-        : left ? L([`Encore ${left}. Le compte se met à jour tout seul.`, `${left} to go. The count updates by itself.`]) : L(['Terminé. Tout le monde voit la même chose.', 'All done. Everyone sees the same thing.']);
-    $('#tidy').textContent = S.tidy ? L(['Recommencer', 'Start again']) : L(['Ranger', 'Tidy up']);
-  };
-  $('#rangement').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'tidy') Object.assign(S, { tidy: !S.tidy, done: new Set() });
-    else if (b.dataset.from) Object.assign(S, { from: b.dataset.from, tidy: false, done: new Set() });
-    else if (b.dataset.n) S.done.has(+b.dataset.n) ? S.done.delete(+b.dataset.n) : S.done.add(+b.dataset.n);
-    draw();
-  });
-  draws.push(draw);
-}
-
 /* Sites web : on choisit dans la grille, le total et le message suivent. Les prix sont ceux de la grille affichée. */
 if ($('#choix')) {
   const make = { essentiel: [['Essentiel', 'Essential'], 1900], signature: [['Signature', 'Signature'], 3500], mesure: [['Sur mesure', 'Custom'], 5000, 1] };
@@ -55,7 +20,7 @@ if ($('#choix')) {
       else rows.push([L(['À la signature (30 %)', 'On signature (30%)']), euro(m[1] * .3)], [L(['À la mise en ligne', 'When the site goes live']), euro(m[1] * .7)]);
     }
     if (p) rows.push([L(['Abonnement, ', 'Monthly plan, ']) + L(p[0]), euro(p[1]) + L([' / mois', ' / month'])]);
-    $('#sum').innerHTML = rows.length ? rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('') : `<li class="none">${L(['Touchez une formule plus haut : elle s’ajoute ici.', 'Tap an option above: it is added here.'])}</li>`;
+    $('#sum').innerHTML = rows.length ? rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('') : `<li class="none">${L(['Aucune formule choisie.', 'No plan chosen.'])}</li>`;
     const names = [m && L([`la création « ${L(m[0])} »`, `the “${L(m[0])}” website`]), p && L([`l’abonnement « ${L(p[0])} »`, `the “${L(p[0])}” monthly plan`])].filter(Boolean).join(L([' et ', ' and ']));
     $('#sum-send').href = mailTo(L(['Un site', 'A website']), L([`Bonjour Victor,\n\n${names ? `Je voudrais en savoir plus sur ${names}.` : 'Je cherche un site.'}\n\nPouvons-nous en parler ?`, `Hello Victor,\n\n${names ? `I would like to know more about ${names}.` : 'I am looking for a website.'}\n\nCan we talk about it?`]));
   };
