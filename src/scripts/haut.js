@@ -92,7 +92,7 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
   }
   const wait = (v) => { if (v === null) { if ('attend' in big.dataset) delete big.dataset.attend; } else if (big.dataset.attend !== v) big.dataset.attend = v; }; // le film de l'étang
   // Du défilement à l'animation : [défilement, animation]. Autour de chaque repère, l'image change peu : l'étape se pose, puis la suivante vient en douceur.
-  const pace = [[0, 0], [.14, .155], [.307, .42], [.473, .65], [.617, .93], [.733, 1], [.8375, 2], [1, 2]];
+  const pace = [[0, 0], [.1585, .155], [.347, .42], [.536, .65], [.702, .93], [.745, 1], [.858, 2], [1, 2]];
   function paced(v) { const i = Math.max(1, pace.findIndex(([q]) => v <= q)), [a, b] = pace[i - 1], [c2, d] = pace[i], k = lim((v - a) / (c2 - a)); return mix(b, d, i < 2 ? k * (1.75 - .75 * k) : mix(k, k * k * (3 - 2 * k), .7)); } // le premier geste répond tout de suite
   function read() {
     const r = zone.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0, far = top - r.top, all = r.height - pin.offsetHeight; goal = paced(lim(far / all));

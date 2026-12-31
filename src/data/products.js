@@ -74,7 +74,7 @@ export const products = [
     },
     links: [
       { fr: 'Voir le site', en: 'Visit the site', href: { fr: 'https://www.brigades.io/', en: 'https://www.brigades.io/en' } },
-      { fr: 'Ouvrir l’app (connexion)', en: 'Open the app (sign-in)', href: { fr: 'https://app.brigades.io/', en: 'https://app.brigades.io/' }, home: true },
+      { fr: 'Entrer dans la démo', en: 'Enter the demo (in French)', href: { fr: 'https://app.brigades.io/visite', en: 'https://app.brigades.io/visite' }, home: true },
     ],
     credit: { fr: 'Vrais écrans, données d’exemple', en: 'Real screens, sample data, in French' },
     large: { home: ['b-tableau'] },

@@ -21,7 +21,7 @@
 #plan, .mot, .passer, .vif .nom { display: none; }
 .lent .pin { padding-top: 0; } .lent .titre { min-height: var(--plein); align-content: center; padding-bottom: 5vh; }
 
-.vif .scene { height: calc(var(--plein) + 2400px); }
+.vif .scene { height: calc(var(--plein) + 2120px); }
 .vif .pin { position: sticky; top: var(--bar); height: var(--plein); padding: 0; display: block; overflow: clip; }
 .vif .titre { position: absolute; inset: 0 var(--gutter); z-index: 3; align-content: center; padding-bottom: 5vh; will-change: opacity, transform; }
 .vif #plan { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -40,7 +40,7 @@
   .poste { aspect-ratio: 4 / 5; }
   .vif .mot { font-size: min(2.3rem, 9.2vw); } .mot .avec { gap: .4em; } .mot .sigle { font-size: .78em; padding-left: .5em; }
   .vif .tableau { --w: min(88vw, (100svh - var(--bar) - 58px - 170px) * .8); left: calc(50% - var(--w) * .5); top: calc(50% + 14px - var(--w) * .625); margin: 0; }
-  .vif .scene { height: calc(var(--plein) + 1800px); } .vif .passer { bottom: 0; }
+  .vif .scene { height: calc(var(--plein) + 1600px); } .vif .passer { bottom: 0; }
 }
 
 @media (max-height: 479px) { .haut.hero h1 { font-size: clamp(2.2rem, 12svh, 3.4rem); } }
