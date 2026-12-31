@@ -135,9 +135,10 @@ if (grow) drawMethod();
 
 /* 5. Les films de la 3D : muets, en boucle, un seul à la fois. L'image fixe d'abord ; elle reste avec « moins d'animations » ou « économie de données ». */
 (() => {
-  const films = $$('[data-film]').map((box) => ({ box, part: 0 })); if (!films.length) return;
+  const films = $$('[data-film]').map((box) => ({ box, part: 0, turn: 0 })); if (!films.length) return;
   const modest = [matchMedia('(prefers-reduced-motion: reduce)'), matchMedia('(prefers-reduced-data: reduce)')];
   const no = () => modest.some((m) => m.matches) || !!navigator.connection?.saveData;
+  let turn = 0; // deux films aussi visibles l'un que l'autre jouent à tour de rôle
   let stop = false; // le visiteur a mis en pause : vaut pour tous les films
   const icon = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
   function name(f) {
@@ -153,6 +154,7 @@ if (grow) drawMethod();
     if (!small && 'webm' in f.box.dataset) add(n + '.webm', 'video/webm');
     add(n + (small ? '-tel' : '') + '.mp4', 'video/mp4');
     v.addEventListener('playing', () => f.box.classList.add('joue'));
+    v.addEventListener('ended', () => { f.turn = ++turn; choose(); });
     v.lastChild.addEventListener('error', () => { f.bad = true; hide(f); choose(); }); // film illisible : l'image fixe reste
     f.b = document.createElement('button'); f.b.className = 'film-b'; f.b.type = 'button';
     f.b.addEventListener('click', () => { stop = !stop; films.forEach(name); choose(); });
@@ -161,7 +163,8 @@ if (grow) drawMethod();
   function hide(f) { if (f.v) { f.v.pause(); f.v.hidden = f.b.hidden = true; } f.box.classList.remove('joue'); }
   function show(f) { if (f.v && !f.bad) f.v.hidden = f.b.hidden = false; }
   function choose() {
-    const best = stop || document.hidden || no() ? null : films.filter((f) => f.v && !f.bad && f.part >= .35 && !('attend' in f.box.dataset)).sort((a, b) => b.part - a.part)[0];
+    const [best, next] = stop || document.hidden || no() ? [] : films.filter((f) => f.v && !f.bad && f.part >= .35 && !('attend' in f.box.dataset)).sort((a, b) => (Math.abs(b.part - a.part) > .02 ? b.part - a.part : a.turn - b.turn));
+    if (best) best.v.loop = !next || best.part - next.part > .02;
     films.forEach((f) => { if (!f.v || f.bad) return; if (f === best) { if (f.v.paused) f.v.play().catch(() => {}); } else if (!f.v.paused) f.v.pause(); });
     const calm = !!best && !best.box.closest('.haut'); // en haut de page, le ciel continue de vivre
     if (window.ciel && ciel.calm !== calm) { ciel.calm = calm; if (!calm) ciel.wake(); }
