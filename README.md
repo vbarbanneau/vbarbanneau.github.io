@@ -27,7 +27,7 @@ npm run check     # after a build: links, anchors, nothing loaded from another s
 
 - **Switches:** `src/data/site.js`. `SHOW_NAPOLETANO` shows or hides the Napoletano card, `SHOW_PRIVATE_ACCESS` the "Private access" link in the footer.
 - **Yardage and Brigades:** `src/data/products.js`: texts, role, links, and which screens go where. A `todo` shows "À compléter par Victor" on the page: replace it with the fact, or remove it. State only what a public page or this repo says.
-- **Screens and films:** `src/data/views.js` lists them; the files are in `public/assets/vues/` (one framed for a computer, one `-tel` for a phone) and `public/assets/films/`. A film plays over its picture as soon as its file is there: `y-panorama-1` and `y-panorama-2` already have their place.
+- **Screens and films:** `src/data/views.js` lists them; the files are in `public/assets/vues/` (one framed for a computer, one `-tel` for a phone) and `public/assets/films/`. A film plays over its picture as soon as its file is there: `y-panorama-2` already has its place, over hole 5.
 - **Prices:** `src/fragments/OffreAccueil.astro` (the three starting prices) and `OffreSites.astro` (all the prices): change both, then replace `public/assets/pricing-en.pdf` and `pricing-fr.pdf`. The brochure source is kept outside this repo.
 - **Notices:** `src/fragments/MentionsLegales.astro` and `VosDonnees.astro`. Publisher, host and data sections must stay true. No prospect name or data ever goes in this repo.
 - **Colours, type, layout:** `src/styles/global.css`; the top of the home page: `src/styles/haut.css`.
