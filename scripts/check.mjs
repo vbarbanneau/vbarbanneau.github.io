@@ -21,13 +21,18 @@ for (const page of pages) {
   const html = fs.readFileSync(page, 'utf8'), name = path.relative(dist, page);
   for (const [, attr, value] of html.matchAll(/\s(href|src|srcset|poster|data-src|data-poster|data-href-fr|data-href-en)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|data:|#$)/.test(value)) continue;
-    links++;
-    const { file, hash } = resolve(page, value.split(' ')[0]);
-    if (!fs.existsSync(file)) errors.push(`${name}: ${attr} "${value}" does not exist`);
-    else if (hash && !fs.readFileSync(file, 'utf8').includes(`id="${hash}"`)) errors.push(`${name}: anchor "${value}" does not exist`);
+    for (const one of attr === 'srcset' ? value.split(',').map((v) => v.trim().split(' ')[0]) : [value]) {
+      links++;
+      const { file, hash } = resolve(page, one);
+      if (!fs.existsSync(file)) errors.push(`${name}: ${attr} "${one}" does not exist`);
+      else if (hash && !fs.readFileSync(file, 'utf8').includes(`id="${hash}"`)) errors.push(`${name}: anchor "${one}" does not exist`);
+    }
   }
   for (const [tag] of html.matchAll(/<(?:script|img|video|source|iframe|link)\b[^>]*>/g)) {
     if (/\s(?:src|srcset|href)="(?:https?:)?\/\//.test(tag) && !/rel="canonical"/.test(tag)) errors.push(`${name}: loaded from another site: ${tag}`);
+  }
+  for (const [, film, more] of html.matchAll(/\sdata-film="([^"]+)"([^>]*)/g)) {
+    for (const end of ['.mp4', ...(/\sdata-tel\b/.test(more) ? ['-tel.mp4'] : [])]) if (!fs.existsSync(path.join(dist, 'assets/films', film + end))) errors.push(`${name}: film "${film}${end}" does not exist`);
   }
   for (const [, text] of html.matchAll(/data-todo[^>]*><span lang="fr"[^>]*>([^<]*)/g)) todo.push(`${name}: ${text}`);
 }

@@ -1,0 +1,27 @@
+---
+// Brigades on the Apps page: a browser window that opens the real demo in a new tab, then three screens.
+// The demo can't be framed (X-Frame-Options: DENY), so the window shows real screens. Tabs: scripts/pages.js.
+import T from './T.astro';
+import View from './View.astro';
+import { views } from '../data/views.js';
+const demo = 'https://app.brigades.io/visite';
+const tabs = [
+  { id: 'vue-tableau', view: 'b-tableau', fr: 'Tableau de bord', en: 'Dashboard' },
+  { id: 'vue-salle', view: 'b-salle-grand', fr: 'Salle', en: 'Dining room' },
+  { id: 'vue-stock', view: 'b-stock-grand', fr: 'Stock', en: 'Stock' },
+];
+const path = (n) => `/assets/vues/${n}.webp`;
+---
+<div class="fenetre"><div class="f-corps">
+  <div class="f-haut"><span class="f-points" aria-hidden="true"><i></i><i></i><i></i></span><div class="f-onglets" role="group" aria-label="Brigades">{tabs.map((t, n) => <button type="button" data-vue={t.id} aria-pressed={String(!n)}><T fr={t.fr} en={t.en} /></button>)}</div></div>
+  <p class="f-adresse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>app.brigades.io</p>
+  <a class="f-ecran" href={demo} target="_blank" rel="noopener">
+    <span class="f-pile">{tabs.map((t, n) => { const v = views[t.view]; return <picture id={t.id} class:list={['f-vue', { la: !n }]}><source media="(max-width: 699px)" srcset={path(`${t.view}-tel`)} width={v.tel[0]} height={v.tel[1]}><img src={path(t.view)} width={v.size[0]} height={v.size[1]} loading="lazy" decoding="async" alt={v.alt.en} data-alt-fr={v.alt.fr} data-alt-en={v.alt.en}></picture>; })}</span>
+    <span class="f-entree"><span class="f-bouton"><T fr="Entrer dans la démo" en="Enter the demo" /> ↗</span><span class="f-note"><T fr="Un e-mail suffit. Visite de 30 minutes, en lecture seule." en="An email is enough. A 30-minute visit, read-only. The demo is in French." /></span></span>
+  </a>
+</div></div>
+<ul class="appareils">
+  <li><View name="b-planning" class="ap-ordi" /><div class="say-p"><h3><T fr="Sur ordinateur" en="On a computer" /></h3><p><T fr="Le bureau : planning, fiches techniques, stock, achats et HACCP au même endroit." en="The office: schedule, recipe costing, stock, purchasing and HACCP in one place." /></p></div></li>
+  <li><View name="b-suivi" class="ap-tab" /><div class="say-p"><h3><T fr="Sur tablette" en="On a tablet" /></h3><p><T fr="La salle et la cuisine suivent le même service, table par table." en="The dining room and the kitchen follow the same service, table by table." /></p></div></li>
+  <li><div class="view ap-tel"><img src={path('b-tel-fiche')} width="1170" height="2532" loading="lazy" decoding="async" alt="A recipe sheet on a phone, with the dish’s cost and margin" data-alt-fr="Une fiche technique sur téléphone, avec le coût et la marge du plat" data-alt-en="A recipe sheet on a phone, with the dish’s cost and margin"></div><div class="say-p"><h3><T fr="Sur téléphone" en="On a phone" /></h3><p><T fr="La même application web, avec un assistant IA intégré." en="The same web app, with a built-in AI assistant." /></p></div></li>
+</ul>

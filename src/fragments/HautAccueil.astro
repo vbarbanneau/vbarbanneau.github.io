@@ -1,0 +1,19 @@
+---
+// The top of the home page: scripts/haut.js draws the plan (public/assets/plan.json) that becomes Yardage, then Brigades takes its place.
+// plan.json is computed from y-3d-grand: compute it again if it changes.
+import T from '../components/T.astro';
+import Sigle from '../components/Sigle.astro';
+---
+<section class="hero haut scene">
+  <div class="pin" data-haut><canvas id="sky" aria-hidden="true"></canvas><canvas id="plan" aria-hidden="true"></canvas>
+    <div class="titre">
+      <h1><T fr="De votre idée au logiciel qui tourne." en="From your idea to working software." /></h1>
+      <p class="lede"><T fr="Un site, son suivi ou une application. Vous parlez directement à celui qui construit." en="A website, its ongoing care or an app. You talk directly to the person who builds." /></p>
+      <p class="actions"><a class="b js-mail" href="/contact/" data-subject-fr="Mon projet" data-subject-en="My project"><T fr="M’écrire" en="Email me" /></a><a class="b ghost" href="#yardage"><T fr="Voir le travail" en="See the work" /></a></p></div>
+    <div class="mot" aria-hidden="true"><span><T fr="L’idée" en="The idea" /></span><span><T fr="Le plan" en="The plan" /></span><span><T fr="Le design" en="The design" /></span>{['yardage', 'brigades'].map((n) => <span class="avec"><T fr="Le logiciel" en="The software" /><Sigle name={n} /></span>)}</div>
+    <div class="tableau"><p class="nom"><Sigle name="yardage" alt="Yardage" /></p>
+      <div class="ecran" data-film="y-etang" data-tel data-attend><picture><source media="(max-width: 699px)" srcset="/assets/vues/y-3d-grand-tel.webp"><img src="/assets/vues/y-3d-grand.webp" srcset="/assets/vues/y-3d-grand-m.webp 1440w, /assets/vues/y-3d-grand.webp 1920w" sizes="82vw" width="1920" height="1080" alt="Yardage : le parcours en 3D, vu depuis l’étang" data-alt-fr="Yardage : le parcours en 3D, vu depuis l’étang" data-alt-en="Yardage: the course in 3D, seen from the pond"></picture></div></div>
+    <div class="tableau bureau"><p class="nom"><Sigle name="brigades" alt="Brigades" /></p>
+      <div class="poste"><picture><source media="(max-width: 699px)" srcset="/assets/vues/b-bureau-tel.webp"><img src="/assets/vues/b-bureau.webp" width="2012" height="1132" loading="lazy" decoding="async" alt="Brigades : le tableau de bord d’un restaurant, avec les ventes, le food cost et les alertes de stock" data-alt-fr="Brigades : le tableau de bord d’un restaurant, avec les ventes, le food cost et les alertes de stock" data-alt-en="Brigades: a restaurant’s dashboard, with sales, food cost and stock alerts (in French)"></picture></div></div>
+    <a class="passer" href="#suite"><T fr="Passer" en="Skip" /> ↓</a></div>
+</section>

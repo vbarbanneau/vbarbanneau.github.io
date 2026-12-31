@@ -1,32 +1,44 @@
 ---
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
+import View from '../../components/View.astro';
 import Offre from '../../fragments/OffreSites.astro';
 import Napoletano from '../../components/Napoletano.astro';
 import { SHOW_NAPOLETANO } from '../../data/site.js';
 ---
 <Base page="sites" path="/sites/" title="Victor · Websites" description="Websites for any kind of business, with published prices. Each one is delivered with a measured before and after report.">
-  <div class="pagehead" slot="hero">
+  <section class="hero head solo"><canvas id="sky" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1><span lang="fr" data-l="fr">La qualité d’une agence, <em>à moitié prix.</em></span><span lang="en" data-l="en">Agency quality, <em>at half the price.</em></span></h1>
-      <p class="lede"><T fr="Pour tous les métiers : des pages légères, pensées d’abord pour le téléphone, sans publicité ni cookie. Chaque site est livré avec un rapport avant/après mesuré." en="For any kind of business: light pages built for phones first, with no advertising and no cookies. Every site is delivered with a measured before and after report." /></p>
-      <p class="actions"><a class="button js-mail" href="/contact/" data-subject-fr="Un site" data-subject-en="A website"><T fr="Écrire pour un site" en="Write about a website" /></a><a class="button ghost" href="#mesure"><T fr="J’ai déjà un site" en="I already have one" /></a></p>
-    </div>
-  </div>
+      <div class="txt">
+        <h1><span lang="fr" data-l="fr">La qualité d’une agence, <em>à moitié prix.</em></span><span lang="en" data-l="en">Agency quality, <em>at half the price.</em></span></h1>
+        <p class="lede"><T fr="Des pages légères, pensées d’abord pour le téléphone, sans publicité ni cookie. Chaque site est livré avec un rapport avant/après mesuré." en="Light pages built for phones first, with no advertising and no cookies. Every site is delivered with a measured before and after report." /></p>
+        <p class="actions"><a class="b js-mail" href="/contact/" data-subject-fr="Un site" data-subject-en="A website"><T fr="Écrire pour un site" en="Write about a website" /></a><a class="b ghost" href="#mesure"><T fr="J’ai déjà un site" en="I already have one" /></a></p></div>
+      <div class="stars" data-stars="site" aria-hidden="true"></div></div>
+  </section>
   <Offre />
-  <section class="wrap m-sec">
-    <h2 class="group-title"><T fr="Réalisations" en="Work" /></h2>
-    <p class="m-intro"><T fr="Les sites de mes propres produits, en ligne." en="The websites of my own products, live." /></p>
-    <div class="works">
-      <a class="work" href="https://yardage.io/en/" data-href-fr="https://yardage.io/" data-href-en="https://yardage.io/en/" data-reveal>
-        <img lang="fr" data-l="fr" loading="lazy" decoding="async" src="/assets/hero/yardage-fr.webp" width="1280" height="800" alt="Accueil du site Yardage"><img lang="en" data-l="en" loading="lazy" decoding="async" src="/assets/hero/yardage-en.webp" width="1280" height="800" alt="Yardage home page">
-        <span class="work-name">yardage.io <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="work" href="https://www.brigades.io/en" data-href-fr="https://www.brigades.io/" data-href-en="https://www.brigades.io/en" data-reveal>
-        <img lang="fr" data-l="fr" loading="lazy" decoding="async" src="/assets/brigades-home-fr.webp" width="1440" height="900" alt="Accueil du site Brigades"><img lang="en" data-l="en" loading="lazy" decoding="async" src="/assets/brigades-home-en.webp" width="1440" height="900" alt="Brigades home page">
-        <span class="work-name">brigades.io <span aria-hidden="true">↗</span></span>
-      </a>
+  <section class="wrap works">
+    <h2><T fr="Réalisations" en="Work" /></h2>
+    <p class="lede"><T fr="Les sites de mes propres produits." en="The websites of my own products." /></p>
+    <ul class="points">
+      <li><View name="g-accueil-ordi" />
+        <div class="say-p">
+          <h3><T fr="Sur ordinateur" en="On a computer" /></h3>
+          <p><T fr="Le site d’un golf inventé, fait avec Yardage." en="The website of a made-up golf club, built with Yardage." /></p></div></li>
+      <li><View name="g-trou4-3d-ordi" />
+        <div class="say-p">
+          <h3><T fr="En 3D" en="In 3D" /></h3>
+          <p><T fr="Dans le même site, chaque trou se voit en 3D." en="On the same website, every hole can be seen in 3D." /></p></div></li>
+      <li><View name="g-telephones" />
+        <div class="say-p">
+          <h3><T fr="Sur téléphone" en="On a phone" /></h3>
+          <p><T fr="Le même site, pensé d’abord pour la main." en="The same website, designed for the hand first." /></p></div></li>
+      <li><View name="b-accueil" />
+        <div class="say-p">
+          <h3>Brigades</h3>
+          <p><T fr="Le site du logiciel : une journée au restaurant, heure par heure." en="The software’s website: a day at the restaurant, hour by hour." /></p></div></li>
       {SHOW_NAPOLETANO && <Napoletano />}
-    </div>
+    </ul>
+    <p class="credit"><T fr="Vrais écrans. Golf inventé. Relief et photo : © IGN" en="Real screens. Made-up golf club. Relief and photo: © IGN" /></p>
+    <p class="p-links"><a class="link" href="https://yardage.io/en/" data-href-fr="https://yardage.io/" data-href-en="https://yardage.io/en/" target="_blank" rel="noopener">yardage.io ↗</a><a class="link" href="https://www.brigades.io/en" data-href-fr="https://www.brigades.io/" data-href-en="https://www.brigades.io/en" target="_blank" rel="noopener">brigades.io ↗</a></p>
   </section>
 </Base>

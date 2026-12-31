@@ -1,0 +1,7 @@
+---
+// A product's logo, for the night and the day theme. Without `alt`, it is decorative.
+const size = { yardage: [708, 182], brigades: [526, 120] };
+const { name, alt = '' } = Astro.props;
+const [width, height] = size[name];
+---
+<span class="sigle"><img class="nuit" src={`/assets/logos/${name}.svg`} width={width} height={height} alt={alt}><img class="jour" src={`/assets/logos/${name}-jour.svg`} width={width} height={height} alt={alt}></span>

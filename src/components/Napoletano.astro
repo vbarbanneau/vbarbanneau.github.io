@@ -5,10 +5,4 @@ import shot from '../assets/napoletano.webp';
 import T from './T.astro';
 import { napoletano as n } from '../data/site.js';
 ---
-<a class="work" href={n.url} data-reveal>
-  <Image src={shot} width={1200} alt="" />
-  <span class="work-name">{n.name}</span>
-  <span class="work-note"><T {...n.label} /></span>
-  <span class="work-note"><T {...n.text} /></span>
-  <span class="work-note"><T fr="Accès sur mot de passe" en="Password required" /></span>
-</a>
+<li><div class="view"><Image src={shot} width={1200} alt="" /></div><div class="say-p"><h3><a class="link" href={n.url}>{n.name}</a></h3><p><T {...n.label} /></p><p><T {...n.text} /></p><p class="fine"><T fr="Accès sur mot de passe" en="Password required" /></p></div></li>

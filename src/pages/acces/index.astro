@@ -5,18 +5,13 @@ import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
 ---
 <Base page="acces" path="/acces/" noindex closing={false} title="Victor · Accès privé / Private access" description="Accès aux aperçus privés, sur mot de passe.">
-  <div class="legal wrap access">
+  <div class="wrap legal lost access">
     <h1><T fr="Accès privé" en="Private access" /></h1>
     <p><T fr="Vous avez reçu un aperçu de site ? Tapez son nom : la page suivante vous demandera le mot de passe que je vous ai donné." en="Did you receive a website preview? Type its name: the next page asks for the password I gave you." /></p>
     <form data-access novalidate>
       <label for="apercu"><T fr="Nom de l’aperçu" en="Name of the preview" /></label>
-      <div class="access-row">
-        <input id="apercu" name="apercu" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="apercu-aide apercu-etat">
-        <button class="button" type="submit"><T fr="Ouvrir" en="Open" /></button>
-      </div>
-      <p class="m-fine" id="apercu-aide"><T fr="C’est aussi la fin de l’adresse que je vous ai envoyée." en="It is also the end of the address I sent you." /></p>
-      <p class="access-state" id="apercu-etat" role="status"></p>
-    </form>
-    <p class="m-fine"><T fr="Certains aperçus sont des propositions de refonte non officielles." en="Some previews are unofficial redesign proposals." /></p>
-  </div>
+      <div class="row"><input id="apercu" name="apercu" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="aide etat"><button class="b" type="submit"><T fr="Ouvrir" en="Open" /></button></div>
+      <p class="fine" id="aide"><T fr="C’est aussi la fin de l’adresse que je vous ai envoyée." en="It is also the end of the address I sent you." /></p>
+      <p class="state" id="etat" role="status"></p></form>
+    <p class="fine"><T fr="Certains aperçus sont des propositions de refonte non officielles." en="Some previews are unofficial redesign proposals." /></p></div>
 </Base>

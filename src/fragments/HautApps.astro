@@ -1,0 +1,13 @@
+---
+// The top of the Apps page: real screens of Yardage and Brigades, floating in space. scripts/haut.js moves them gently.
+import T from '../components/T.astro';
+---
+<section class="hero haut espace" data-haut><canvas id="sky" aria-hidden="true"></canvas>
+  <div class="flotte"><div>
+    <div class="pan a"><p class="pan-n"><img src="/assets/logos/yardage.svg" width="708" height="182" alt="Yardage"></p><picture data-l="fr"><img src="/assets/vues/y-suivre-fr.webp" width="1280" height="800" alt="Yardage : la carte du golf et ce qui est à traiter"></picture><picture data-l="en"><img src="/assets/vues/y-suivre-en.webp" width="1280" height="800" alt="Yardage: the golf course map and what needs attention"></picture></div>
+    <div class="pan b"><p class="pan-n"><img src="/assets/logos/brigades.svg" width="526" height="120" alt="Brigades"></p><img src="/assets/vues/b-tableau.webp" width="1800" height="1125" alt="Brigades : le tableau de bord d’un restaurant" data-alt-fr="Brigades : le tableau de bord d’un restaurant" data-alt-en="Brigades: a restaurant’s dashboard (in French)"></div></div></div>
+  <div class="wrap"><div class="txt">
+    <h1><T fr="Des applications, construites de l’intérieur." en="Apps, built from the inside." /></h1>
+    <p class="lede"><T fr="J’apprends comment l’activité fonctionne vraiment, puis je livre l’app ou le back-office qu’il lui faut, et je continue de l’améliorer avec l’équipe." en="I learn how the business really runs, then ship the app or back office it needs, and keep improving it with the team." /></p>
+    <p class="actions"><a class="b js-mail" href="/contact/" data-subject-fr="Une application" data-subject-en="An app"><T fr="Écrire pour une app" en="Write about an app" /></a></p></div></div>
+</section>

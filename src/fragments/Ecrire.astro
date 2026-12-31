@@ -1,0 +1,14 @@
+---
+// The message that writes itself. `full`: the version of the Contact page.
+import T from '../components/T.astro';
+const { full = false } = Astro.props;
+---
+<div class="write">
+  <div>
+    <h3><T fr="Votre message, en deux gestes" en="Your message, in two taps" /></h3>
+    <fieldset><legend><T fr="Je cherche" en="I am looking for" /></legend>
+      <div class="chips"><button data-need="site" aria-pressed="false"><T fr="Un site" en="A website" /></button><button data-need="care" aria-pressed="false"><T fr="Le suivi de mon site" en="Ongoing care" /></button><button data-need="app" aria-pressed="false"><T fr="Une application" en="An app" /></button>{full && <button data-need="audit" aria-pressed="false"><T fr="Une mesure gratuite de mon site" en="A free measurement of my site" /></button>}<button data-need="ask" aria-pressed="false"><T fr="Un conseil pour commencer" en="Advice to get started" /></button></div></fieldset>
+    <fieldset><legend><T fr="Pour quand" en="When" /></legend>
+      <div class="chips"><button data-when="soon" aria-pressed="false"><T fr="Dès que possible" en="As soon as possible" /></button><button data-when="months" aria-pressed="false"><T fr="Dans les trois mois" en="Within three months" /></button><button data-when="calm" aria-pressed="false"><T fr="Sans urgence" en="No rush" /></button></div></fieldset>{full && (<Fragment><label class="own-l" for="who"><T fr="Votre activité et votre ville, si vous voulez" en="Your business and town, if you like" /></label><input class="own" id="who" maxlength="80" autocomplete="off"></Fragment>)}</div>
+  <div class="letter"><output id="letter"></output>
+    <div class="actions"><a class="b" id="send" href="/contact/"><T fr="Ouvrir dans ma messagerie" en="Open in my email" /></a><button class="copy" id="copy"></button></div></div></div>
