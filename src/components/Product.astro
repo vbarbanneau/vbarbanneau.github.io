@@ -1,51 +1,26 @@
 ---
-// One product: its pitch, then a screen that stays in view while the four steps scroll by.
+// One product: its pitch, its large screens, then four points. `full`: the Apps page, with two screens per point.
 import T from './T.astro';
-const { product: p } = Astro.props;
-const first = p.steps[0].view;
-const transform = (v) => `--z:${v.zoom};${v.zoomPhone ? `--zp:${v.zoomPhone};` : ''}--x:${v.at[0]}%;--y:${v.at[1]}%${v.atPhone ? `;--xp:${v.atPhone[0]}%;--yp:${v.atPhone[1]}%` : ''}`;
+import View from './View.astro';
+const { product: p, full = false } = Astro.props;
+const large = full ? p.large.full : p.large.home;
+const shown = (s) => (full ? s.views : p.large.wide ? [] : s.views.slice(0, 1));
 ---
-<section class="product" id={p.id} data-product aria-labelledby={`${p.id}-t`}>
-  <div class="wrap">
-    <header class="product-head">
-      <img class="product-logo" src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.name}>
-      <h2 id={`${p.id}-t`}><T {...p.pitch} /></h2>
-      <div class="product-intro">
-        <p><T {...p.text} /></p>
-        <p class="role"><T {...p.role} /></p>
-        <p class="product-links">{p.links.map((l) => <a class="textlink" href={l.href.en} data-href-fr={l.href.fr} data-href-en={l.href.en}><T fr={l.fr} en={l.en} /> <span aria-hidden="true">↗</span></a>)}</p>
-      </div>
-    </header>
-
-    <div class="story">
-      <div class="story-stage">
-        <div class="stage-frame">
-          {Object.entries(p.media).map(([key, m]) => (
-            <figure class:list={['stage-media', { on: key === first.media, portrait: m.portrait }]} data-media={key} style={key === first.media ? transform(first) : undefined}>
-              {m.video ? (
-                ['fr', 'en'].map((l) => <video lang={l} data-l={l} data-src={m.video[l]} data-poster={m.poster[l]} width={m.width} height={m.height} muted playsinline loop preload="none" aria-label={m.alt[l]}></video>)
-              ) : m.src.fr ? (
-                ['fr', 'en'].map((l) => <img lang={l} data-l={l} src={m.src[l]} width={m.width} height={m.height} loading="lazy" decoding="async" alt={m.alt[l]}>)
-              ) : (
-                <img src={m.src} width={m.width} height={m.height} loading="lazy" decoding="async" alt={m.alt.en} data-alt-fr={m.alt.fr} data-alt-en={m.alt.en}>
-              )}
-            </figure>
-          ))}
-        </div>
-        <div class="stage-foot">
-          {Object.entries(p.media).map(([key, m]) => <p class:list={['cap', { on: key === first.media }]} data-cap={key}><T {...m.caption} /></p>)}
-          {Object.values(p.media).some((m) => m.video) && <button type="button" class="play" data-play hidden aria-pressed="false"><T fr="Pause" en="Pause" /></button>}
-        </div>
-      </div>
-      <ol class="story-steps">
-        {p.steps.map((s, i) => (
-          <li class:list={['story-step', { on: i === 0 }]} data-step data-media={s.view.media} style={transform(s.view)}>
-            <h3><T {...s.title} /></h3>
-            <p><T {...s.text} /></p>
-            {s.todo && <p class="todo" data-todo><T fr={`À compléter par Victor : ${s.todo.fr}.`} en={`To be completed by Victor: ${s.todo.en}.`} /></p>}
-          </li>
-        ))}
-      </ol>
+<section class="product" id={p.id} aria-labelledby={`${p.id}-t`}><div class="wrap">
+  <header class="p-head">
+    <div><img class="logo" src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.name}><h2 id={`${p.id}-t`}><T {...p.pitch} /></h2></div>
+    <div class="txt">
+      <p><T {...p.text} /></p>
+      <p><T {...p.role} /></p>
+      <p class="p-links">{p.links.map((l) => <a class="link" href={l.href.en} data-href-fr={l.href.fr} data-href-en={l.href.en} target="_blank" rel="noopener"><T fr={l.fr} en={l.en} /> ↗</a>)}</p>
     </div>
-  </div>
-</section>
+  </header>
+  <View name={large[0]} class={p.large.wide ? 'lead wide' : 'lead'} />
+  {full && large.length > 1 ? <div class="pair">{large.slice(1).map((n) => <View name={n} />)}</div> : large.slice(1).map((n) => <View name={n} class="wide next" />)}
+  <ul class:list={['points', { both: full, text: !full && p.large.wide }]}>
+    {p.steps.map((s) => (
+      <li>{shown(s).map((n) => <View name={n} />)}<div class="say-p"><h3><T {...s.title} /></h3><p><T {...s.text} /></p>{s.todo && <p class="fine" data-todo><T fr={`À compléter par Victor : ${s.todo.fr}.`} en={`To be completed by Victor: ${s.todo.en}.`} /></p>}</div></li>
+    ))}
+  </ul>
+  <p class="credit"><T {...p.credit} /></p>
+</div></section>

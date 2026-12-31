@@ -1,0 +1,15 @@
+---
+// One screen, framed for a computer and for a phone. The list is in data/views.js.
+import fs from 'node:fs';
+import { views } from '../data/views.js';
+const { name, class: more } = Astro.props;
+const v = views[name];
+if (!v) throw new Error(`Unknown screen: ${name}`);
+const path = (n) => `/assets/vues/${n}.webp`;
+const file = (n) => fs.existsSync(`public/assets/films/${n}`);
+const film = v.film && file(`${v.film}.mp4`) ? { 'data-film': v.film, 'data-tel': file(`${v.film}-tel.mp4`) ? '' : undefined, 'data-webm': file(`${v.film}.webm`) ? '' : undefined } : {};
+const shots = v.two ? ['fr', 'en'].map((l) => ({ l, n: `${name}-${l}`, alt: { alt: v.alt[l] } })) : [{ n: name, alt: { alt: v.alt.en, 'data-alt-fr': v.alt.fr, 'data-alt-en': v.alt.en } }];
+---
+<div class:list={['view', more]} {...film}>{shots.map(({ l, n, alt }) => (
+  <picture data-l={l}><source media="(max-width: 699px)" srcset={path(`${n}-tel`)} width={v.tel[0]} height={v.tel[1]}><img src={path(n)} srcset={v.medium && `${path(`${n}-m`)} 1440w, ${path(n)} ${v.size[0]}w`} sizes={v.medium && 'min(96vw, 152vh, 1720px)'} width={v.size[0]} height={v.size[1]} loading="lazy" decoding="async" {...alt}></picture>
+))}</div>

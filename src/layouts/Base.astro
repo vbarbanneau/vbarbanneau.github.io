@@ -1,11 +1,7 @@
 ---
-import '@fontsource-variable/syne/wght.css';
-import '@fontsource-variable/instrument-sans/wght.css';
 import '../styles/global.css';
-import syne from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 import instrument from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import T from '../components/T.astro';
-import Icon from '../components/Icon.astro';
 import { SHOW_PRIVATE_ACCESS } from '../data/site.js';
 
 // `closing`: the contact block above the footer (left out on the notices).
@@ -27,8 +23,8 @@ const current = (id) => (id === page ? 'page' : undefined);
   <meta name="description" content={description}>
   {noindex && <meta name="robots" content="noindex">}
   <link rel="canonical" href={url}>
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#080b1a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030305">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   {!noindex && (
     <Fragment>
@@ -41,62 +37,44 @@ const current = (id) => (id === page ? 'page' : undefined);
       <meta property="og:image" content="https://vbarbanneau.github.io/assets/og-image.jpg">
       <meta property="og:image:width" content="1200">
       <meta property="og:image:height" content="630">
-      <meta property="og:image:alt" content="From your business to working software, by Victor">
+      <meta property="og:image:alt" content="From your idea to working software, by Victor">
       <meta name="twitter:card" content="summary_large_image">
     </Fragment>
   )}
-  <link rel="preload" href={syne} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={instrument} as="font" type="font/woff2" crossorigin>
-  <!-- Language before the first paint: the saved choice, else the browser language. -->
-  <script is:inline>(function(d){var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="en"&&l!=="fr")l=/^fr\b/i.test(navigator.language||"")?"fr":"en";d.lang=l;d.classList.add("js")})(document.documentElement)</script>
+  <!-- Before the first paint. Language: the saved choice, else the browser language. Theme: the saved choice, else dark. `vif`: motion is welcome. -->
+  <script is:inline>(function(d){var l,t;try{l=localStorage.getItem("lang");t=localStorage.getItem("theme")}catch(e){}if(l!=="en"&&l!=="fr")l=/^fr\b/i.test(navigator.language||"")?"fr":"en";d.lang=l;d.dataset.theme=t==="light"?"light":"dark";if(matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 480px)").matches)d.classList.add("vif")})(document.documentElement)</script>
 </head>
-<body data-page={page}>
+<body>
+  <div class="deep" aria-hidden="true"></div>
   <a class="skip" href="#content"><T fr="Aller au contenu" en="Skip to the content" /></a>
-  <header class="bar">
-    <div class="wrap bar-in">
-      <a class="who" href="/"><img src="/assets/avatar.webp" width="32" height="32" alt="">Victor</a>
-      <nav class="tabs" aria-label="Pages">
-        {nav.map((n) => <a href={n.href} aria-current={current(n.id)}><T fr={n.fr} en={n.en} /></a>)}
-      </nav>
-      <div class="bar-end">
-        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button></div>
-        <a class="button small js-mail" href="/contact/" data-subject-fr="Mon projet" data-subject-en="My project"><T fr="M’écrire" en="Email me" /></a>
-      </div>
+  <header class="top" id="top"><div class="wrap">
+    <a class="who" href="/" aria-label="Victor"><img src="/assets/avatar.webp" width="34" height="34" alt=""><span>Victor</span></a>
+    <nav aria-label="Pages">{nav.map((n) => <a href={n.href} aria-current={current(n.id)}><T fr={n.fr} en={n.en} /></a>)}</nav>
+    <div class="end">
+      <div class="lang" role="group" aria-label="Langue / Language"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+      <button class="round" id="theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.800 1.800M17.200 17.200 19 19M5 19l1.800-1.800M17.200 6.800 19 5"/></svg></button>
+      <a class="b js-mail" href="/contact/" data-subject-fr="Mon projet" data-subject-en="My project"><T fr="M’écrire" en="Email me" /></a>
     </div>
-  </header>
-
-  <slot name="hero" />
+  </div></header>
   <main id="content"><slot /></main>
-
   {closing && (
-    <section class="closing" id="contact" aria-labelledby="contact-title">
+    <section class="closing" id="contact">
       <div class="wrap">
-        <h2 id="contact-title"><T fr="Un projet en tête ?" en="Have a project in mind?" /></h2>
-        <p class="lede"><T fr="Du simple site vitrine à l’app métier complète : parlez-moi de votre activité." en="From a simple website to a full business app: tell me about your business." /></p>
-        <p class="actions">
-          <a class="button js-mail" href="/contact/" data-subject-fr="Mon projet" data-subject-en="My project"><T fr="M’écrire" en="Email me" /></a>
-          <a class="button ghost js-whatsapp" href="/contact/" rel="noopener">WhatsApp</a>
-          <a class="textlink" href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener"><T fr="ou me retrouver sur LinkedIn" en="or find me on LinkedIn" /></a>
-        </p>
-        <p class="m-fine js-mail-text"></p>
-      </div>
+        <h2><T fr="Un projet en tête ?" en="Have a project in mind?" /></h2>
+        <p class="lede"><T fr="Un site, une application ou une simple question : écrivez-moi." en="A website, an app or a simple question: write to me." /></p>
+        <p class="actions"><a class="b js-mail" href="/contact/" data-subject-fr="Mon projet" data-subject-en="My project"><T fr="M’écrire" en="Email me" /></a><a class="b ghost js-whatsapp" href="/contact/">WhatsApp</a><a class="link" href="https://www.linkedin.com/in/vbarbanneau/" target="_blank" rel="noopener"><T fr="ou me retrouver sur LinkedIn" en="or find me on LinkedIn" /></a></p>
+        <p class="mailrow"><span class="fine js-mail-text"></span><button class="copy" id="copy-mail"></button></p></div>
     </section>
   )}
-  <footer class="foot wrap">
-    <p>Victor · Paris</p>
-    <p class="foot-links">
-      <a href="https://github.com/vbarbanneau" rel="me noopener"><Icon name="GitHub" />GitHub</a>
-      <a href="https://www.linkedin.com/in/vbarbanneau/" rel="me noopener"><Icon name="LinkedIn" />LinkedIn</a>
-      <a href="/legal/" aria-current={current('legal')}><T fr="Mentions légales" en="Legal notice" /></a>
-      <a href="/vos-donnees/" aria-current={current('vos-donnees')}><T fr="Vos données" en="Your data" /></a>
-      {SHOW_PRIVATE_ACCESS && <a href="/acces/" aria-current={current('acces')}><T fr="Accès privé" en="Private access" /></a>}
-    </p>
-  </footer>
-
-  <nav class="m-bottom" aria-label="Pages">
-    <a href="/" aria-current={current('home')}><T fr="Accueil" en="Home" /></a>
-    {nav.map((n) => <a href={n.href} aria-current={current(n.id)}><T fr={n.fr} en={n.en} /></a>)}
-  </nav>
+  <footer class="foot wrap"><p>Victor · Paris</p><nav aria-label="Liens / Links">
+    <a href="https://github.com/vbarbanneau" target="_blank" rel="me noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/vbarbanneau/" target="_blank" rel="me noopener">LinkedIn</a>
+    <a href="/legal/" aria-current={current('legal')}><T fr="Mentions légales" en="Legal notice" /></a>
+    <a href="/vos-donnees/" aria-current={current('vos-donnees')}><T fr="Vos données" en="Your data" /></a>
+    {SHOW_PRIVATE_ACCESS && <a href="/acces/" aria-current={current('acces')}><T fr="Accès privé" en="Private access" /></a>}
+  </nav></footer>
+  <nav class="tabbar" aria-label="Pages"><a href="/" aria-current={current('home')}><T fr="Accueil" en="Home" /></a>{nav.map((n) => <a href={n.href} aria-current={current(n.id)}><T fr={n.fr} en={n.en} /></a>)}</nav>
   <script>import '../scripts/site.js';</script>
 </body>
 </html>

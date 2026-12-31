@@ -2,44 +2,23 @@
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 import Product from '../components/Product.astro';
+import Haut from '../fragments/HautAccueil.astro';
 import Offre from '../fragments/OffreAccueil.astro';
 import Methode from '../fragments/Methode.astro';
 import { products } from '../data/products.js';
-
-const shapes = [
-  { id: 'golf', fr: 'Un parcours de golf', en: 'A golf course' },
-  { id: 'resto', fr: 'Une salle de restaurant', en: 'A dining room' },
-  { id: 'site', fr: 'Votre site', en: 'Your website' },
-];
+import '../styles/haut.css';
 ---
-<Base page="home" title="Victor · From your business to working software" description="Websites and business apps for any kind of business, built in Paris. Published prices, and you talk directly to the person who builds.">
-  <section class="hero" slot="hero" id="top" data-hero>
-    <div class="hero-sky" aria-hidden="true"></div>
-    <canvas class="hero-canvas" data-sky aria-hidden="true"></canvas>
-    <div class="wrap hero-in">
-      <div class="hero-text">
-        <h1><T fr="De votre métier au logiciel qui tourne." en="From your business to working software." /></h1>
-        <p class="lede"><T fr="Pour tous les métiers : un site, son suivi ou une application. Vous parlez directement à celui qui construit." en="For any kind of business: a website, its ongoing care or an app. You talk directly to the person who builds." /></p>
-        <p class="actions">
-          <a class="button js-mail" href="/contact/" data-subject-fr="Mon projet" data-subject-en="My project"><T fr="M’écrire" en="Email me" /></a>
-          <a class="button ghost" href="#yardage"><T fr="Voir le travail" en="See the work" /></a>
-        </p>
-      </div>
-      <div class="shapes" data-shapes>
-        {shapes.map((s, i) => <button type="button" data-shape={s.id} aria-pressed={i === 0 ? 'true' : 'false'}><T fr={s.fr} en={s.en} /></button>)}
-        <button type="button" class="play" data-sky-pause aria-pressed="false"><T fr="Pause" en="Pause" /></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap statement">
-    <h2><T fr="Yardage pour les golfs, Brigades pour les restaurants." en="Yardage for golf courses, Brigades for restaurants." /></h2>
-    <p class="lede"><T fr="Mes propres produits, en développement continu : la preuve de ce que je peux construire pour vous. J’ai l’expérience de l’hôtellerie-restauration ; la même méthode vaut pour votre métier." en="My own products, in continuous development: the proof of what I can build for you. I have experience in hotels and restaurants; the same method works for your business." /></p>
+<Base page="home" title="Victor · From your idea to working software" description="Websites and business apps for any kind of business, built in Paris. Published prices, and you talk directly to the person who builds.">
+  <Haut />
+  <section class="wrap say" id="suite">
+    <h2><T fr="Deux logiciels que je construis déjà." en="Two pieces of software I already build." /></h2>
+    <p class="lede"><T fr="Mes propres produits, en développement continu : la preuve de ce que je peux construire pour vous. J’ai l’expérience de l’hôtellerie-restauration." en="My own products, in continuous development: the proof of what I can build for you. I have experience in hotels and restaurants." /></p>
   </section>
   {products.map((p) => <Product product={p} />)}
-  <div class="offer-zone">
-    <Offre />
-  </div>
+  <Offre />
   <Methode />
 </Base>
-<script>import '../scripts/sky.js';</script>
+<script>
+  import '../scripts/site.js';
+  import '../scripts/haut.js';
+</script>

@@ -1,0 +1,45 @@
+/* Le haut de l'accueil. Se charge après style.css et pages.css. */
+.haut { --plein: calc(100svh - var(--bar)); padding: 0; }
+.haut h1 { font-size: clamp(3rem, 8.7vw, 9rem); line-height: .97; letter-spacing: -.05em; }
+.haut img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 759px) { .haut { --plein: calc(100svh - var(--bar) - 58px - env(safe-area-inset-bottom)); } }
+
+/* L'idée prend forme. Sans animation : le titre, puis la scène finale. */
+.pin { position: relative; isolation: isolate; display: grid; justify-items: center; gap: clamp(2rem, 5vw, 3.6rem); padding-block: clamp(2.6rem, 7vw, 5.5rem) 3rem; }
+.scene { overflow: visible; }
+.titre { display: grid; justify-items: center; gap: clamp(1.6rem, 3.4vw, 2.6rem); text-align: center; } .titre h1 { max-width: 11.5em; } .titre .actions { justify-content: center; } .titre .lede { max-width: none; margin-top: -.35em; font-size: clamp(1.05rem, 1.45vw, 1.3rem); text-wrap: balance; }
+.titre .b { min-height: 54px; padding-inline: 1.7rem; font-size: 1.12rem; }
+.tableau { --w: min(100vw - 2 * var(--gutter) - 7vw, 1240px); position: relative; width: var(--w); aspect-ratio: 16 / 9; margin-right: calc(var(--w) * .085); }
+.ecran { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; }
+.tel { position: absolute; right: -9.6%; bottom: -5%; height: 86%; aspect-ratio: 1170 / 2532; border-radius: calc(var(--w) * .022); overflow: hidden; background: #050706; }
+.ecran::after, .tel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%); }
+.scene :is(.ecran, .tel) { box-shadow: 0 30px 80px rgb(0 0 0 / 45%); }
+#plan, .mot, .passer { display: none; }
+.lent .pin { padding-top: 0; } .lent .titre { min-height: var(--plein); align-content: center; padding-bottom: 5vh; }
+
+.vif .scene { height: calc(var(--plein) + 620px); }
+.vif .pin { position: sticky; top: var(--bar); height: var(--plein); padding: 0; display: block; overflow: clip; }
+.vif .titre { position: absolute; inset: 0 var(--gutter); z-index: 3; align-content: center; padding-bottom: 5vh; will-change: opacity, transform; }
+.vif #plan { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.vif .tableau { --w: min(100vw - 2 * var(--gutter) - 7vw, (100svh - var(--bar) - 200px) * 1.7778, 1500px); position: absolute; z-index: 2; left: calc(50% - var(--w) * .5425); top: calc(50% + 34px - var(--w) * .28); margin: 0; transform-style: preserve-3d; pointer-events: none; }
+.vif .tableau > * { visibility: hidden; box-shadow: none; }
+.vif .tableau > *:not(.net) { -webkit-mask: linear-gradient(108deg, #000 calc(var(--vu, 0%) - 34%), transparent var(--vu, 0%)); mask: linear-gradient(108deg, #000 calc(var(--vu, 0%) - 34%), transparent var(--vu, 0%)); }
+.vif .mot { display: block; position: absolute; z-index: 3; left: 0; right: 0; top: clamp(18px, 3.4vh, 38px); text-align: center; pointer-events: none; font-size: clamp(2.3rem, 4.2vw, 3.9rem); font-weight: 650; line-height: 1.1; letter-spacing: -.045em; }
+.mot > span { position: absolute; inset: 0 0 auto; opacity: 0; }
+.vif .passer { display: inline-flex; position: absolute; z-index: 4; left: 50%; bottom: 6px; align-items: center; gap: .4em; min-height: 44px; padding: 0 1rem; transform: translateX(-50%); color: var(--muted); font-size: .95rem; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.vif .passer.la, .vif .passer:focus-visible { opacity: 1; pointer-events: auto; } .passer:hover { color: var(--ink); }
+#suite { scroll-margin-top: 40px; } .vif .scene + .say { padding-top: clamp(1rem, 3vw, 2.4rem); }
+
+@media (max-width: 699px) {
+  .haut h1 { font-size: clamp(2.9rem, 14.2vw, 4.4rem); }
+  .tableau { --w: 83vw; aspect-ratio: 4 / 5; margin: 0 7vw calc(var(--w) * .2) 0; }
+  .tel { height: 80%; right: -8.5%; bottom: -15%; border-radius: calc(var(--w) * .06); }
+  .vif .tableau { --w: min(83vw, (100svh - var(--bar) - 58px - 150px) * .69); left: calc(50% - var(--w) * .5425); top: calc(50% + 14px - var(--w) * .72); margin: 0; }
+  .vif .scene { height: calc(var(--plein) + 700px); } .vif .passer { bottom: 0; }
+}
+
+@media (max-height: 479px) { .haut.hero h1 { font-size: clamp(2.2rem, 12svh, 3.4rem); } }
+
+/* Le film de l'étang et son bouton de pause */
+.ecran video { border-radius: inherit; } .haut .film-b { z-index: 2; pointer-events: auto; } .vif .ecran:not(.net) .film-b { visibility: hidden; }
+.haut [data-film] { position: absolute; }
