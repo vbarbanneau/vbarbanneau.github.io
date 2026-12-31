@@ -34,7 +34,7 @@ h3 { font-size: 1.4rem; font-weight: 650; line-height: 1.15; letter-spacing: -.0
 .top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 2rem; height: var(--bar); }
 .who { display: flex; align-items: center; gap: .6rem; font-weight: 650; font-size: 1.12rem; letter-spacing: -.02em; text-decoration: none; min-height: 44px; } .who img { border-radius: 50%; }
-.top nav { display: flex; gap: 1.6rem; } .top nav a { padding-block: .6rem; color: var(--muted); text-decoration: none; } .top nav a:hover { color: var(--ink); }
+.top nav { display: flex; gap: 1.6rem; } .top nav a { white-space: nowrap; padding-block: .6rem; color: var(--muted); text-decoration: none; } .top nav a:hover { color: var(--ink); }
 .end { display: flex; align-items: center; gap: .9rem; margin-left: auto; } .end .b { min-height: 44px; padding-inline: 1.1rem; white-space: nowrap; }
 .lang { display: flex; } .lang button { min-width: 40px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: .92rem; font-weight: 600; }
 .lang [aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--star); text-decoration-thickness: 2px; text-underline-offset: .4em; }

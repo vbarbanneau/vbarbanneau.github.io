@@ -15,10 +15,10 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
 /* L'idée prend forme : des étoiles, un plan, des couleurs, puis les vrais écrans. Tout suit le défilement, dans les deux sens. */
 (() => {
   const zone = $('.scene'); if (!zone) return;
-  const pin = $('.pin', zone), c = $('#plan'), g = c.getContext('2d'), tab = $('.tableau', zone), big = $('.ecran', zone), tel = $('.tel', zone);
-  const title = $('.titre', zone), words = $$('.mot > span', zone), pass = $('.passer', zone);
+  const pin = $('.pin', zone), c = $('#plan'), g = c.getContext('2d'), tab = $('.tableau', zone), big = $('.ecran', zone), pc = $('.bureau', zone);
+  const title = $('.titre', zone), mot = $('.mot', zone), words = $$('.mot > span', zone), pass = $('.passer', zone);
   const FAR = 1500, TILT = .92; // recul de la perspective ; plan couché, en radians
-  let data = null, W = 0, H = 0, now = -1, goal = 0, last = 0, run = false, ink = '#fff', shapes = [], stars = [], phone = null, seen = true, fine = 2, heavy = 0;
+  let data = null, W = 0, H = 0, now = -1, goal = 0, last = 0, run = false, ink = '#fff', shapes = [], stars = [], room = 0, seen = true, fine = 2, heavy = 0;
   const live = () => root.classList.contains('vif') && data;
   const rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(97);
 
@@ -29,51 +29,48 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
     if (!data) return;
     // Tout est mesuré depuis le centre du tableau : c'est autour de lui que le plan se redresse.
     const cx = tab.offsetWidth / 2, cy = tab.offsetHeight / 2, s = narrow.matches && innerWidth < 700 ? data.tel : data.ordi;
-    const bx = big.offsetLeft - cx, by = big.offsetTop - cy, bw = big.offsetWidth, bh = big.offsetHeight, k = tel.offsetWidth / 1000, tx = tel.offsetLeft - cx, ty = tel.offsetTop - cy;
+    const bx = big.offsetLeft - cx, by = big.offsetTop - cy, bw = big.offsetWidth, bh = big.offsetHeight;
     const soft = (n) => parseFloat(getComputedStyle(n).borderTopLeftRadius);
     const rect = (x, y, w, h, q) => { const o = Math.min(q, w / 2, h / 2), out = []; [[x + w - o, y + o, -1], [x + w - o, y + h - o, 0], [x + o, y + h - o, 1], [x + o, y + o, 2]].forEach(([a, b, t]) => { for (let i = 0; i < 5; i++) { const v = (t + i / 4) * Math.PI / 2; out.push(a + Math.cos(v) * o, b + Math.sin(v) * o); } }); return out; };
-    const shape = (pts, fill, z, more) => { let mx = 0; for (let i = 0; i < pts.length; i += 2) mx += pts[i]; return { pts, fill: '#' + fill, z, u: lim(mix(rnd(), (mx / (pts.length / 2) - bx) / bw, .72)), ...more }; };
-    shapes = [shape(rect(bx, by, bw, bh, soft(big)), s.base, 0, { u: 0, frame: 1 })];
-    s.p.forEach(([col, p]) => shapes.push(shape(p.map((v, i) => (i % 2 ? by + v * bh / 1000 : bx + v * bw / 1000)), col, 0, {})));
-    phone = [shape(rect(tx, ty, tel.offsetWidth, tel.offsetHeight, soft(tel)), data.app.base, 1, { u: .2, frame: 1 })];
-    data.app.c.forEach(([col, rim, x, y, w, h]) => phone.push(shape(rect(tx + x * k, ty + y * k, w * k, h * k, 24 * k), col, 1, { rim: '#' + rim, u: .3 + y / 4400 })));
-    data.app.t.forEach(([col, x, y, w, h]) => phone.push(shape(rect(tx + x * k, ty + (y + h * .16) * k, w * k, h * .68 * k, 6 * k), col, 1, { text: 1, u: .34 + y / 4400 })));
+    const shape = (pts, fill, more) => { let mx = 0; for (let i = 0; i < pts.length; i += 2) mx += pts[i]; return { pts, fill: '#' + fill, u: lim(mix(rnd(), (mx / (pts.length / 2) - bx) / bw, .72)), ...more }; };
+    shapes = [shape(rect(bx, by, bw, bh, soft(big)), s.base, { u: 0, frame: 1 })];
+    s.p.forEach(([col, p]) => shapes.push(shape(p.map((v, i) => (i % 2 ? by + v * bh / 1000 : bx + v * bw / 1000)), col)));
+    room = Math.max(0, tab.offsetTop - mot.offsetTop - words[0].offsetHeight - 22);
     // Une étoile sur quelques points du plan. Chacune part d'un endroit du ciel.
     const every = innerWidth < 700 ? 6 : 5; stars = []; let n = 0;
-    shapes.concat(phone).forEach((f) => { if (f.text) return; for (let i = 0; i < f.pts.length; i += 2) if (f.frame ? i % 10 === 0 : n++ % every === 0) stars.push({ x: f.pts[i], y: f.pts[i + 1], z: f.z, u: f.u, sx: (rnd() - .5) * W * 1.25, sy: (rnd() - .5) * H * 1.25, r: .5 + rnd() ** 3 * 1.5, b: rnd(), w: (rnd() - .5) * 170 }); });
+    shapes.forEach((f) => { for (let i = 0; i < f.pts.length; i += 2) if (f.frame ? i % 10 === 0 : n++ % every === 0) stars.push({ x: f.pts[i], y: f.pts[i + 1], u: f.u, sx: (rnd() - .5) * W * 1.25, sy: (rnd() - .5) * H * 1.25, r: .5 + rnd() ** 3 * 1.5, b: rnd(), w: (rnd() - .5) * 170 }); });
   }
 
-  const P = [0, 0]; let ca = 1, sa = 0, zoom = 1, ox = 0, oy = 0, lift = 0;
-  const project = (x, y, z) => { const z0 = z * lift, y1 = y * ca - z0 * sa, q = FAR / (FAR - (y * sa + z0 * ca)); P[0] = ox + x * q * zoom; P[1] = oy + y1 * q * zoom; return P; };
+  const P = [0, 0]; let ca = 1, sa = 0, zoom = 1, ox = 0, oy = 0;
+  const project = (x, y) => { const q = FAR / (FAR - y * sa); P[0] = ox + x * q * zoom; P[1] = oy + y * ca * q * zoom; return P; };
   function trace(f, part) {
     const n = f.pts.length / 2, end = Math.min(n, n * part), full = Math.floor(end); g.beginPath();
-    project(f.pts[0], f.pts[1], f.z); g.moveTo(P[0], P[1]);
-    for (let i = 1; i <= full && i < n; i++) { project(f.pts[i * 2], f.pts[i * 2 + 1], f.z); g.lineTo(P[0], P[1]); }
+    project(f.pts[0], f.pts[1]); g.moveTo(P[0], P[1]);
+    for (let i = 1; i <= full && i < n; i++) { project(f.pts[i * 2], f.pts[i * 2 + 1]); g.lineTo(P[0], P[1]); }
     if (part >= 1) { g.closePath(); return; }
-    const a = full * 2, b = ((full + 1) % n) * 2, k = end - full; if (a < f.pts.length) { project(mix(f.pts[a], f.pts[b], k), mix(f.pts[a + 1], f.pts[b + 1], k), f.z); g.lineTo(P[0], P[1]); }
+    const a = full * 2, b = ((full + 1) % n) * 2, k = end - full; if (a < f.pts.length) { project(mix(f.pts[a], f.pts[b], k), mix(f.pts[a + 1], f.pts[b + 1], k)); g.lineTo(P[0], P[1]); }
   }
-  function layer(list, p, late) {
+  function layer(list, p) {
     const plain = step(p, .78, .9); g.save();
     list.forEach((f, i) => {
-      const drawn = lim((p - .17 - f.u * .15) / .13), full = f.frame ? lim((p - .43) / (late ? .07 : .2)) : lim((p - .43 - late - f.u * .13) / .08); if (drawn <= 0) return;
+      const drawn = lim((p - .17 - f.u * .15) / .13), full = f.frame ? lim((p - .43) / .2) : lim((p - .43 - f.u * .13) / .08); if (drawn <= 0) return;
       trace(f, drawn);
-      if (late && !i && drawn >= 1) { g.globalCompositeOperation = 'destination-out'; g.globalAlpha = lim((p - .24) / .08); g.fill(); g.globalCompositeOperation = 'source-over'; } // le téléphone passe devant
-      if (full > 0) { g.globalAlpha = full; g.fillStyle = f.fill; g.fill(); if (f.rim) { g.strokeStyle = f.rim; g.lineWidth = 1.2; g.stroke(); } }
-      const a = (f.frame ? .85 : f.z ? .7 : .42) * (1 - full * (f.frame ? .7 : 1)) * (1 - plain);
-      if (a > .01) { g.globalAlpha = a; g.strokeStyle = ink; g.lineWidth = f.frame ? 1.3 : f.z ? 1 : .8; g.stroke(); }
+      if (full > 0) { g.globalAlpha = full; g.fillStyle = f.fill; g.fill(); }
+      const a = (f.frame ? .85 : .42) * (1 - full * (f.frame ? .7 : 1)) * (1 - plain);
+      if (a > .01) { g.globalAlpha = a; g.strokeStyle = ink; g.lineWidth = f.frame ? 1.3 : .8; g.stroke(); }
       if (!i && drawn >= 1) g.clip(); // rien ne dépasse du cadre
     });
     g.restore();
   }
   function paint(p) {
-    const a = TILT * (1 - step(p, .42, .8)); ca = Math.cos(a); sa = Math.sin(a); lift = 90 * a / TILT; zoom = 1 - .17 * a / TILT;
+    const a = TILT * (1 - step(p, .42, .8)); ca = Math.cos(a); sa = Math.sin(a); zoom = 1 - .17 * a / TILT;
     ox = tab.offsetLeft + tab.offsetWidth / 2; oy = tab.offsetTop + tab.offsetHeight / 2;
     g.clearRect(0, 0, W, H);
     if (p > .001 && p < .995) {
-      layer(shapes, p, 0); layer(phone, p, .03);
+      layer(shapes, p);
       const gone = 1 - step(p, .43, .6); g.fillStyle = ink;
       if (gone > .01) stars.forEach((s) => {
-        const k = lim((p - s.u * .11 - s.b * .05) / .19), e = k * k * (3 - 2 * k); project(s.x, s.y, s.z);
+        const k = lim((p - s.u * .11 - s.b * .05) / .19), e = k * k * (3 - 2 * k); project(s.x, s.y);
         const bow = Math.sin(e * 3.1416) * s.w, x = mix(W / 2 + s.sx, P[0], e) + bow, y = mix(H / 2 + s.sy, P[1], e) + bow * .4;
         g.globalAlpha = lim(p / .05) * mix(.35 + s.b * .6, .95, e) * gone;
         const r = s.r * mix(1, .85, e); g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
@@ -82,19 +79,25 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
       g.globalAlpha = 1;
     }
     const out = step(p, .008, .1); title.style.opacity = 1 - out; title.style.transform = out ? `translateY(${-out * 70}px) scale(${1 + out * .05})` : ''; title.style.pointerEvents = out > .5 ? 'none' : '';
-    const edge = [.05, .2, .47, .685, 9];
-    words.forEach((w, i) => { const v = step(p, edge[i], edge[i] + .04) * (1 - step(p, edge[i + 1] - .02, edge[i + 1] + .012)); w.style.opacity = v; w.style.transform = `translateY(${(p < edge[i] + .05 ? 1 : -1) * (1 - v) * 16}px)`; });
-    tab.style.transform = a > .0005 ? `scale(${zoom}) perspective(${FAR}px) rotateX(${a}rad)` : 'none'; tel.style.transform = a > .0005 ? `translateZ(${lift}px)` : 'none';
-    big.style.setProperty('--vu', (step(p, .66, .89) * 135).toFixed(1) + '%'); tel.style.setProperty('--vu', (step(p, .7, .9) * 135).toFixed(1) + '%');
-    [big, tel].forEach((n, i) => { n.style.visibility = p > (i ? .7 : .66) ? 'visible' : 'hidden'; n.classList.toggle('net', p > (i ? .9 : .89)); });
-    wait(p > .89 ? null : p > .2 ? 'charge' : big.dataset.attend ?? 'charge');
-    pass.classList.toggle('la', p > .02 && p < .97);
+    const edge = [.05, .2, .47, .685, 1.3], long = [.04, .04, .04, .04, .25], end = [[.18, .212], [.45, .482], [.665, .697], [1.04, 1.28], [8, 9]]; // le dernier mot revient deux fois : « Le logiciel », Yardage, puis Brigades
+    words.forEach((w, i) => { const v = step(p, edge[i], edge[i] + long[i]) * (1 - step(p, ...end[i])); w.style.opacity = v; w.style.transform = `translateY(${(p < edge[i] + long[i] + .01 ? 1 : -1) * (1 - v) * 16}px)`; });
+    // Deux temps, jamais mélangés : l'écran de Yardage s'éloigne, puis celui de Brigades se redresse à sa place.
+    const off = step(p, 1.02, 1.46), on = step(p, 1.4, 2);
+    tab.style.transform = a > .0005 ? `scale(${zoom}) perspective(${FAR}px) rotateX(${a}rad)` : off ? `translateY(${-off * 7}%) scale(${1 - off * .2})` : 'none'; tab.style.opacity = 1 - step(p, 1.08, 1.44);
+    pc.style.transform = on < 1 ? `translateY(${(1 - on) * 12}%) scale(${.84 + on * .16}) perspective(${FAR}px) rotateX(${(1 - on) * .8}rad)` : 'none'; pc.style.opacity = step(p, 1.42, 1.64); pc.style.visibility = p > 1.42 ? 'visible' : 'hidden';
+    big.style.setProperty('--vu', (step(p, .66, .89) * 135).toFixed(1) + '%');
+    big.style.visibility = p > .66 && p < 1.44 ? 'visible' : 'hidden'; big.classList.toggle('net', p > .89 && p < 1.3);
+    wait(p > .89 && p < 1.3 ? null : p > .2 ? 'charge' : big.dataset.attend ?? 'charge');
+    pass.classList.toggle('la', p > .02 && p < 1.95);
   }
   const wait = (v) => { if (v === null) { if ('attend' in big.dataset) delete big.dataset.attend; } else if (big.dataset.attend !== v) big.dataset.attend = v; }; // le film de l'étang
   // Du défilement à l'animation : [défilement, animation]. Autour de chaque repère, l'image change peu : l'étape se pose, puis la suivante vient en douceur.
-  const pace = [[0, 0], [.21, .155], [.46, .42], [.71, .65], [.93, .93], [1, 1]];
+  const pace = [[0, 0], [.14, .155], [.307, .42], [.473, .65], [.617, .93], [.733, 1], [.8375, 2], [1, 2]];
   function paced(v) { const i = Math.max(1, pace.findIndex(([q]) => v <= q)), [a, b] = pace[i - 1], [c2, d] = pace[i], k = lim((v - a) / (c2 - a)); return mix(b, d, i < 2 ? k * (1.75 - .75 * k) : mix(k, k * k * (3 - 2 * k), .7)); } // le premier geste répond tout de suite
-  function read() { const r = zone.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0; goal = paced(lim((top - r.top) / (r.height - pin.offsetHeight))); }
+  function read() {
+    const r = zone.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0, far = top - r.top, all = r.height - pin.offsetHeight; goal = paced(lim(far / all));
+    const past = Math.max(0, far - all); mot.style.transform = past ? `translateY(${Math.min(past, room)}px)` : ''; mot.style.opacity = 1 - lim((past - room) / 22); // à la fin, le titre reste sous le menu, puis s'efface avant de passer dessous
+  }
   function frame(t) {
     const dt = Math.min(60, t - last); last = t;
     if (dt > 26 && ++heavy > 14 && fine > 1) { fine = 1; build(); } // machine lente : un dessin moins fin, et la même scène
@@ -110,7 +113,7 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
   title.addEventListener('focusin', () => { if (now > .08 && live()) scrollTo({ top: 0 }); }); // au clavier, le titre redevient visible
   // Un écran trop bas (téléphone couché) montre aussi la scène fixe.
   const may = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 480px)');
-  may.addEventListener('change', () => { if (slow) return; root.classList.toggle('vif', may.matches); if (!may.matches) wait(null); if (!may.matches) [title, tab, big, tel, ...words].forEach((n) => n.removeAttribute('style')); else reset(); });
+  may.addEventListener('change', () => { if (slow) return; root.classList.toggle('vif', may.matches); if (!may.matches) wait(null); if (!may.matches) [title, mot, tab, big, pc, ...words].forEach((n) => n.removeAttribute('style')); else reset(); });
   fetch('/assets/plan.json').then((r) => r.json()).then((d) => { data = d; reset(); }).catch(() => { root.classList.remove('vif'); wait(null); });
   if (!root.classList.contains('vif')) wait(null);
 })();
