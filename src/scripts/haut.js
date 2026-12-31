@@ -91,11 +91,14 @@ if (slow && root.classList.contains('vif')) root.classList.replace('vif', 'lent'
     pass.classList.toggle('la', p > .02 && p < .97);
   }
   const wait = (v) => { if (v === null) { if ('attend' in big.dataset) delete big.dataset.attend; } else if (big.dataset.attend !== v) big.dataset.attend = v; }; // le film de l'étang
-  function read() { const r = zone.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0; goal = lim((top - r.top) / (r.height - pin.offsetHeight)); }
+  // Du défilement à l'animation : [défilement, animation]. Autour de chaque repère, l'image change peu : l'étape se pose, puis la suivante vient en douceur.
+  const pace = [[0, 0], [.21, .155], [.46, .42], [.71, .65], [.93, .93], [1, 1]];
+  function paced(v) { const i = Math.max(1, pace.findIndex(([q]) => v <= q)), [a, b] = pace[i - 1], [c2, d] = pace[i], k = lim((v - a) / (c2 - a)); return mix(b, d, i < 2 ? k * (1.75 - .75 * k) : mix(k, k * k * (3 - 2 * k), .7)); } // le premier geste répond tout de suite
+  function read() { const r = zone.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0; goal = paced(lim((top - r.top) / (r.height - pin.offsetHeight))); }
   function frame(t) {
     const dt = Math.min(60, t - last); last = t;
     if (dt > 26 && ++heavy > 14 && fine > 1) { fine = 1; build(); } // machine lente : un dessin moins fin, et la même scène
-    now = Math.abs(goal - now) < .0008 ? goal : mix(now, goal, 1 - Math.exp(-dt / 105)); paint(now);
+    now = Math.abs(goal - now) < .0008 ? goal : mix(now, goal, 1 - Math.exp(-dt / 210)); paint(now);
     if (now !== goal && seen) requestAnimationFrame(frame); else run = false;
   }
   function wake() { if (run || !live()) return; run = true; last = performance.now(); requestAnimationFrame(frame); }

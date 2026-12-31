@@ -2,8 +2,10 @@
 // One product: its pitch, its large screens, then four points. `full`: the Apps page, with two screens per point.
 import T from './T.astro';
 import View from './View.astro';
+import Fenetre from './Fenetre.astro';
 const { product: p, full = false } = Astro.props;
-const large = full ? p.large.full : p.large.home;
+const demo = full && p.demo;
+const large = full && !demo ? p.large.full : p.large.home;
 const shown = (s) => (full ? s.views : p.large.wide ? [] : s.views.slice(0, 1));
 ---
 <section class="product" id={p.id} aria-labelledby={`${p.id}-t`}><div class="wrap">
@@ -12,15 +14,16 @@ const shown = (s) => (full ? s.views : p.large.wide ? [] : s.views.slice(0, 1));
     <div class="txt">
       <p><T {...p.text} /></p>
       <p><T {...p.role} /></p>
-      <p class="p-links">{p.links.map((l) => <a class="link" href={l.href.en} data-href-fr={l.href.fr} data-href-en={l.href.en} target="_blank" rel="noopener"><T fr={l.fr} en={l.en} /> ↗</a>)}</p>
+      <p class="p-links">{p.links.filter((l) => !(full && l.home)).map((l) => <a class="link" href={l.href.en} data-href-fr={l.href.fr} data-href-en={l.href.en} target="_blank" rel="noopener"><T fr={l.fr} en={l.en} /> ↗</a>)}</p>
     </div>
   </header>
+  {demo ? <Fenetre /> : <>
   <View name={large[0]} class={p.large.wide ? 'lead wide' : 'lead'} />
   {full && large.length > 1 ? <div class="pair">{large.slice(1).map((n) => <View name={n} />)}</div> : large.slice(1).map((n) => <View name={n} class="wide next" />)}
   <ul class:list={['points', { both: full, text: !full && p.large.wide }]}>
     {p.steps.map((s) => (
       <li>{shown(s).map((n) => <View name={n} />)}<div class="say-p"><h3><T {...s.title} /></h3><p><T {...s.text} /></p>{s.todo && <p class="fine" data-todo><T fr={`À compléter par Victor : ${s.todo.fr}.`} en={`To be completed by Victor: ${s.todo.en}.`} /></p>}</div></li>
     ))}
-  </ul>
+  </ul></>}
   <p class="credit"><T {...p.credit} /></p>
 </div></section>

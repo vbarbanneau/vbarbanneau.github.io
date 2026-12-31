@@ -74,10 +74,11 @@ export const products = [
     },
     links: [
       { fr: 'Voir le site', en: 'Visit the site', href: { fr: 'https://www.brigades.io/', en: 'https://www.brigades.io/en' } },
-      { fr: 'Ouvrir l’app (connexion)', en: 'Open the app (sign-in)', href: { fr: 'https://app.brigades.io/', en: 'https://app.brigades.io/' } },
+      { fr: 'Ouvrir l’app (connexion)', en: 'Open the app (sign-in)', href: { fr: 'https://app.brigades.io/', en: 'https://app.brigades.io/' }, home: true },
     ],
     credit: { fr: 'Vrais écrans, données d’exemple', en: 'Real screens, sample data, in French' },
-    large: { home: ['b-tableau'], full: ['b-tableau'] },
+    large: { home: ['b-tableau'] },
+    demo: true, // on the Apps page: components/Fenetre.astro instead of the points below
     steps: [
       {
         title: { fr: 'Conception', en: 'Design' },
@@ -85,7 +86,7 @@ export const products = [
           fr: 'Un restaurant tient en trois lieux : la salle, la cuisine, le bureau. L’outil les réunit, et chacun y retrouve son travail.',
           en: 'A restaurant runs in three places: the dining room, the kitchen, the office. The tool brings them together, and everyone finds their own work in it.',
         },
-        views: ['b-suivi', 'b-salle'],
+        views: ['b-suivi'],
       },
       {
         title: { fr: 'Produit', en: 'Product' },
@@ -93,7 +94,7 @@ export const products = [
           fr: 'Du planning de l’équipe aux fiches techniques : les réservations, les horaires, le stock, les achats et l’HACCP sont au même endroit.',
           en: 'From the team schedule to recipe costing: bookings, shifts, stock, purchasing and HACCP are in the same place.',
         },
-        views: ['b-planning', 'b-stock'],
+        views: ['b-planning'],
       },
       {
         title: { fr: 'Technique', en: 'Engineering' },
@@ -101,7 +102,7 @@ export const products = [
           fr: 'Une application web (Next.js) qui s’adapte à l’ordinateur, à la tablette et au téléphone, avec un assistant IA intégré.',
           en: 'A web app (Next.js) that adapts to desktop, tablet and phone, with a built-in AI assistant.',
         },
-        views: ['b-telephones', 'b-fiche'],
+        views: ['b-telephones'],
       },
       {
         title: { fr: 'Résultat', en: 'Result' },
@@ -109,7 +110,7 @@ export const products = [
           fr: 'Le chiffre d’affaires, le food cost, les pertes et les alertes de stock se lisent d’un coup d’œil, sur un jour, une semaine ou un mois.',
           en: 'Revenue, food cost, waste and stock alerts can be read at a glance, over a day, a week or a month.',
         },
-        views: ['b-assistant', 'b-trente'],
+        views: ['b-assistant'],
       },
     ],
   },

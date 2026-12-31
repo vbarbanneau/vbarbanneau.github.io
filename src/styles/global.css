@@ -200,3 +200,31 @@ html[lang="fr"] [data-lang-block="en"], html[lang="en"] [data-lang-block="fr"] {
   .direct b { flex-basis: 100%; }
 }
 .foot { align-items: center; }
+
+/* Brigades, page Applications : une fenêtre qui ouvre la vraie démo. Légère inclinaison et lumière sous la souris (--mx, --my, posés par pages.js). */
+#brigades { overflow-x: clip; }
+.fenetre { --mx: .5; --my: .5; position: relative; width: min(100%, max(640px, (100svh - var(--bar) - 122px) * 1.6)); margin: clamp(2rem, 4vw, 3.2rem) auto 0; perspective: 1600px; }
+.fenetre::before { content: ""; position: absolute; inset: -9% -7%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent); }
+.f-corps { position: relative; border-radius: 16px; background: #15181a; box-shadow: 0 0 0 1px rgb(255 255 255 / 13%), 0 40px 90px rgb(0 0 0 / 55%); overflow: hidden; }
+.f-haut { display: flex; align-items: flex-end; gap: 1.2rem; padding: .55rem 1rem 0; } .f-points { display: flex; gap: .45rem; align-self: center; padding-bottom: .4rem; } .f-points i { width: 11px; height: 11px; border-radius: 50%; background: #454b4e; }
+.f-onglets { display: flex; gap: .25rem; min-width: 0; } .f-onglets button { min-height: 44px; padding: 0 1.3rem; border: 0; border-radius: 11px 11px 0 0; background: none; color: #aab4b0; font-weight: 600; white-space: nowrap; transition: background-color .2s, color .2s; } .f-onglets button:hover { color: #fff; } .f-onglets [aria-pressed="true"] { background: #23282a; color: #fff; }
+.f-adresse { display: flex; align-items: center; gap: .55rem; padding: .5rem 1.2rem; background: #23282a; color: #c9d1ce; font-size: .95rem; } .f-adresse svg { width: 15px; height: 15px; color: var(--accent); }
+.f-ecran { position: relative; display: block; color: #fff; text-decoration: none; } .f-ecran:focus-visible { outline-offset: -4px; }
+.f-pile { display: grid; background: #070908; } .f-vue { grid-area: 1 / 1; opacity: 0; transition: opacity .45s; } .f-vue.la { opacity: 1; } .f-vue img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.f-entree { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: .7rem; padding: 7.5rem 1rem 1.5rem; background: linear-gradient(transparent, rgb(5 8 7 / 82%) 48%, rgb(5 8 7 / 96%)); text-align: center; }
+.f-bouton { display: inline-flex; align-items: center; gap: .5em; min-height: 58px; padding: 0 2rem; border-radius: 14px; background: var(--accent); color: #04130d; font-size: 1.22rem; font-weight: 700; transition: transform .25s, box-shadow .25s; } .f-ecran:hover .f-bouton, .f-ecran:focus-visible .f-bouton { transform: translateY(-2px); box-shadow: 0 10px 34px color-mix(in srgb, var(--accent) 45%, transparent); } .f-note { color: #dbe3df; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .f-corps { transform: rotateX(calc((.5 - var(--my)) * 4deg)) rotateY(calc((var(--mx) - .5) * 5deg)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+  .f-corps::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s; background: radial-gradient(520px circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgb(214 255 238 / 15%), transparent 70%); } .fenetre:hover .f-corps::after { opacity: 1; }
+}
+.appareils { display: grid; grid-template-columns: 1.3fr 1.24fr .8fr; gap: 2rem clamp(1rem, 2vw, 1.6rem); margin-top: clamp(2.6rem, 5vw, 4.2rem); } .appareils .view { height: clamp(220px, 24vw, 292px); } .appareils .view picture { display: block; height: 100%; } .appareils .view img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.appareils .ap-tab { border: 9px solid #24282a; border-radius: 22px; } .appareils .ap-tab img { border-radius: 12px; }
+.appareils .ap-tel { padding: 20px 0 0; background: radial-gradient(circle at 50% 30%, #16201c, #090b0a); } .appareils .ap-tel img { width: 172px; height: auto; margin-inline: auto; border: 6px solid #2b3033; border-radius: 28px; }
+@media (max-width: 899px) {
+  .appareils { grid-template-columns: minmax(0, 1fr); } .appareils .view { height: auto; } .appareils .view img { height: auto; } .appareils .ap-tel { height: 380px; } .appareils .ap-tel img { width: 232px; }
+}
+@media (max-width: 699px) {
+  .f-haut { padding: .4rem .5rem 0; } .f-points { display: none; } .f-onglets { width: 100%; } .f-onglets button { flex: 1 1 auto; padding: 0 .6rem; } .f-vue img { aspect-ratio: 5 / 4; }
+  .f-entree { position: static; padding: 1.3rem 1rem 1.4rem; background: #0b0f0d; } .f-bouton { width: 100%; justify-content: center; }
+}
+@media (scripting: none) { .f-onglets [aria-pressed="false"] { display: none; } }

@@ -47,3 +47,16 @@ $('[data-access]')?.addEventListener('submit', async (e) => {
     say(['Aucun aperçu à ce nom. Vérifiez l’adresse que je vous ai envoyée.', 'No preview has that name. Check the address I sent you.']);
   } catch { say(['La page n’a pas répondu. Vérifiez votre connexion et réessayez.', 'The page did not answer. Check your connection and try again.']); }
 });
+
+/* Applications : la fenêtre de Brigades. Les onglets changent l'écran ; l'écran et le bouton ouvrent la démo, dans un nouvel onglet. */
+if ($('.fenetre')) {
+  const win = $('.fenetre'), tabs = $$('[data-vue]', win);
+  tabs.forEach((b) => b.addEventListener('click', () => tabs.forEach((t) => {
+    const on = t === b; t.setAttribute('aria-pressed', String(on));
+    const v = $('#' + t.dataset.vue); v.classList.toggle('la', on); v.setAttribute('aria-hidden', String(!on));
+  })));
+  $$('.f-vue:not(.la)', win).forEach((v) => v.setAttribute('aria-hidden', 'true'));
+  const light = (x, y) => { win.style.setProperty('--mx', x.toFixed(3)); win.style.setProperty('--my', y.toFixed(3)); };
+  win.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = win.getBoundingClientRect(); light((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+  win.addEventListener('pointerleave', () => light(.5, .5));
+}
